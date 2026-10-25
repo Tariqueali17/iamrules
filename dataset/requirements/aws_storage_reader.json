@@ -1,0 +1,7 @@
+{
+  "workload_id": "aws-storage-reader-demo",
+  "provider": "aws",
+  "description": "Example workload that reads objects from one application bucket",
+  "required_actions": ["s3:GetObject"],
+  "required_resources": ["arn:aws:s3:::application-data/*"]
+}

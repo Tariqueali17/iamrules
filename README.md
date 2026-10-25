@@ -1,0 +1,168 @@
+# iamrules
+
+A lightweight, vendor-neutral, rule-based detector for over-permissive access in IAM policies
+(prototype for the paper *A Lightweight Rule-Based Approach for Detecting Over-Permissive Access in Cloud IAM Policies*).
+
+It reads policy files offline (no cloud account, no credentials), applies 12 rules (R01-R12), scores each
+finding 0-100 and reports text, JSON or SARIF.
+
+## Setup (Windows PowerShell)
+
+```
+cd iam-rules
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+## Use
+
+```
+python -m iamrules rules                                   # list the 12 rules
+python -m iamrules scan corpus\samples                     # scan a folder (or one file)
+python -m iamrules scan corpus\samples --format json -o report.json
+python -m iamrules scan corpus\samples --format sarif -o report.sarif
+python -m iamrules scan policies --fail-on high            # exit code 1 if a High/Critical finding exists (CI)
+python -m iamrules scan policies --disable R03,R08         # skip rules
+python -m iamrules scan policies --trusted-accounts 111122223333   # accounts that are NOT external (R09)
+python -m iamrules scan policies --suppressions suppress.yml
+```
+
+Input formats (the adapter is auto-detected from the file):
+
+- AWS-style JSON policies (`--adapter aws`)
+- **Terraform `.tf` files** (`--adapter terraform`, needs `python-hcl2`). Reads `aws_iam_policy`, `aws_iam_role` (assume-role
+  policy), `aws_iam_*_policy`, bucket/queue/topic policies etc. written as `jsonencode({...})`, heredoc JSON,
+  `file("x.json")` or `data "aws_iam_policy_document"`. Values only known at deploy time (`var.x`, other resources)
+  are kept as opaque text. A policy that cannot be read is reported as a `[WARN]` and skipped. Policy-document data
+  blocks are counted only when a resource uses them, so nothing is counted twice.
+- A neutral format (`--adapter native`) that any IAM system can be exported into. See `corpus/samples/native_bindings.yml`.
+
+When you scan a whole repository, files that are not policies (package.json, CI config) are skipped silently,
+and the folders `.git`, `.terraform`, `node_modules`, `venv` are ignored.
+
+Statement ids in Terraform results look like `aws_iam_policy.my_policy#0` (resource address, then Sid or position).
+
+Native format:
+
+```yaml
+statements:
+  - id: org-owner
+    kind: binding              # policy | trust | binding
+    principals: ["user:alice@example.com"]
+    role: roles/owner
+    scope: organizations/123456
+```
+
+Suppressions file (YAML list): `rule`, optional `source` glob, optional `statement`, required `reason`, optional `expires` (YYYY-MM-DD).
+
+## Supported inputs (AWS, Azure, GCP)
+
+| Cloud | JSON | Terraform |
+|---|---|---|
+| AWS | identity/resource/trust policies (`Statement`) | `aws_*` `policy` / `assume_role_policy`, `aws_iam_policy_document` |
+| Azure | role definitions and role assignments (`az role definition list`, `az role assignment list`) | `azurerm_role_definition`, `azurerm_role_assignment` |
+| GCP | allow policies with `bindings` (add `"scope": "projects/x"` / `folders/..` / `organizations/..`), custom roles (`includedPermissions`) | `google_*_iam_binding`, `_member`, `_policy` (+ `data.google_iam_policy`) |
+
+The format is detected automatically. Notes and known limits:
+* Azure `NotActions` are not subtracted from `Actions`, so a role with `Actions: ["*"]` and many `NotActions` is still reported (the finding can overstate it).
+* In Terraform, `data.azurerm_subscription.*.id` is read as a whole subscription and `azurerm_management_group.*.id` as a management group (rule R12). Other references stay opaque.
+* The Azure/GCP lists in `iamrules/lists/` (escalation, sensitive, privileged roles) are starter lists. Validate them against public role definitions before reporting results.
+
+## Rules and data files
+
+Rule code is in `iamrules/rules.py`. The lists the rules use are plain YAML in `iamrules/lists/`
+(`escalation.yml`, `sensitive.yml`, `dataread.yml`, `roles.yml`, `principals.yml`, `conditions.yml`); edit them without touching code.
+
+Severity: `S = 100 * (0.4a + 0.3r + 0.1p + 0.2c) / 3`; finding severity = `max(S, base severity of the rule)`,
+with base Critical=90, High=70, Medium=40, Low=10. Bands used for labels: Critical >= 80, High >= 60, Medium >= 30, else Low.
+
+## Experiments
+
+```
+python -m pytest -q                                                       # unit tests
+python experiments/mutate.py corpus/seeds corpus/mutants                  # D4: generate labelled mutants
+python experiments/evaluate.py --dir corpus/mutants --labels corpus/mutants_labels.json --recall-only
+python experiments/evaluate.py --dir corpus/samples --labels corpus/labels.json
+python experiments/timing.py corpus/mutants --runs 5                      # speed and memory (RQ2)
+```
+
+## Real experiments: labelling workflow (paper Section 6)
+
+Read `LABELING_GUIDE.md` first; both reviewers follow it. Work from the project root.
+
+```
+# 1. Export the statements to a sheet (no tool findings in it). One command per dataset; --prefix keeps keys unique.
+python experiments/export_for_labeling.py datasets/iam-vulnerable --prefix iam-vulnerable/ --out labeling/iamvuln_sheet.csv
+python experiments/export_for_labeling.py datasets/cloudgoat      --prefix cloudgoat/      --out labeling/cloudgoat_sheet.csv
+python experiments/export_for_labeling.py datasets/terragoat      --prefix terragoat/      --out labeling/terragoat_sheet.csv
+#    (add --sample 150 --seed 42 to label only a random sample of a big dataset; write the seed in the paper)
+
+# 2. Each reviewer gets their OWN copy and fills the 'labels' column (R01,R03 / NONE / OTHER). No discussion yet.
+
+# 3. Agreement (report this kappa), then discuss each 'agree = no' row and fill the 'final' column
+python experiments/agreement.py labeling/cloudgoat_tarique.csv labeling/cloudgoat_ziaullah.csv --out labeling/cloudgoat_merged.csv
+
+# 4. Final labels
+python experiments/finalize_labels.py labeling/cloudgoat_merged.csv --out labeling/cloudgoat_labels.json
+
+# 5. Evaluate (statement level, with 95% bootstrap intervals)
+python experiments/evaluate.py --dir datasets/cloudgoat --prefix cloudgoat/ --labels labeling/cloudgoat_labels.json --csv cloudgoat_results.csv
+```
+
+To evaluate a baseline the same way, map its findings to rule ids (R01..R12) in a JSON file
+(`[{"source": "...", "statement_id": "...", "rule_id": "R03"}, ...]`) and run
+`evaluate.py --findings baseline.json --labels ... --statement-level --prefix ...`.
+
+Notes: Deny statements are not exported (they cannot widen access). A `data "aws_iam_policy_document"` block is
+counted only through the resource that uses it. Vulnerable-by-design repositories are full of deliberate problems,
+so they test recall well but say little about precision on normal code; add realistic repositories (D3).
+
+### External synthetic dataset (Mendeley, CC BY 4.0)
+
+`experiments/eval_profiles_dataset.py` scores the tool on *AWS IAM Policy Configuration Profiles Dataset for Cloud
+Misconfiguration Detection* (Shubho, Mendeley Data v1, 2026, DOI 10.17632/3pddspdv4v.1; download `iam_dataset.json`
+yourself, it is not bundled). It reports profile-level precision/recall with bootstrap intervals and recall per
+weakness type, using a mapping from the 11 weakness types to rules that was fixed from the meaning of each type.
+
+```
+python experiments/eval_profiles_dataset.py path\to\iam_dataset.json --csv per_profile.csv --json summary.json
+```
+
+Read its results with care: the data is synthetic, the flaws are injected in textbook form, labels are per profile,
+and some weakness types (missing encryption, MFA, general missing conditions) are not visible in policy text. Do not
+change rules or lists after looking at this dataset without saying so in the paper (post-hoc tuning), and re-test on
+data the change was not based on.
+
+### Important: these are smoke tests, not paper results
+
+The sample corpus was labelled by the author of the rules and the mutants are built to trigger the rules, so
+perfect scores here only show the code works. For the paper you need:
+
+- independent labels from two reviewers on real policies (D3), with Cohen's kappa;
+- external benchmarks (D2, e.g. vulnerable-by-design repositories) that were not written for this tool;
+- the baselines (Cloudsplaining, PMapper, Prowler) run on the same files, with their output mapped to the same labels.
+
+## Experimental workload-requirement comparison (new prototype)
+
+This adds a separate `compare` command alongside the existing 12-rule scanner. It compares parsed Allow statements with an explicit workload requirement file and reports potentially excess action/resource patterns and unmatched requirements. It is intentionally conservative and **does not prove effective permissions**; provider-specific conditions, role expansion, inheritance, boundaries, and full wildcard containment require further work.
+
+Example (offline; no cloud credentials needed):
+
+```
+python -m iamrules compare examples/requirement_comparison/aws_storage_policy.json --requirements dataset/requirements/aws_storage_reader.json
+python -m iamrules compare examples/requirement_comparison/aws_storage_policy.json --requirements dataset/requirements/aws_storage_reader.json --format json -o comparison.json
+```
+
+Requirement file schema:
+
+```
+{
+  "workload_id": "example",
+  "provider": "aws",
+  "required_actions": ["s3:GetObject"],
+  "required_resources": ["arn:aws:s3:::application-data/*"]
+}
+```
+
+For research use, treat findings as candidates for expert review, label the test cases independently, and report limitations. The comparator's current simple glob matching is a prototype and should not be presented as full AWS/Azure/GCP policy-semantic equivalence.

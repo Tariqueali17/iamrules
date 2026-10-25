@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadReports",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "iam:CreateUser"
+      ],
+      "Resource": [
+        "arn:aws:s3:::app-data/reports/2026"
+      ]
+    }
+  ]
+}

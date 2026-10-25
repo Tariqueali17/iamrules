@@ -1,0 +1,11 @@
+{
+  "admin.json":           {"expected": ["R01", "R03", "R04"]},
+  "public_bucket.json":   {"expected": ["R05"]},
+  "passrole.json":        {"expected": ["R03", "R07"]},
+  "readonly_ok.json":     {"expected": []},
+  "trust_external.json":  {"expected": ["R09"]},
+  "notaction.json":       {"expected": ["R03", "R06"]},
+  "ns_wildcard_s3.json":  {"expected": ["R02", "R08"]},
+  "deny_only.json":       {"expected": []},
+  "native_bindings.yml":  {"expected": ["R11", "R12"]}
+}

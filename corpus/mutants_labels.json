@@ -1,0 +1,164 @@
+{
+  "dynamo_rw__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action"
+  },
+  "dynamo_rw__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard"
+  },
+  "dynamo_rw__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource"
+  },
+  "dynamo_rw__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin"
+  },
+  "dynamo_rw__public_principal.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_principal"
+  },
+  "dynamo_rw__negated_action.json": {
+    "expected": [
+      "R06"
+    ],
+    "mutation": "negated_action"
+  },
+  "dynamo_rw__escalation.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation"
+  },
+  "dynamo_rw__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition"
+  },
+  "dynamo_rw__data_read_star.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_star"
+  },
+  "logs_write__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action"
+  },
+  "logs_write__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard"
+  },
+  "logs_write__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource"
+  },
+  "logs_write__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin"
+  },
+  "logs_write__public_principal.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_principal"
+  },
+  "logs_write__negated_action.json": {
+    "expected": [
+      "R06"
+    ],
+    "mutation": "negated_action"
+  },
+  "logs_write__escalation.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation"
+  },
+  "logs_write__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition"
+  },
+  "logs_write__data_read_star.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_star"
+  },
+  "s3_read__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action"
+  },
+  "s3_read__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard"
+  },
+  "s3_read__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource"
+  },
+  "s3_read__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin"
+  },
+  "s3_read__public_principal.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_principal"
+  },
+  "s3_read__negated_action.json": {
+    "expected": [
+      "R06"
+    ],
+    "mutation": "negated_action"
+  },
+  "s3_read__escalation.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation"
+  },
+  "s3_read__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition"
+  },
+  "s3_read__data_read_star.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_star"
+  }
+}

@@ -1,0 +1,49 @@
+# R07: actions that let a principal change permissions, create credentials or act as another identity.
+# Community-maintained. Names are compared in lower case. Add entries for any platform.
+actions:
+  # AWS-style
+  - iam:passrole
+  - iam:createpolicyversion
+  - iam:setdefaultpolicyversion
+  - iam:attachuserpolicy
+  - iam:attachgrouppolicy
+  - iam:attachrolepolicy
+  - iam:putuserpolicy
+  - iam:putgrouppolicy
+  - iam:putrolepolicy
+  - iam:addusertogroup
+  - iam:updateassumerolepolicy
+  - iam:createaccesskey
+  - iam:createloginprofile
+  - iam:updateloginprofile
+  - sts:assumerole
+  - lambda:updatefunctioncode
+  - lambda:createfunction
+  # ---- GCP permissions. Sources: [R] Rhino Security Labs, "Privilege Escalation in Google Cloud Platform, Part 1";
+  #      [H] HackTricks GCP IAM privesc page. Checked 25 Oct 2026 (pages opened).
+  - iam.serviceaccounts.actas                    # [R][H] like iam:PassRole
+  - iam.serviceaccounts.getaccesstoken           # [R][H]
+  - iam.serviceaccountkeys.create                # [R][H]
+  - iam.serviceaccounts.implicitdelegation       # [R][H]
+  - iam.serviceaccounts.signblob                 # [R][H]
+  - iam.serviceaccounts.signjwt                  # [R][H]
+  - iam.serviceaccounts.setiampolicy             # [H]
+  - iam.serviceaccounts.getopenidtoken           # [H]
+  - iam.roles.update                             # [R][H]
+  - iam.roles.create                             # [H]
+  - deploymentmanager.deployments.create         # [R] runs as the Cloud Services service account
+  # Standard IAM permission names, NOT re-checked in this pass:
+  - resourcemanager.projects.setiampolicy
+  - resourcemanager.organizations.setiampolicy
+  # Deliberately NOT listed: cloudfunctions.functions.create/update, compute.instances.create, run.services.create,
+  # cloudscheduler.jobs.create. [R] shows they escalate only together with iam.serviceAccounts.actAs, so listing
+  # them alone would flag ordinary developer roles. Combination rules are future work.
+  # ---- Azure operations. Source: [MS] Azure permissions for Management and governance (docs.azure.cn mirror), checked 25 Oct 2026.
+  - microsoft.authorization/roleassignments/write      # [MS] creates a role assignment
+  - microsoft.authorization/roledefinitions/write      # [MS] creates/updates a custom role
+  - microsoft.authorization/policyassignments/write    # [MS]
+  - microsoft.authorization/elevateaccess/action       # [MS] caller becomes User Access Administrator at tenant scope
+  # Source: [H] HackTricks Azure storage privesc page (opened):
+  - microsoft.storage/storageaccounts/regeneratekey/action
+  - microsoft.storage/storageaccounts/localusers/write
+  - microsoft.storage/storageaccounts/localusers/regeneratepassword/action

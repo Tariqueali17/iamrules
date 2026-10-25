@@ -1,0 +1,18 @@
+# A condition is "restricting" if it mentions one of these tokens (case-insensitive substring).
+restricting_tokens:
+  - multifactorauth
+  - mfa
+  - sourceip
+  - sourcevpc
+  - sourcevpce
+  - externalid
+  - principalorgid
+  - principalarn
+  - sourcearn
+  - sourceaccount
+  - request.auth
+  - resource.name
+  - ipaddress
+  - "@principal["        # Azure ABAC role-assignment conditions
+  - "@environment["
+  - "@resource["

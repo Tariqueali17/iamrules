@@ -1,0 +1,23 @@
+# R10: actions that read stored data, secrets or key material.
+actions:
+  - s3:getobject
+  - s3:getobjectversion
+  - dynamodb:scan
+  - dynamodb:query
+  - dynamodb:getitem
+  - dynamodb:batchgetitem
+  - kms:decrypt
+  - secretsmanager:getsecretvalue
+  - ssm:getparameter
+  - ssm:getparameters
+  - ssm:getparametersbypath
+  - redshift:getclustercredentials
+  # GCP-style
+  - storage.objects.get
+  - secretmanager.versions.access
+  - bigquery.tables.getdata
+  # Azure-style
+  - microsoft.storage/storageaccounts/listkeys/action     # [H] returns account keys = full data access
+  - microsoft.storage/storageaccounts/restoreblobranges/action  # [H] recovers soft-deleted data
+  - microsoft.storage/storageaccounts/blobservices/containers/blobs/read
+  - microsoft.keyvault/vaults/secrets/getsecret/action

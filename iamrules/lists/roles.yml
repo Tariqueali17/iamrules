@@ -1,0 +1,37 @@
+# R11: role names that count as privileged (lower case).
+privileged_roles:
+  - owner
+  - contributor
+  - user access administrator
+  - administrator
+  - administratoraccess
+  - poweruseraccess
+  - admin
+  - cluster-admin
+  - roles/owner
+  - roles/editor
+  - roles/iam.securityadmin
+  - roles/iam.serviceaccountuser
+  - roles/iam.serviceaccountadmin
+  # Azure built-in role GUIDs (verified against learn.microsoft.com/azure/role-based-access-control/built-in-roles)
+  - 8e3af657-a8ff-443c-a75c-2fe8c4bcb635   # Owner
+  - b24988ac-6180-42a0-ab88-20f7382dd24c   # Contributor
+  - 18d7d88d-d35e-4fb5-a5c3-7773c20a72d9   # User Access Administrator
+  - f58310d9-a9f6-439a-9e8d-f62e7b41a168   # Role Based Access Control Administrator
+  - role based access control administrator
+  # Azure: Microsoft's own 'Privileged' category (docs.azure.cn built-in-roles/privileged, opened 25 Oct 2026) also lists
+  - a8889054-8d42-49c9-bc1c-52486c10e7cd   # Reservations Administrator
+  - reservations administrator
+  # GCP: starter entries, role names NOT re-checked against Google's role reference in this pass
+  - roles/resourcemanager.organizationadmin
+  - roles/resourcemanager.projectiamadmin
+  - roles/iam.serviceaccounttokencreator
+
+# R12: regular expressions (on the lower-cased scope) that mark a scope as broad.
+broad_scope_patterns:
+  - '^/$'
+  - '^\*$'
+  - '^organizations/'
+  - '^folders/'
+  - '^/providers/microsoft\.management/managementgroups/[^/]+/?$'
+  - '^/subscriptions/[^/]+/?$'

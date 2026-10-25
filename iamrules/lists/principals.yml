@@ -1,0 +1,9 @@
+# R05: principal values that mean "anyone" (lower case).
+public_principals:
+  - "*"
+  - allusers
+  - allauthenticatedusers
+  - anonymous
+  - system:anonymous
+  - system:unauthenticated
+  - system:authenticated

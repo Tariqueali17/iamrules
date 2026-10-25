@@ -1,0 +1,3 @@
+pyyaml
+pytest
+python-hcl2>=7

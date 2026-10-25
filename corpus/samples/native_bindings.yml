@@ -1,0 +1,12 @@
+# Native (vendor-neutral) format: role bindings
+statements:
+  - id: org-owner
+    kind: binding
+    principals: ["user:alice@example.com"]
+    role: roles/owner
+    scope: organizations/123456
+  - id: project-viewer
+    kind: binding
+    principals: ["group:dev@example.com"]
+    role: roles/viewer
+    scope: projects/my-project

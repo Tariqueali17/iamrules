@@ -1,0 +1,31 @@
+# R08: sensitive actions that should normally carry a restricting condition (MFA, source network, etc.).
+actions:
+  - iam:createuser
+  - iam:deleteuser
+  - iam:createrole
+  - iam:deleterole
+  - iam:deleteuserpolicy
+  - kms:decrypt
+  - kms:schedulekeydeletion
+  - kms:disablekey
+  - secretsmanager:getsecretvalue
+  - secretsmanager:deletesecret
+  - s3:deletebucket
+  - s3:putbucketpolicy
+  - s3:putbucketacl
+  - ec2:authorizesecuritygroupingress
+  - cloudtrail:stoplogging
+  - cloudtrail:deletetrail
+  - organizations:leaveorganization
+  - rds:deletedbinstance
+  # GCP-style
+  - storage.buckets.delete
+  - storage.buckets.setiampolicy
+  - cloudkms.cryptokeyversions.destroy
+  - logging.sinks.delete
+  # Azure-style (first group checked against [MS] Management and governance page, 25 Oct 2026; rest not re-checked)
+  - microsoft.authorization/roleassignments/delete
+  - microsoft.authorization/locks/delete
+  - microsoft.keyvault/vaults/delete
+  - microsoft.storage/storageaccounts/delete
+  - microsoft.network/networksecuritygroups/securityrules/write
