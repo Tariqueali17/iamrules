@@ -1,0 +1,11 @@
+{
+  "scope": "projects/app-prod",
+  "bindings": [
+    {
+      "role": "roles/pubsub.subscriber",
+      "members": [
+        "allAuthenticatedUsers"
+      ]
+    }
+  ]
+}

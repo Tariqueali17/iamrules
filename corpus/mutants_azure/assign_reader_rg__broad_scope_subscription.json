@@ -1,0 +1,7 @@
+{
+  "name": "assign-reader-rg",
+  "principalId": "11111111-1111-1111-1111-111111111111",
+  "principalType": "Group",
+  "roleDefinitionName": "Reader",
+  "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+}

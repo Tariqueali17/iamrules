@@ -1,0 +1,17 @@
+{
+  "roleName": "blob-reader",
+  "assignableScopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.Storage/storageAccounts/blobServices/containers/read"
+      ],
+      "notActions": [],
+      "dataActions": [
+        "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+      ]
+    }
+  ]
+}

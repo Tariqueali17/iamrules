@@ -1,0 +1,15 @@
+{
+  "roleName": "web-restarter",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "*"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

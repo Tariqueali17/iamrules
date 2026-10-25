@@ -1,0 +1,11 @@
+{
+  "scope": "organizations/987654321",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "serviceAccount:worker@app-prod.iam.gserviceaccount.com"
+      ]
+    }
+  ]
+}

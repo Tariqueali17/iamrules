@@ -1,0 +1,15 @@
+{
+  "roleName": "vm-reader",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "*"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

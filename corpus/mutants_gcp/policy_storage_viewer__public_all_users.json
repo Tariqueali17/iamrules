@@ -1,0 +1,17 @@
+{
+  "scope": "projects/app-prod",
+  "bindings": [
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "allUsers"
+      ]
+    },
+    {
+      "role": "roles/logging.logWriter",
+      "members": [
+        "serviceAccount:app@app-prod.iam.gserviceaccount.com"
+      ]
+    }
+  ]
+}

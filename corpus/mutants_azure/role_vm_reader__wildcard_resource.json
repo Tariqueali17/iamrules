@@ -1,0 +1,16 @@
+{
+  "roleName": "vm-reader",
+  "assignableScopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000000"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.Compute/virtualMachines/read",
+        "Microsoft.Compute/virtualMachines/write"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

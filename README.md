@@ -166,3 +166,23 @@ Requirement file schema:
 ```
 
 For research use, treat findings as candidates for expert review, label the test cases independently, and report limitations. The comparator's current simple glob matching is a prototype and should not be presented as full AWS/Azure/GCP policy-semantic equivalence.
+
+## Azure and GCP test cases (mutants)
+
+Public vulnerable data for Azure and GCP is sparse, so `experiments/mutate.py` also builds mutants for them:
+
+```
+python experiments/mutate.py corpus/seeds_azure corpus/mutants_azure --cloud azure      # 28 mutants
+python experiments/mutate.py corpus/seeds_gcp   corpus/mutants_gcp   --cloud gcp        # 16 mutants
+python experiments/evaluate.py --dir corpus/mutants_azure --labels corpus/mutants_azure_labels.json --recall-only
+```
+
+The seeds are least-privilege policies (the tool reports nothing on them). Each mutation adds one over-permission and
+records the rule that should fire.
+
+**What these mutants are and are not.** They are designed from the rule list, so every rule fires on its own case
+(recall 1.000). This is a regression check, not a result. It cannot show accuracy on real policies and says nothing about
+false positives. Real policies with independently assigned labels are still needed for the paper's numbers.
+Not covered for Azure/GCP: R06 (negated grant) and R09 (trust), which have no direct equivalent in the seeds.
+Note: a GCP custom role has no resource list, so the adapter treats it as applying to every resource; any write
+permission in such a role will fire R03. This is a known limitation.

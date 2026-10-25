@@ -1,0 +1,17 @@
+{
+  "scope": "folders/123456789",
+  "bindings": [
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "group:data-readers@example.com"
+      ]
+    },
+    {
+      "role": "roles/logging.logWriter",
+      "members": [
+        "serviceAccount:app@app-prod.iam.gserviceaccount.com"
+      ]
+    }
+  ]
+}

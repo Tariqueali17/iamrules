@@ -1,0 +1,116 @@
+{
+  "policy_pubsub__privileged_basic_role.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_basic_role",
+    "cloud": "gcp"
+  },
+  "policy_pubsub__privileged_service_account_user.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_service_account_user",
+    "cloud": "gcp"
+  },
+  "policy_pubsub__broad_scope_folder.json": {
+    "expected": [
+      "R12"
+    ],
+    "mutation": "broad_scope_folder",
+    "cloud": "gcp"
+  },
+  "policy_pubsub__owner_at_organization.json": {
+    "expected": [
+      "R11",
+      "R12"
+    ],
+    "mutation": "owner_at_organization",
+    "cloud": "gcp"
+  },
+  "policy_pubsub__public_all_users.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_all_users",
+    "cloud": "gcp"
+  },
+  "policy_pubsub__public_all_authenticated_users.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_all_authenticated_users",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__privileged_basic_role.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_basic_role",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__privileged_service_account_user.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_service_account_user",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__broad_scope_folder.json": {
+    "expected": [
+      "R12"
+    ],
+    "mutation": "broad_scope_folder",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__owner_at_organization.json": {
+    "expected": [
+      "R11",
+      "R12"
+    ],
+    "mutation": "owner_at_organization",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__public_all_users.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_all_users",
+    "cloud": "gcp"
+  },
+  "policy_storage_viewer__public_all_authenticated_users.json": {
+    "expected": [
+      "R05"
+    ],
+    "mutation": "public_all_authenticated_users",
+    "cloud": "gcp"
+  },
+  "role_inventory_lister__escalation_actas.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_actas",
+    "cloud": "gcp"
+  },
+  "role_inventory_lister__escalation_signblob.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_signblob",
+    "cloud": "gcp"
+  },
+  "role_inventory_lister__data_read_secret.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_secret",
+    "cloud": "gcp"
+  },
+  "role_inventory_lister__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition",
+    "cloud": "gcp"
+  }
+}

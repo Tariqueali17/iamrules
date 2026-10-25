@@ -1,0 +1,17 @@
+{
+  "roleName": "web-restarter",
+  "assignableScopes": [
+    "/"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.Web/sites/read",
+        "Microsoft.Web/sites/restart/action",
+        "Microsoft.Authorization/elevateAccess/action"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

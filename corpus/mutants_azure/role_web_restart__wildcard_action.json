@@ -1,0 +1,15 @@
+{
+  "roleName": "web-restarter",
+  "assignableScopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "*"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

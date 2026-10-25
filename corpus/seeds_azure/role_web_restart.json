@@ -1,0 +1,16 @@
+{
+  "roleName": "web-restarter",
+  "assignableScopes": [
+    "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app"
+  ],
+  "permissions": [
+    {
+      "actions": [
+        "Microsoft.Web/sites/read",
+        "Microsoft.Web/sites/restart/action"
+      ],
+      "notActions": [],
+      "dataActions": []
+    }
+  ]
+}

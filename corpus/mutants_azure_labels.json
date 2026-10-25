@@ -1,0 +1,199 @@
+{
+  "assign_reader_rg__privileged_role_owner.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_role_owner",
+    "cloud": "azure"
+  },
+  "assign_reader_rg__privileged_role_by_guid.json": {
+    "expected": [
+      "R11"
+    ],
+    "mutation": "privileged_role_by_guid",
+    "cloud": "azure"
+  },
+  "assign_reader_rg__broad_scope_subscription.json": {
+    "expected": [
+      "R12"
+    ],
+    "mutation": "broad_scope_subscription",
+    "cloud": "azure"
+  },
+  "assign_reader_rg__owner_at_subscription.json": {
+    "expected": [
+      "R11",
+      "R12"
+    ],
+    "mutation": "owner_at_subscription",
+    "cloud": "azure"
+  },
+  "role_blob_reader__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action",
+    "cloud": "azure"
+  },
+  "role_blob_reader__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard",
+    "cloud": "azure"
+  },
+  "role_blob_reader__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource",
+    "cloud": "azure"
+  },
+  "role_blob_reader__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin",
+    "cloud": "azure"
+  },
+  "role_blob_reader__escalation_role_assignment_write.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_role_assignment_write",
+    "cloud": "azure"
+  },
+  "role_blob_reader__escalation_elevate_access.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_elevate_access",
+    "cloud": "azure"
+  },
+  "role_blob_reader__data_read_list_keys.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_list_keys",
+    "cloud": "azure"
+  },
+  "role_blob_reader__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition",
+    "cloud": "azure"
+  },
+  "role_vm_reader__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action",
+    "cloud": "azure"
+  },
+  "role_vm_reader__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard",
+    "cloud": "azure"
+  },
+  "role_vm_reader__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource",
+    "cloud": "azure"
+  },
+  "role_vm_reader__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin",
+    "cloud": "azure"
+  },
+  "role_vm_reader__escalation_role_assignment_write.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_role_assignment_write",
+    "cloud": "azure"
+  },
+  "role_vm_reader__escalation_elevate_access.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_elevate_access",
+    "cloud": "azure"
+  },
+  "role_vm_reader__data_read_list_keys.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_list_keys",
+    "cloud": "azure"
+  },
+  "role_vm_reader__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition",
+    "cloud": "azure"
+  },
+  "role_web_restart__wildcard_action.json": {
+    "expected": [
+      "R01"
+    ],
+    "mutation": "wildcard_action",
+    "cloud": "azure"
+  },
+  "role_web_restart__namespace_wildcard.json": {
+    "expected": [
+      "R02"
+    ],
+    "mutation": "namespace_wildcard",
+    "cloud": "azure"
+  },
+  "role_web_restart__wildcard_resource.json": {
+    "expected": [
+      "R03"
+    ],
+    "mutation": "wildcard_resource",
+    "cloud": "azure"
+  },
+  "role_web_restart__full_admin.json": {
+    "expected": [
+      "R04"
+    ],
+    "mutation": "full_admin",
+    "cloud": "azure"
+  },
+  "role_web_restart__escalation_role_assignment_write.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_role_assignment_write",
+    "cloud": "azure"
+  },
+  "role_web_restart__escalation_elevate_access.json": {
+    "expected": [
+      "R07"
+    ],
+    "mutation": "escalation_elevate_access",
+    "cloud": "azure"
+  },
+  "role_web_restart__data_read_list_keys.json": {
+    "expected": [
+      "R10"
+    ],
+    "mutation": "data_read_list_keys",
+    "cloud": "azure"
+  },
+  "role_web_restart__sensitive_no_condition.json": {
+    "expected": [
+      "R08"
+    ],
+    "mutation": "sensitive_no_condition",
+    "cloud": "azure"
+  }
+}

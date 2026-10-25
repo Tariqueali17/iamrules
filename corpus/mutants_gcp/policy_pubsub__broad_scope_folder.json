@@ -1,0 +1,11 @@
+{
+  "scope": "folders/123456789",
+  "bindings": [
+    {
+      "role": "roles/pubsub.subscriber",
+      "members": [
+        "serviceAccount:worker@app-prod.iam.gserviceaccount.com"
+      ]
+    }
+  ]
+}
