@@ -195,7 +195,7 @@ def test_gcp_chain_only_permissions_are_not_flagged(tmp_path):
     write(tmp_path, "r.json", {"name": "projects/p/roles/dev", "includedPermissions": [
         "cloudfunctions.functions.create", "compute.instances.create", "run.services.create"]})
     found, _, _ = by_stmt(tmp_path)
-    assert "R07" not in found.get("projects/p/roles/dev", set())   # R03 (resource '*') may fire; escalation must not
+    assert found.get("projects/p/roles/dev", set()) == set()   # chain-only permissions: no escalation; R03 does not apply to role definitions
 
 
 def test_azure_elevate_access_and_list_keys(tmp_path):
@@ -206,3 +206,11 @@ def test_azure_elevate_access_and_list_keys(tmp_path):
     found, _, _ = by_stmt(tmp_path)
     assert "R07" in found["elevate"]
     assert "R10" in found["keys"]
+
+
+def test_r03_not_applied_to_role_definitions(tmp_path):
+    write(tmp_path, "az.json", {"roleName": "writer", "assignableScopes": ["/"],
+                                "permissions": [{"actions": ["Microsoft.Compute/virtualMachines/write"]}]})
+    write(tmp_path, "gcp.json", {"name": "projects/p/roles/w", "includedPermissions": ["compute.instances.create"]})
+    found, _, _ = by_stmt(tmp_path)
+    assert "R03" not in found.get("writer", set()) and "R03" not in found.get("projects/p/roles/w", set())

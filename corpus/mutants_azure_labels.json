@@ -42,13 +42,6 @@
     "mutation": "namespace_wildcard",
     "cloud": "azure"
   },
-  "role_blob_reader__wildcard_resource.json": {
-    "expected": [
-      "R03"
-    ],
-    "mutation": "wildcard_resource",
-    "cloud": "azure"
-  },
   "role_blob_reader__full_admin.json": {
     "expected": [
       "R04"
@@ -98,13 +91,6 @@
     "mutation": "namespace_wildcard",
     "cloud": "azure"
   },
-  "role_vm_reader__wildcard_resource.json": {
-    "expected": [
-      "R03"
-    ],
-    "mutation": "wildcard_resource",
-    "cloud": "azure"
-  },
   "role_vm_reader__full_admin.json": {
     "expected": [
       "R04"
@@ -152,13 +138,6 @@
       "R02"
     ],
     "mutation": "namespace_wildcard",
-    "cloud": "azure"
-  },
-  "role_web_restart__wildcard_resource.json": {
-    "expected": [
-      "R03"
-    ],
-    "mutation": "wildcard_resource",
     "cloud": "azure"
   },
   "role_web_restart__full_admin.json": {

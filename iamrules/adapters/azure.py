@@ -61,7 +61,7 @@ def _definition(d, i: int, source: str) -> list[Statement]:
             continue                                               # NotActions alone grant nothing
         out.append(Statement(
             id=name if len(perms) == 1 else f"{name}#{j}", source=source, effect="Allow", actions=actions,
-            resources=definition_resources(scopes), scope=", ".join(scopes) or None, kind="policy", raw=d))
+            resources=definition_resources(scopes), scope=", ".join(scopes) or None, kind="role_definition", raw=d))
     return out
 
 

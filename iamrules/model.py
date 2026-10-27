@@ -22,6 +22,8 @@ class Statement:
       policy  - an ordinary permission statement
       trust   - a statement that lets a principal assume an identity
       binding - a role/scope assignment (role + scope instead of actions + resources)
+      role_definition - an Azure role definition or GCP custom role; it has no resource of its own
+                        (resources is a placeholder), so R03 does not apply to it
     """
 
     id: str

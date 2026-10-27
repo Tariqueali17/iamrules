@@ -111,12 +111,6 @@ def az_namespace_wildcard(d):
     _perm(d)["actions"] = ["Microsoft.Compute/*"]
 
 
-def az_wildcard_resource(d):
-    # a role that can be assigned across the whole subscription and has a non-read action
-    d["assignableScopes"] = [AZ_SUB]
-    _perm(d)["actions"] = list(_perm(d)["actions"]) + ["Microsoft.Compute/virtualMachines/write"]
-
-
 def az_full_admin(d):
     d["assignableScopes"] = ["/"]
     _perm(d)["actions"] = ["*"]
@@ -162,7 +156,6 @@ def az_owner_at_subscription(d):
 AZURE_ROLE_MUTATIONS = {
     "wildcard_action": (["R01"], az_wildcard_action),
     "namespace_wildcard": (["R02"], az_namespace_wildcard),
-    "wildcard_resource": (["R03"], az_wildcard_resource),
     "full_admin": (["R04"], az_full_admin),
     "escalation_role_assignment_write": (["R07"], az_escalation),
     "escalation_elevate_access": (["R07"], az_elevate_access),

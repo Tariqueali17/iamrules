@@ -58,7 +58,7 @@ def compare_statements(statements: list[Statement], requirements: dict[str, Any]
     for st in statements:
         if not st.is_allow:
             continue
-        if st.kind != "policy":
+        if st.kind not in ("policy", "role_definition"):
             review_items.append({"source": st.source, "statement_id": st.id,
                                  "reason": f"Statement kind '{st.kind}' needs provider-specific effective-access resolution."})
             continue

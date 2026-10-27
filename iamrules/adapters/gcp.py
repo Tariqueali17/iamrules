@@ -57,7 +57,7 @@ def parse(doc, source: str) -> list[Statement]:
             perms = [str(p) for p in as_list(ci(item, "includedPermissions"))]
             if perms:
                 out.append(Statement(id=str(ci(item, "name", "title") or f"role{k}"), source=source, effect="Allow",
-                                     actions=perms, resources=["*"], kind="policy", raw=item))
+                                     actions=perms, resources=["*"], kind="role_definition", raw=item))
             continue
         pol = _policy_part(item)
         if pol is None:

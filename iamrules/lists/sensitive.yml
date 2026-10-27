@@ -29,3 +29,5 @@ actions:
   - microsoft.keyvault/vaults/delete
   - microsoft.storage/storageaccounts/delete
   - microsoft.network/networksecuritygroups/securityrules/write
+  - s3:deleteobject
+  - dynamodb:deleteitem

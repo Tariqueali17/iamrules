@@ -134,6 +134,8 @@ def r02(stmt, ctx):
 def r03(stmt, ctx):
     if not stmt.is_allow or stmt.not_resources or not (stmt.actions or stmt.not_actions):
         return None
+    if stmt.kind == "role_definition":
+        return None   # a role definition names no resources; where it applies is decided when it is assigned
     # A NotAction list allows everything except the listed actions, which always includes non-read actions.
     non_read = stmt.not_actions or any(not is_read_only(a) for a in stmt.actions)
     if has_bare_star(stmt.resources) and non_read:

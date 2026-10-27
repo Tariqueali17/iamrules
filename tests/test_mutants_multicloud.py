@@ -30,7 +30,7 @@ def test_seeds_are_clean(cloud, seeds):
     assert n > 0 and findings == []
 
 
-@pytest.mark.parametrize("cloud,seeds,count", [("azure", "seeds_azure", 28), ("gcp", "seeds_gcp", 16)])
+@pytest.mark.parametrize("cloud,seeds,count", [("azure", "seeds_azure", 25), ("gcp", "seeds_gcp", 16)])
 def test_expected_rules_fire_on_mutants(tmp_path, cloud, seeds, count):
     out = tmp_path / f"mutants_{cloud}"
     mutate.main(str(ROOT / "corpus" / seeds), str(out), cloud)
