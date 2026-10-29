@@ -290,6 +290,19 @@ def _document_from_data_block(body: dict) -> dict:
 _DIR_DOCS: dict = {}
 
 
+_PARSED: dict = {}
+
+
+def _parsed_tf(f: Path, hcl2) -> dict:
+    """Parse a .tf file once per run (siblings are needed by every file in the folder). Keyed by path, mtime and size."""
+    st = f.stat()
+    key = (str(f), st.st_mtime_ns, st.st_size)
+    if key not in _PARSED:
+        with f.open(encoding="utf-8") as fh:
+            _PARSED[key] = hcl2.load(fh)
+    return _PARSED[key]
+
+
 def _docs_in_dir(tf_dir: Path, hcl2, own: dict) -> dict:
     """Policy documents defined anywhere in the same folder (modules split them over several files)."""
     key = str(tf_dir)
@@ -297,8 +310,7 @@ def _docs_in_dir(tf_dir: Path, hcl2, own: dict) -> dict:
         found = {}
         for f in sorted(tf_dir.glob("*.tf")):
             try:
-                with f.open(encoding="utf-8") as fh:
-                    found.update(_docs_in_body(hcl2.load(fh)))
+                found.update(_docs_in_body(_parsed_tf(f, hcl2)))
             except Exception:
                 continue
         _DIR_DOCS[key] = found
@@ -434,8 +446,7 @@ def parse(doc, source: str):
     for f in sorted(tf_dir.glob("*.tf")):                    # google_iam_policy data blocks may live in a sibling file
         if str(f) != str(doc.get("__file__", "")):
             try:
-                with f.open(encoding="utf-8") as fh:
-                    gdocs = {**_gcp_docs_in_body(hcl2.load(fh)), **gdocs}
+                gdocs = {**_gcp_docs_in_body(_parsed_tf(f, hcl2)), **gdocs}
             except Exception:
                 continue
 
