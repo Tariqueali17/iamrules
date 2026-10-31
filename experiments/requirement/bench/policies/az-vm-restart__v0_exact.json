@@ -1,0 +1,14 @@
+{
+ "Name": "az-vm-restart",
+ "IsCustom": true,
+ "Description": "restart virtual machines",
+ "Actions": [
+  "Microsoft.Compute/virtualMachines/restart/action"
+ ],
+ "NotActions": [],
+ "DataActions": [],
+ "NotDataActions": [],
+ "AssignableScopes": [
+  "/subscriptions/00000000-0000-0000-0000-000000000000"
+ ]
+}

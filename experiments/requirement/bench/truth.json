@@ -1,0 +1,754 @@
+{
+ "aws-s3-reader__v0_exact": {
+  "workload": "aws-s3-reader",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-s3-reader__v1_extra_action": {
+  "workload": "aws-s3-reader",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "s3:deleteobject"
+  ]
+ },
+ "aws-s3-reader__v2_service_wildcard": {
+  "workload": "aws-s3-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "s3:*"
+  ]
+ },
+ "aws-s3-reader__v3_wide_resource": {
+  "workload": "aws-s3-reader",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-s3-reader__v4_extra_resource": {
+  "workload": "aws-s3-reader",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:s3:::other-data/*"
+  ]
+ },
+ "aws-s3-reader__v5_split_statements": {
+  "workload": "aws-s3-reader",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-s3-writer__v0_exact": {
+  "workload": "aws-s3-writer",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-s3-writer__v1_extra_action": {
+  "workload": "aws-s3-writer",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "s3:deletebucket"
+  ]
+ },
+ "aws-s3-writer__v2_service_wildcard": {
+  "workload": "aws-s3-writer",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "s3:*"
+  ]
+ },
+ "aws-s3-writer__v3_wide_resource": {
+  "workload": "aws-s3-writer",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-s3-writer__v4_extra_resource": {
+  "workload": "aws-s3-writer",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:s3:::backups/*"
+  ]
+ },
+ "aws-s3-writer__v5_split_statements": {
+  "workload": "aws-s3-writer",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ddb-reader__v0_exact": {
+  "workload": "aws-ddb-reader",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ddb-reader__v1_extra_action": {
+  "workload": "aws-ddb-reader",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "dynamodb:deletetable"
+  ]
+ },
+ "aws-ddb-reader__v2_service_wildcard": {
+  "workload": "aws-ddb-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "dynamodb:*"
+  ]
+ },
+ "aws-ddb-reader__v3_wide_resource": {
+  "workload": "aws-ddb-reader",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-ddb-reader__v4_extra_resource": {
+  "workload": "aws-ddb-reader",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:dynamodb:us-east-1:111122223333:table/users"
+  ]
+ },
+ "aws-ddb-reader__v5_split_statements": {
+  "workload": "aws-ddb-reader",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ddb-writer__v0_exact": {
+  "workload": "aws-ddb-writer",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ddb-writer__v1_extra_action": {
+  "workload": "aws-ddb-writer",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "dynamodb:batchwriteitem"
+  ]
+ },
+ "aws-ddb-writer__v2_service_wildcard": {
+  "workload": "aws-ddb-writer",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "dynamodb:*"
+  ]
+ },
+ "aws-ddb-writer__v3_wide_resource": {
+  "workload": "aws-ddb-writer",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-ddb-writer__v4_extra_resource": {
+  "workload": "aws-ddb-writer",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:dynamodb:us-east-1:111122223333:table/audit"
+  ]
+ },
+ "aws-ddb-writer__v5_split_statements": {
+  "workload": "aws-ddb-writer",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-sqs-consumer__v0_exact": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-sqs-consumer__v1_extra_action": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "sqs:purgequeue"
+  ]
+ },
+ "aws-sqs-consumer__v2_service_wildcard": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "sqs:*"
+  ]
+ },
+ "aws-sqs-consumer__v3_wide_resource": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-sqs-consumer__v4_extra_resource": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:sqs:us-east-1:111122223333:billing"
+  ]
+ },
+ "aws-sqs-consumer__v5_split_statements": {
+  "workload": "aws-sqs-consumer",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-sns-publisher__v0_exact": {
+  "workload": "aws-sns-publisher",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-sns-publisher__v1_extra_action": {
+  "workload": "aws-sns-publisher",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "sns:deletetopic"
+  ]
+ },
+ "aws-sns-publisher__v2_service_wildcard": {
+  "workload": "aws-sns-publisher",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "sns:*"
+  ]
+ },
+ "aws-sns-publisher__v3_wide_resource": {
+  "workload": "aws-sns-publisher",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-sns-publisher__v4_extra_resource": {
+  "workload": "aws-sns-publisher",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:sns:us-east-1:111122223333:ops"
+  ]
+ },
+ "aws-sns-publisher__v5_split_statements": {
+  "workload": "aws-sns-publisher",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-lambda-invoker__v0_exact": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-lambda-invoker__v1_extra_action": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "lambda:updatefunctioncode"
+  ]
+ },
+ "aws-lambda-invoker__v2_service_wildcard": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "lambda:*"
+  ]
+ },
+ "aws-lambda-invoker__v3_wide_resource": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-lambda-invoker__v4_extra_resource": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:lambda:us-east-1:111122223333:function:payments"
+  ]
+ },
+ "aws-lambda-invoker__v5_split_statements": {
+  "workload": "aws-lambda-invoker",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-secrets-reader__v0_exact": {
+  "workload": "aws-secrets-reader",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-secrets-reader__v1_extra_action": {
+  "workload": "aws-secrets-reader",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "secretsmanager:deletesecret"
+  ]
+ },
+ "aws-secrets-reader__v2_service_wildcard": {
+  "workload": "aws-secrets-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "secretsmanager:*"
+  ]
+ },
+ "aws-secrets-reader__v3_wide_resource": {
+  "workload": "aws-secrets-reader",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-secrets-reader__v4_extra_resource": {
+  "workload": "aws-secrets-reader",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:secretsmanager:us-east-1:111122223333:secret:api-key-ghijkl"
+  ]
+ },
+ "aws-secrets-reader__v5_split_statements": {
+  "workload": "aws-secrets-reader",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-kms-user__v0_exact": {
+  "workload": "aws-kms-user",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-kms-user__v1_extra_action": {
+  "workload": "aws-kms-user",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "kms:schedulekeydeletion"
+  ]
+ },
+ "aws-kms-user__v2_service_wildcard": {
+  "workload": "aws-kms-user",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "kms:*"
+  ]
+ },
+ "aws-kms-user__v3_wide_resource": {
+  "workload": "aws-kms-user",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-kms-user__v4_extra_resource": {
+  "workload": "aws-kms-user",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:kms:us-east-1:111122223333:key/abcd1234-ab12-cd34-ef56-0987654321ba"
+  ]
+ },
+ "aws-kms-user__v5_split_statements": {
+  "workload": "aws-kms-user",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-logs-writer__v0_exact": {
+  "workload": "aws-logs-writer",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-logs-writer__v1_extra_action": {
+  "workload": "aws-logs-writer",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "logs:deleteloggroup"
+  ]
+ },
+ "aws-logs-writer__v2_service_wildcard": {
+  "workload": "aws-logs-writer",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "logs:*"
+  ]
+ },
+ "aws-logs-writer__v3_wide_resource": {
+  "workload": "aws-logs-writer",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-logs-writer__v4_extra_resource": {
+  "workload": "aws-logs-writer",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:logs:us-east-1:111122223333:log-group:/app/db:*"
+  ]
+ },
+ "aws-logs-writer__v5_split_statements": {
+  "workload": "aws-logs-writer",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ecr-puller__v0_exact": {
+  "workload": "aws-ecr-puller",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ecr-puller__v1_extra_action": {
+  "workload": "aws-ecr-puller",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "ecr:deleterepository"
+  ]
+ },
+ "aws-ecr-puller__v2_service_wildcard": {
+  "workload": "aws-ecr-puller",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "ecr:*"
+  ]
+ },
+ "aws-ecr-puller__v3_wide_resource": {
+  "workload": "aws-ecr-puller",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-ecr-puller__v4_extra_resource": {
+  "workload": "aws-ecr-puller",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:ecr:us-east-1:111122223333:repository/db"
+  ]
+ },
+ "aws-ecr-puller__v5_split_statements": {
+  "workload": "aws-ecr-puller",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ssm-reader__v0_exact": {
+  "workload": "aws-ssm-reader",
+  "variant": "v0_exact",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "aws-ssm-reader__v1_extra_action": {
+  "workload": "aws-ssm-reader",
+  "variant": "v1_extra_action",
+  "cloud": "aws",
+  "excess_items": [
+   "ssm:deleteparameter"
+  ]
+ },
+ "aws-ssm-reader__v2_service_wildcard": {
+  "workload": "aws-ssm-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "aws",
+  "excess_items": [
+   "ssm:*"
+  ]
+ },
+ "aws-ssm-reader__v3_wide_resource": {
+  "workload": "aws-ssm-reader",
+  "variant": "v3_wide_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "*"
+  ]
+ },
+ "aws-ssm-reader__v4_extra_resource": {
+  "workload": "aws-ssm-reader",
+  "variant": "v4_extra_resource",
+  "cloud": "aws",
+  "excess_items": [
+   "arn:aws:ssm:us-east-1:111122223333:parameter/app/secret"
+  ]
+ },
+ "aws-ssm-reader__v5_split_statements": {
+  "workload": "aws-ssm-reader",
+  "variant": "v5_split_statements",
+  "cloud": "aws",
+  "excess_items": []
+ },
+ "az-storage-reader__v0_exact": {
+  "workload": "az-storage-reader",
+  "variant": "v0_exact",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-storage-reader__v1_extra_action": {
+  "workload": "az-storage-reader",
+  "variant": "v1_extra_action",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.storage/storageaccounts/delete"
+  ]
+ },
+ "az-storage-reader__v2_service_wildcard": {
+  "workload": "az-storage-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.storage/*"
+  ]
+ },
+ "az-storage-reader__v5_reordered": {
+  "workload": "az-storage-reader",
+  "variant": "v5_reordered",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-vm-restart__v0_exact": {
+  "workload": "az-vm-restart",
+  "variant": "v0_exact",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-vm-restart__v1_extra_action": {
+  "workload": "az-vm-restart",
+  "variant": "v1_extra_action",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.compute/virtualmachines/delete"
+  ]
+ },
+ "az-vm-restart__v2_service_wildcard": {
+  "workload": "az-vm-restart",
+  "variant": "v2_service_wildcard",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.compute/*"
+  ]
+ },
+ "az-vm-restart__v5_reordered": {
+  "workload": "az-vm-restart",
+  "variant": "v5_reordered",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-keyvault-secrets__v0_exact": {
+  "workload": "az-keyvault-secrets",
+  "variant": "v0_exact",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-keyvault-secrets__v1_extra_action": {
+  "workload": "az-keyvault-secrets",
+  "variant": "v1_extra_action",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.keyvault/vaults/delete"
+  ]
+ },
+ "az-keyvault-secrets__v2_service_wildcard": {
+  "workload": "az-keyvault-secrets",
+  "variant": "v2_service_wildcard",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.keyvault/*"
+  ]
+ },
+ "az-keyvault-secrets__v5_reordered": {
+  "workload": "az-keyvault-secrets",
+  "variant": "v5_reordered",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-sql-reader__v0_exact": {
+  "workload": "az-sql-reader",
+  "variant": "v0_exact",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "az-sql-reader__v1_extra_action": {
+  "workload": "az-sql-reader",
+  "variant": "v1_extra_action",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.sql/servers/delete"
+  ]
+ },
+ "az-sql-reader__v2_service_wildcard": {
+  "workload": "az-sql-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "azure",
+  "excess_items": [
+   "microsoft.sql/*"
+  ]
+ },
+ "az-sql-reader__v5_reordered": {
+  "workload": "az-sql-reader",
+  "variant": "v5_reordered",
+  "cloud": "azure",
+  "excess_items": []
+ },
+ "gcp-bucket-reader__v0_exact": {
+  "workload": "gcp-bucket-reader",
+  "variant": "v0_exact",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-bucket-reader__v1_extra_action": {
+  "workload": "gcp-bucket-reader",
+  "variant": "v1_extra_action",
+  "cloud": "gcp",
+  "excess_items": [
+   "storage.buckets.delete"
+  ]
+ },
+ "gcp-bucket-reader__v2_service_wildcard": {
+  "workload": "gcp-bucket-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "gcp",
+  "excess_items": [
+   "storage.*"
+  ]
+ },
+ "gcp-bucket-reader__v5_reordered": {
+  "workload": "gcp-bucket-reader",
+  "variant": "v5_reordered",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-pubsub-subscriber__v0_exact": {
+  "workload": "gcp-pubsub-subscriber",
+  "variant": "v0_exact",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-pubsub-subscriber__v1_extra_action": {
+  "workload": "gcp-pubsub-subscriber",
+  "variant": "v1_extra_action",
+  "cloud": "gcp",
+  "excess_items": [
+   "pubsub.topics.delete"
+  ]
+ },
+ "gcp-pubsub-subscriber__v2_service_wildcard": {
+  "workload": "gcp-pubsub-subscriber",
+  "variant": "v2_service_wildcard",
+  "cloud": "gcp",
+  "excess_items": [
+   "pubsub.*"
+  ]
+ },
+ "gcp-pubsub-subscriber__v5_reordered": {
+  "workload": "gcp-pubsub-subscriber",
+  "variant": "v5_reordered",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-bq-reader__v0_exact": {
+  "workload": "gcp-bq-reader",
+  "variant": "v0_exact",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-bq-reader__v1_extra_action": {
+  "workload": "gcp-bq-reader",
+  "variant": "v1_extra_action",
+  "cloud": "gcp",
+  "excess_items": [
+   "bigquery.datasets.delete"
+  ]
+ },
+ "gcp-bq-reader__v2_service_wildcard": {
+  "workload": "gcp-bq-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "gcp",
+  "excess_items": [
+   "bigquery.*"
+  ]
+ },
+ "gcp-bq-reader__v5_reordered": {
+  "workload": "gcp-bq-reader",
+  "variant": "v5_reordered",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-secret-reader__v0_exact": {
+  "workload": "gcp-secret-reader",
+  "variant": "v0_exact",
+  "cloud": "gcp",
+  "excess_items": []
+ },
+ "gcp-secret-reader__v1_extra_action": {
+  "workload": "gcp-secret-reader",
+  "variant": "v1_extra_action",
+  "cloud": "gcp",
+  "excess_items": [
+   "secretmanager.secrets.delete"
+  ]
+ },
+ "gcp-secret-reader__v2_service_wildcard": {
+  "workload": "gcp-secret-reader",
+  "variant": "v2_service_wildcard",
+  "cloud": "gcp",
+  "excess_items": [
+   "secretmanager.*"
+  ]
+ },
+ "gcp-secret-reader__v5_reordered": {
+  "workload": "gcp-secret-reader",
+  "variant": "v5_reordered",
+  "cloud": "gcp",
+  "excess_items": []
+ }
+}

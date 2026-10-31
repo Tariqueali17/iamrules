@@ -1,0 +1,12 @@
+{
+ "workload_id": "aws-ddb-reader",
+ "provider": "aws",
+ "description": "read items from one table",
+ "required_actions": [
+  "dynamodb:GetItem",
+  "dynamodb:Query"
+ ],
+ "required_resources": [
+  "arn:aws:dynamodb:us-east-1:111122223333:table/orders"
+ ]
+}

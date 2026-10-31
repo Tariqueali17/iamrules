@@ -1,0 +1,12 @@
+{
+ "workload_id": "aws-logs-writer",
+ "provider": "aws",
+ "description": "write to one log group",
+ "required_actions": [
+  "logs:CreateLogStream",
+  "logs:PutLogEvents"
+ ],
+ "required_resources": [
+  "arn:aws:logs:us-east-1:111122223333:log-group:/app/web:*"
+ ]
+}

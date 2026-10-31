@@ -1,0 +1,12 @@
+{
+ "workload_id": "aws-ddb-writer",
+ "provider": "aws",
+ "description": "write items to one table",
+ "required_actions": [
+  "dynamodb:PutItem",
+  "dynamodb:UpdateItem"
+ ],
+ "required_resources": [
+  "arn:aws:dynamodb:us-east-1:111122223333:table/events"
+ ]
+}

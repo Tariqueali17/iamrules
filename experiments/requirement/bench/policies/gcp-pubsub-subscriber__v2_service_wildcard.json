@@ -1,0 +1,9 @@
+{
+ "name": "projects/p/roles/gcp_pubsub_subscriber",
+ "title": "gcp-pubsub-subscriber",
+ "description": "receive messages",
+ "stage": "GA",
+ "includedPermissions": [
+  "pubsub.*"
+ ]
+}

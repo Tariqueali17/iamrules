@@ -1,0 +1,11 @@
+{
+ "workload_id": "aws-s3-writer",
+ "provider": "aws",
+ "description": "upload objects to one bucket",
+ "required_actions": [
+  "s3:PutObject"
+ ],
+ "required_resources": [
+  "arn:aws:s3:::uploads/*"
+ ]
+}

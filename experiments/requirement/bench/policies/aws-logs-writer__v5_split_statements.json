@@ -1,0 +1,19 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Effect": "Allow",
+   "Action": [
+    "logs:CreateLogStream"
+   ],
+   "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:/app/web:*"
+  },
+  {
+   "Effect": "Allow",
+   "Action": [
+    "logs:PutLogEvents"
+   ],
+   "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:/app/web:*"
+  }
+ ]
+}

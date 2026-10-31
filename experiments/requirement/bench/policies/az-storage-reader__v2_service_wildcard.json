@@ -1,0 +1,14 @@
+{
+ "Name": "az-storage-reader",
+ "IsCustom": true,
+ "Description": "read blobs",
+ "Actions": [
+  "Microsoft.Storage/*"
+ ],
+ "NotActions": [],
+ "DataActions": [],
+ "NotDataActions": [],
+ "AssignableScopes": [
+  "/subscriptions/00000000-0000-0000-0000-000000000000"
+ ]
+}

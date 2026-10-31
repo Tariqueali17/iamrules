@@ -1,0 +1,11 @@
+{
+ "workload_id": "aws-sns-publisher",
+ "provider": "aws",
+ "description": "publish to one topic",
+ "required_actions": [
+  "sns:Publish"
+ ],
+ "required_resources": [
+  "arn:aws:sns:us-east-1:111122223333:alerts"
+ ]
+}

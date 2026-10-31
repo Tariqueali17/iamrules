@@ -1,0 +1,9 @@
+{
+ "workload_id": "gcp-pubsub-subscriber",
+ "provider": "gcp",
+ "description": "receive messages",
+ "required_actions": [
+  "pubsub.subscriptions.consume"
+ ],
+ "required_resources": []
+}

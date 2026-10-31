@@ -1,0 +1,9 @@
+{
+ "workload_id": "az-vm-restart",
+ "provider": "azure",
+ "description": "restart virtual machines",
+ "required_actions": [
+  "Microsoft.Compute/virtualMachines/restart/action"
+ ],
+ "required_resources": []
+}

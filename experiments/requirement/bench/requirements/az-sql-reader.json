@@ -1,0 +1,9 @@
+{
+ "workload_id": "az-sql-reader",
+ "provider": "azure",
+ "description": "read SQL databases",
+ "required_actions": [
+  "Microsoft.Sql/servers/databases/read"
+ ],
+ "required_resources": []
+}

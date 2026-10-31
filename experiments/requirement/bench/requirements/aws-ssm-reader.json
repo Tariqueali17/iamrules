@@ -1,0 +1,11 @@
+{
+ "workload_id": "aws-ssm-reader",
+ "provider": "aws",
+ "description": "read one parameter",
+ "required_actions": [
+  "ssm:GetParameter"
+ ],
+ "required_resources": [
+  "arn:aws:ssm:us-east-1:111122223333:parameter/app/config"
+ ]
+}

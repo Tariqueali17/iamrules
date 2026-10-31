@@ -1,0 +1,10 @@
+{
+ "workload_id": "az-storage-reader",
+ "provider": "azure",
+ "description": "read blobs",
+ "required_actions": [
+  "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+  "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+ ],
+ "required_resources": []
+}

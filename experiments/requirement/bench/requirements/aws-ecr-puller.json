@@ -1,0 +1,12 @@
+{
+ "workload_id": "aws-ecr-puller",
+ "provider": "aws",
+ "description": "pull images from one repository",
+ "required_actions": [
+  "ecr:BatchGetImage",
+  "ecr:GetDownloadUrlForLayer"
+ ],
+ "required_resources": [
+  "arn:aws:ecr:us-east-1:111122223333:repository/web"
+ ]
+}

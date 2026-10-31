@@ -1,0 +1,11 @@
+{
+ "name": "projects/p/roles/gcp_bq_reader",
+ "title": "gcp-bq-reader",
+ "description": "query datasets",
+ "stage": "GA",
+ "includedPermissions": [
+  "bigquery.jobs.create",
+  "bigquery.tables.getData",
+  "bigquery.datasets.delete"
+ ]
+}

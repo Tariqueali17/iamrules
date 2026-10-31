@@ -1,0 +1,12 @@
+{
+ "workload_id": "aws-kms-user",
+ "provider": "aws",
+ "description": "encrypt and decrypt with one key",
+ "required_actions": [
+  "kms:Encrypt",
+  "kms:Decrypt"
+ ],
+ "required_resources": [
+  "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+ ]
+}

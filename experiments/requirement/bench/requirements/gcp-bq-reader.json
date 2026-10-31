@@ -1,0 +1,10 @@
+{
+ "workload_id": "gcp-bq-reader",
+ "provider": "gcp",
+ "description": "query datasets",
+ "required_actions": [
+  "bigquery.jobs.create",
+  "bigquery.tables.getData"
+ ],
+ "required_resources": []
+}

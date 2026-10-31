@@ -1,0 +1,14 @@
+{
+ "Name": "az-sql-reader",
+ "IsCustom": true,
+ "Description": "read SQL databases",
+ "Actions": [
+  "Microsoft.Sql/*"
+ ],
+ "NotActions": [],
+ "DataActions": [],
+ "NotDataActions": [],
+ "AssignableScopes": [
+  "/subscriptions/00000000-0000-0000-0000-000000000000"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "workload_id": "aws-s3-reader",
+ "provider": "aws",
+ "description": "read objects from one bucket",
+ "required_actions": [
+  "s3:GetObject"
+ ],
+ "required_resources": [
+  "arn:aws:s3:::app-data/*"
+ ]
+}

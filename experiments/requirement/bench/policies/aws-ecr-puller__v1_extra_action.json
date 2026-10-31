@@ -1,0 +1,14 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Effect": "Allow",
+   "Action": [
+    "ecr:BatchGetImage",
+    "ecr:GetDownloadUrlForLayer",
+    "ecr:DeleteRepository"
+   ],
+   "Resource": "arn:aws:ecr:us-east-1:111122223333:repository/web"
+  }
+ ]
+}

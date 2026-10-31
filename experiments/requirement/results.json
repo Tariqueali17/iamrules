@@ -1,0 +1,1087 @@
+{
+ "aws-s3-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "s3:deleteobject"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "s3:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-s3-reader__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-s3-reader__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:s3:::other-data/*"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-reader__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-writer__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-writer__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "s3:deletebucket"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-s3-writer__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "s3:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-s3-writer__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-s3-writer__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:s3:::backups/*"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-s3-writer__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "dynamodb:deletetable"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "dynamodb:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ddb-reader__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ddb-reader__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:dynamodb:us-east-1:111122223333:table/users"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-reader__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-writer__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-writer__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "dynamodb:batchwriteitem"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-writer__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "dynamodb:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ddb-writer__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ddb-writer__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:dynamodb:us-east-1:111122223333:table/audit"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ddb-writer__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "sqs:purgequeue"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "sqs:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:sqs:us-east-1:111122223333:billing"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sqs-consumer__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sns-publisher__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sns-publisher__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "sns:deletetopic"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sns-publisher__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "sns:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-sns-publisher__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-sns-publisher__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:sns:us-east-1:111122223333:ops"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-sns-publisher__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "lambda:updatefunctioncode"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "lambda:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:lambda:us-east-1:111122223333:function:payments"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-lambda-invoker__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-secrets-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-secrets-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "secretsmanager:deletesecret"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-secrets-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "secretsmanager:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-secrets-reader__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-secrets-reader__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:secretsmanager:us-east-1:111122223333:secret:api-key-ghijkl"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-secrets-reader__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "kms:schedulekeydeletion"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "kms:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03",
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:kms:us-east-1:111122223333:key/abcd1234-ab12-cd34-ef56-0987654321ba"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-kms-user__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-logs-writer__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-logs-writer__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "logs:deleteloggroup"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-logs-writer__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "logs:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-logs-writer__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R03"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-logs-writer__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:logs:us-east-1:111122223333:log-group:/app/db:*"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-logs-writer__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ecr-puller__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ecr-puller__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "ecr:deleterepository"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ecr-puller__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "ecr:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ecr-puller__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ecr-puller__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:ecr:us-east-1:111122223333:repository/db"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ecr-puller__v5_split_statements": {
+  "n_stmt": 2,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ssm-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ssm-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "ssm:deleteparameter"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ssm-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "ssm:*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ssm-reader__v3_wide_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "aws-ssm-reader__v4_extra_resource": {
+  "n_stmt": 1,
+  "compare_items": [
+   "arn:aws:ssm:us-east-1:111122223333:parameter/app/secret"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "aws-ssm-reader__v5_split_statements": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-storage-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-storage-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.storage/storageaccounts/delete"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-storage-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.storage/*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R07",
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-storage-reader__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-vm-restart__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-vm-restart__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.compute/virtualmachines/delete"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-vm-restart__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.compute/*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-vm-restart__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-keyvault-secrets__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-keyvault-secrets__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.keyvault/vaults/delete"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-keyvault-secrets__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.keyvault/*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-keyvault-secrets__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-sql-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-sql-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.sql/servers/delete"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "az-sql-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "microsoft.sql/*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "az-sql-reader__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "gcp-bucket-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bucket-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "storage.buckets.delete"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bucket-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "storage.*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R08",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bucket-reader__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-pubsub-subscriber__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "gcp-pubsub-subscriber__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "pubsub.topics.delete"
+  ],
+  "compare_flag": true,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "gcp-pubsub-subscriber__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "pubsub.*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-pubsub-subscriber__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [],
+  "rules_flag": false,
+  "notes": 0
+ },
+ "gcp-bq-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bq-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "bigquery.datasets.delete"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bq-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "bigquery.*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-bq-reader__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-secret-reader__v0_exact": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-secret-reader__v1_extra_action": {
+  "n_stmt": 1,
+  "compare_items": [
+   "secretmanager.secrets.delete"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-secret-reader__v2_service_wildcard": {
+  "n_stmt": 1,
+  "compare_items": [
+   "secretmanager.*"
+  ],
+  "compare_flag": true,
+  "rules": [
+   "R02",
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ },
+ "gcp-secret-reader__v5_reordered": {
+  "n_stmt": 1,
+  "compare_items": [],
+  "compare_flag": false,
+  "rules": [
+   "R10"
+  ],
+  "rules_flag": true,
+  "notes": 0
+ }
+}

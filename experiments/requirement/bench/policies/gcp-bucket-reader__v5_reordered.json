@@ -1,0 +1,10 @@
+{
+ "name": "projects/p/roles/gcp_bucket_reader",
+ "title": "gcp-bucket-reader",
+ "description": "read objects",
+ "stage": "GA",
+ "includedPermissions": [
+  "storage.objects.list",
+  "storage.objects.get"
+ ]
+}

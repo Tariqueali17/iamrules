@@ -1,0 +1,10 @@
+{
+ "workload_id": "gcp-bucket-reader",
+ "provider": "gcp",
+ "description": "read objects",
+ "required_actions": [
+  "storage.objects.get",
+  "storage.objects.list"
+ ],
+ "required_resources": []
+}
