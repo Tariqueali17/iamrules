@@ -41,6 +41,13 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--format", choices=["json", "text"], default="text")
     c.add_argument("--output", "-o", help="write report to this file")
 
+    e = sub.add_parser("explain", help="explainable report: required / granted / finding / reason / evidence / recommendation")
+    e.add_argument("path", help="policy file or directory")
+    e.add_argument("--requirements", help="optional JSON file with required_actions and required_resources")
+    e.add_argument("--adapter", choices=["auto", *sorted(ADAPTERS)], default="auto")
+    e.add_argument("--format", choices=["json", "text"], default="text")
+    e.add_argument("--output", "-o", help="write report to this file")
+
     sub.add_parser("rules", help="list the rule catalogue")
     return p
 
@@ -82,6 +89,27 @@ def main(argv=None) -> int:
                     lines.append(f"Review-required notes: {len(result['review_required'])}")
                 lines.append("NOTE: Findings are potential excess access, not a proof of effective permissions.")
                 output = "\n".join(lines)
+            if args.output:
+                with open(args.output, "w", encoding="utf-8") as fh:
+                    fh.write(output + "\n")
+                print(f"report written to {args.output}")
+            else:
+                print(output)
+            return 0
+        except (FileNotFoundError, json.JSONDecodeError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+    if args.command == "explain":
+        from .explain import explain, render_text
+        try:
+            requirements = None
+            if args.requirements:
+                with open(args.requirements, encoding="utf-8") as fh:
+                    requirements = json.load(fh)
+            statements, _notes = parse_files(args.path, args.adapter)
+            items = explain(statements, requirements)
+            output = json.dumps(items, indent=2, ensure_ascii=False) if args.format == "json" else render_text(items)
             if args.output:
                 with open(args.output, "w", encoding="utf-8") as fh:
                     fh.write(output + "\n")
