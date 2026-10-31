@@ -79,6 +79,9 @@ def compare_statements(statements: list[Statement], requirements: dict[str, Any]
         for required in req_actions:
             if any(_pattern_covers(pattern, required) for pattern in actions):
                 covered_actions.add(required)
+        is_roledef = st.kind == "role_definition"
+        if is_roledef:
+            resources = []   # a role definition names no resources; '*' is a placeholder
         for required in req_resources:
             if any(_pattern_covers(pattern, required) for pattern in resources):
                 covered_resources.add(required)
@@ -102,7 +105,7 @@ def compare_statements(statements: list[Statement], requirements: dict[str, Any]
             if not matched_required:
                 findings.append(ComparisonFinding(st.source, st.id, "resource", resource,
                     "Allowed resource pattern does not match any declared required resource; verify whether it is needed."))
-            elif is_broad:
+            elif is_broad and resource.lower() not in [r.lower() for r in req_resources]:
                 findings.append(ComparisonFinding(st.source, st.id, "resource_scope", resource,
                     "Wildcard resource pattern covers a required resource and may include additional resources."))
             elif resource not in req_resources:
