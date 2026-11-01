@@ -5,12 +5,15 @@ A lightweight, vendor-neutral, rule-based detector for over-permissive access in
 
 It reads policy files offline (no cloud account, no credentials), applies 12 rules (R01-R12), scores each
 finding 0-100 and reports text, JSON or SARIF. Extra commands: `compare` (required vs granted access),
-`explain` (one explainable report per finding) and `paths` (combination escalation paths).
+`explain` (one explainable report per finding) and `paths` (combination escalation paths, optional role-context check).
 
 **Status.** The 12 rules and their lists are frozen at the git tag `rules-v1` (used for all reported results).
 Later commits only add: a Terraform parse cache (speed, same findings), a comparator fix, the requirement experiment,
-the `explain` command, and the `paths` module. `python -m pytest -q` runs the unit tests.
+the `explain` command, the `paths` module (AWS and GCP patterns) and an optional context validator for PassRole paths.
+`python -m pytest -q` runs the unit tests (79 at the time of writing).
 
+**AI assistance.** An AI assistant (Claude, Anthropic) helped develop the tool and draft the first labels; both authors
+checked the labels. Results are therefore measured against these reference labels (see the paper for the independent checks).
 
 ## Prerequisites
 
@@ -32,14 +35,51 @@ Optional (only to repeat the baseline comparison, not to run the tool): `cloudsp
 `DataDog/pathfinding.cloud` for `experiments/independent/run_pathfinding.py`. The spreadsheet/PDF report generator (`generate_iam_report.py`) also
 needs `openpyxl` and `reportlab`. LaTeX is only needed to build the paper, not the tool.
 
-## Setup (Windows PowerShell)
+## Installation (step by step)
+
+**1. Get the code**
 
 ```
-cd iam-rules
+git clone https://github.com/Tariqueali17/iamrules.git
+cd iamrules
+git checkout rules-v1      # optional: the exact version used for the reported results (skip to use the latest)
+```
+
+**2. Create a virtual environment and install the packages**
+
+Windows PowerShell:
+
+```
 python -m venv venv
 .\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+Linux / macOS:
+
+```
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**3. Check that it works**
+
+```
+python -m pytest -q                      # all tests should pass
+python -m iamrules rules                 # prints the 12 rules
+python -m iamrules scan corpus/samples   # scans the sample policies (13 findings)
+```
+
+**Common problems**
+
+* *PowerShell says scripts are disabled:* run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` once in that window, then activate again.
+* *`python` is not found:* install Python 3.10+ and tick "Add Python to PATH", or use `py -3` on Windows.
+* *`No module named hcl2` or `yaml`:* the virtual environment is not active, or `pip install -r requirements.txt` did not finish; run it again.
+* *Terraform file is skipped with a `[WARN]`:* the HCL could not be parsed; the rest of the scan continues.
+* *`git checkout rules-v1` shows a "detached HEAD" notice:* normal; return with `git checkout main`.
 
 ## Use
 
@@ -210,13 +250,34 @@ With a requirement file, access beyond the declared need is also listed when no 
 
 A policy can be harmless action by action and still allow escalation when permissions are granted together
 (for example `iam:PassRole` with `ec2:RunInstances`). `paths` checks whether one policy grants every permission of a
-known pattern. Patterns are in `iamrules/lists/combos.yml` (editable). It is separate from the 12 rules, AWS only, and
-does not check conditions or whether the passed role is privileged.
+known pattern. Patterns are in `iamrules/lists/combos.yml` (editable): 30 AWS patterns (C01-C30) and 23 GCP patterns
+(G01-G23, for example `iam.serviceAccounts.actAs` with `compute.instances.create`; GCP custom roles are checked as well).
+There are no Azure patterns. It is separate from the 12 rules and does not evaluate conditions.
 
 ```
 python -m iamrules paths policies
 python -m iamrules paths policies --format json
 ```
+
+### Optional context validator (AWS PassRole paths, prototype)
+
+For the ten PassRole execution paths, `--context` adds evidence from a small JSON file that lists roles, their permissions
+and who may assume them (`examples/context/`). Each finding gets a state: `context_supported` (a matching role has
+privileged permissions and trusts the expected service), `potential_only` (not confirmed), or `manual_review_required`
+(PassRole has a condition; condition logic is not evaluated). Missing data means *unknown*, not *safe*.
+
+```
+python -m iamrules paths examples/context/passrole_ec2_policy.json --context examples/context/aws_roles.example.json
+```
+
+This labels findings; it does not remove them, and it has not been evaluated on real data yet. Supporting evidence is
+not proof that a path can be exploited (no boundaries, SCPs, session policies or resource policies are considered).
+
+### Independent GCP check
+
+`experiments/independent/run_gcp.py` scores R07 and the GCP patterns on 24 escalation paths from the Rhino Security Labs
+GCP privilege-escalation scanner and pathfinding.cloud (clone both yourself). Only positives are scored. We obtained
+R07 18/24, patterns 20/24, either 21/24. The GCP patterns were written before those sources were opened.
 
 ## Requirement-comparison experiment and independent checks
 
