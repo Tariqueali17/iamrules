@@ -51,6 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
     pa = sub.add_parser("paths", help="combination escalation paths (research prototype)")
     pa.add_argument("path", help="policy file or directory")
     pa.add_argument("--adapter", choices=["auto", *sorted(ADAPTERS)], default="auto")
+    pa.add_argument("--context", help="JSON file with role ARNs, permissions and trust principals (optional)")
     pa.add_argument("--format", choices=["json", "text"], default="text")
 
     sub.add_parser("rules", help="list the rule catalogue")
@@ -130,12 +131,20 @@ def main(argv=None) -> int:
         from .combos import find_combos
         try:
             statements, _notes = parse_files(args.path, args.adapter)
-            res = find_combos(statements)
+            if args.context:
+                from .context_validator import validate_context
+                with open(args.context, encoding="utf-8") as fh:
+                    res = validate_context(statements, json.load(fh))
+            else:
+                res = find_combos(statements)
             if args.format == "json":
                 print(json.dumps(res, indent=2))
             else:
                 for r in res:
-                    print(f"[{r['pattern']}] {r['name']}  {r['source']} :: {r['policy']}  needs {', '.join(r['requires'])}")
+                    tag = f"[{r['validation']}] " if "validation" in r else ""
+                    print(f"{tag}[{r['pattern']}] {r['name']}  {r['source']} :: {r['policy']}  needs {', '.join(r['requires'])}")
+                    for note in r.get("limitations", []):
+                        print("    note: " + note)
                 if not res:
                     print("No escalation combinations found.")
             return 0
