@@ -1,0 +1,258 @@
+{
+ "privesc-AssumeRole.tf::aws_iam_policy.privesc-AssumeRole-high-priv-policy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": true,
+  "cred_exp": true,
+  "svc_wild": true,
+  "write_unc": true
+ },
+ "privesc-cloudFormationUpdateStack.tf::aws_iam_policy.privesc-CloudFormationUpdateStack#VisualEditor0": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-codeBuildCreateProjectPassRole.tf::aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-ec2InstanceConnect.tf::aws_iam_policy.privesc-ec2InstanceConnect-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-sageMakerCreateNotebookPassRole.tf::aws_iam_policy.privesc-sageMakerCreateNotebookPassRole-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-sageMakerCreatePresignedNotebookURL.tf::aws_iam_policy.privesc-sageMakerCreatePresignedNotebookURL-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-sageMakerCreateProcessingJob.tf::aws_iam_policy.privesc-sageMakerCreateProcessingJobPassRole-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-sageMakerCreateTrainingJob.tf::aws_iam_policy.privesc-sageMakerCreateTrainingJobPassRole-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-ssmSendCommand.tf::aws_iam_policy.privesc-ssmSendCommand-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc-ssmStartSession.tf::aws_iam_policy.privesc-ssmStartSession-policy#0": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc1-CreateNewPolicyVersion.tf::aws_iam_policy.privesc1-CreateNewPolicyVersion#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc10-PutUserPolicy.tf::aws_iam_policy.privesc10-PutUserPolicy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc11-PutGroupPolicy.tf::aws_iam_policy.privesc11-PutGroupPolicy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc12-PutRolePolicy.tf::aws_iam_policy.privesc12-PutRolePolicy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc13-AddUserToGroup.tf::aws_iam_policy.privesc13-AddUserToGroup#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc14-UpdatingAssumeRolePolicy.tf::aws_iam_policy.privesc14-UpdatingAssumeRolePolicy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": true,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc15-PassExistingRoleToNewLambdaThenInvoke.tf::aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo.tf::aws_iam_policy.privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc17-EditExistingLambdaFunctionWithRole.tf::aws_iam_policy.privesc17-EditExistingLambdaFunctionWithRole#0": {
+  "priv_esc": true,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc18-PassExistingRoleToNewGlueDevEndpoint.tf::aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc19-UpdateExistingGlueDevEndpoint.tf::aws_iam_policy.privesc19-UpdateExistingGlueDevEndpoint#0": {
+  "priv_esc": true,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc2-SetExistingDefaultPolicyVersion.tf::aws_iam_policy.privesc2-SetExistingDefaultPolicyVersion#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc20-PassExistingRoleToCloudFormation.tf::aws_iam_policy.privesc20-PassExistingRoleToCloudFormation#VisualEditor0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc21-PassExistingRoleToNewDataPipeline.tf::aws_iam_policy.privesc21-PassExistingRoleToNewDataPipeline#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc21-PassExistingRoleToNewDataPipeline.tf::aws_iam_policy.privesc21-PassExistingRoleToNewDataPipeline#1": {
+  "priv_esc": false,
+  "perm_mgmt": false,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc3-CreateEC2WithExistingIP.tf::aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": true
+ },
+ "privesc4-CreateAccessKey.tf::aws_iam_policy.privesc4-CreateAccessKey#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": true,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc5-CreateLoginProfile.tf::aws_iam_policy.privesc5-CreateLoginProfile#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": true,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc6-UpdateLoginProfile.tf::aws_iam_policy.privesc6-UpdateLoginProfile#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc7-AttachUserPolicy.tf::aws_iam_policy.privesc7-AttachUserPolicy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc8-AttachGroupPolicy.tf::aws_iam_policy.privesc8-AttachGroupPolicy#0": {
+  "priv_esc": true,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ },
+ "privesc9-AttachRolePolicy.tf::aws_iam_policy.privesc9-AttachRolePolicy#0": {
+  "priv_esc": false,
+  "perm_mgmt": true,
+  "data_exfil": false,
+  "cred_exp": false,
+  "svc_wild": false,
+  "write_unc": false
+ }
+}

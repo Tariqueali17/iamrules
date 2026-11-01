@@ -48,6 +48,11 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--format", choices=["json", "text"], default="text")
     e.add_argument("--output", "-o", help="write report to this file")
 
+    pa = sub.add_parser("paths", help="combination escalation paths (research prototype)")
+    pa.add_argument("path", help="policy file or directory")
+    pa.add_argument("--adapter", choices=["auto", *sorted(ADAPTERS)], default="auto")
+    pa.add_argument("--format", choices=["json", "text"], default="text")
+
     sub.add_parser("rules", help="list the rule catalogue")
     return p
 
@@ -118,6 +123,23 @@ def main(argv=None) -> int:
                 print(output)
             return 0
         except (FileNotFoundError, json.JSONDecodeError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+    if args.command == "paths":
+        from .combos import find_combos
+        try:
+            statements, _notes = parse_files(args.path, args.adapter)
+            res = find_combos(statements)
+            if args.format == "json":
+                print(json.dumps(res, indent=2))
+            else:
+                for r in res:
+                    print(f"[{r['pattern']}] {r['name']}  {r['source']} :: {r['policy']}  needs {', '.join(r['requires'])}")
+                if not res:
+                    print("No escalation combinations found.")
+            return 0
+        except (FileNotFoundError, ValueError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
 

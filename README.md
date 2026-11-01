@@ -4,7 +4,35 @@ A lightweight, vendor-neutral, rule-based detector for over-permissive access in
 (prototype for the paper *A Lightweight Rule-Based Approach for Detecting Over-Permissive Access in Cloud IAM Policies*).
 
 It reads policy files offline (no cloud account, no credentials), applies 12 rules (R01-R12), scores each
-finding 0-100 and reports text, JSON or SARIF.
+finding 0-100 and reports text, JSON or SARIF. Extra commands: `compare` (required vs granted access),
+`explain` (one explainable report per finding) and `paths` (combination escalation paths).
+
+**Status.** The 12 rules and their lists are frozen at the git tag `rules-v1` (used for all reported results).
+Later commits only add: a Terraform parse cache (speed, same findings), a comparator fix, the requirement experiment,
+the `explain` command, and the `paths` module. `python -m pytest -q` runs the unit tests.
+
+**AI assistance.** An AI assistant (Claude, Anthropic) helped develop the tool and draft the first labels; both authors
+checked the labels. Results are therefore measured against these reference labels (see the paper for the independent checks).
+
+## Prerequisites
+
+Check these on the machine before you run anything:
+
+| Needed | Why | How to check |
+|---|---|---|
+| Python 3.10 or newer (64-bit) | the tool and the tests | `python --version` |
+| pip (comes with Python) | installs the packages below | `pip --version` |
+| Git | clone the repo, use the `rules-v1` tag | `git --version` |
+| Windows PowerShell (or any shell) | the commands in this file | |
+| Internet, once | `pip install` and `git clone` (the tool itself runs offline) | |
+
+Python packages (installed by `pip install -r requirements.txt`): `pyyaml` (lists and combination patterns),
+`python-hcl2>=7` (Terraform files), `pytest` (tests). No cloud account or credentials are needed.
+
+Optional (only to repeat the baseline comparison, not to run the tool): `cloudsplaining` 0.9.1 and `checkov` 3.4.0
+(`pip install cloudsplaining==0.9.1 checkov==3.4.0`, preferably in a separate virtual environment), and a clone of
+`DataDog/pathfinding.cloud` for `experiments/independent/run_pathfinding.py`. The spreadsheet/PDF report generator (`generate_iam_report.py`) also
+needs `openpyxl` and `reportlab`. LaTeX is only needed to build the paper, not the tool.
 
 ## Setup (Windows PowerShell)
 
@@ -67,7 +95,7 @@ Suppressions file (YAML list): `rule`, optional `source` glob, optional `stateme
 The format is detected automatically. Notes and known limits:
 * Azure `NotActions` are not subtracted from `Actions`, so a role with `Actions: ["*"]` and many `NotActions` is still reported (the finding can overstate it).
 * In Terraform, `data.azurerm_subscription.*.id` is read as a whole subscription and `azurerm_management_group.*.id` as a management group (rule R12). Other references stay opaque.
-* The Azure/GCP lists in `iamrules/lists/` (escalation, sensitive, privileged roles) are starter lists. Validate them against public role definitions before reporting results.
+* The Azure/GCP lists in `iamrules/lists/` (escalation, sensitive, privileged roles) are short. Their entries were checked for existence against the official documentation (record-only; see `docs\validation\` if present). The lists are still small, which is the main reason recall is lower on Azure and GCP.
 
 ## Rules and data files
 
@@ -167,6 +195,39 @@ Requirement file schema:
 
 For research use, treat findings as candidates for expert review, label the test cases independently, and report limitations. The comparator's current simple glob matching is a prototype and should not be presented as full AWS/Azure/GCP policy-semantic equivalence.
 
+## Explainable report (`explain`)
+
+Shows each finding in one fixed form: Required / Granted / Finding / Reason / Evidence / Recommendation. The requirement
+file is optional (same format as for `compare`). Without it, Required is "not declared".
+
+```
+python -m iamrules explain policy.json
+python -m iamrules explain policy.json --requirements req.json
+python -m iamrules explain policy.json --requirements req.json --format json -o explain.json
+```
+
+With a requirement file, access beyond the declared need is also listed when no rule fired (type `REQ`).
+
+## Combination escalation paths (`paths`, prototype)
+
+A policy can be harmless action by action and still allow escalation when permissions are granted together
+(for example `iam:PassRole` with `ec2:RunInstances`). `paths` checks whether one policy grants every permission of a
+known pattern. Patterns are in `iamrules/lists/combos.yml` (editable). It is separate from the 12 rules, AWS only, and
+does not check conditions or whether the passed role is privileged.
+
+```
+python -m iamrules paths policies
+python -m iamrules paths policies --format json
+```
+
+## Requirement-comparison experiment and independent checks
+
+* `experiments/requirement/` holds a small synthetic benchmark (20 workloads, 104 policies, ground truth fixed before the run).
+  `python experiments/requirement/run.py` prints the results. It is synthetic and easy; it shows what `compare` adds to the rules, not accuracy on real policies.
+* `experiments/independent/` holds tests against ground truth defined by others: the 31 iam-vulnerable escalation paths
+  and the 92 AWS paths of the DataDog pathfinding.cloud catalogue (`run_pathfinding.py`; clone the catalogue yourself, we used commit ecc3d09).
+  The combination patterns were written before the catalogue was opened.
+
 ## Azure and GCP test cases (mutants)
 
 Public vulnerable data for Azure and GCP is sparse, so `experiments/mutate.py` also builds mutants for them:
@@ -184,5 +245,5 @@ records the rule that should fire.
 (recall 1.000). This is a regression check, not a result. It cannot show accuracy on real policies and says nothing about
 false positives. Real policies with independently assigned labels are still needed for the paper's numbers.
 Not covered for Azure/GCP: R06 (negated grant) and R09 (trust), which have no direct equivalent in the seeds.
-Note: a GCP custom role has no resource list, so the adapter treats it as applying to every resource; any write
-permission in such a role will fire R03. This is a known limitation.
+Note: Azure and GCP role definitions have no resource list of their own, so they are read as kind `role_definition`
+and rule R03 is not applied to them (the `*` resource is only a placeholder).

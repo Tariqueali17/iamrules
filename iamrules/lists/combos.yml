@@ -1,0 +1,36 @@
+# Permission combinations that allow privilege escalation (AWS).
+# Written from the widely known public research (Rhino Security Labs "AWS IAM Privilege Escalation Methods",
+# Bishop Fox iam-vulnerable) BEFORE the pathfinding.cloud catalogue was opened, so that the catalogue can serve
+# as an independent test. A pattern fires when ONE policy grants ALL listed actions (wildcards count).
+# passrole_wide: iam:PassRole counts only when its resource is wide ("*" or a wildcard).
+paths:
+  - {id: C01, name: CreatePolicyVersion, requires: ["iam:CreatePolicyVersion"]}
+  - {id: C02, name: SetDefaultPolicyVersion, requires: ["iam:SetDefaultPolicyVersion"]}
+  - {id: C03, name: CreateAccessKey, requires: ["iam:CreateAccessKey"]}
+  - {id: C04, name: CreateLoginProfile, requires: ["iam:CreateLoginProfile"]}
+  - {id: C05, name: UpdateLoginProfile, requires: ["iam:UpdateLoginProfile"]}
+  - {id: C06, name: AttachUserPolicy, requires: ["iam:AttachUserPolicy"]}
+  - {id: C07, name: AttachGroupPolicy, requires: ["iam:AttachGroupPolicy"]}
+  - {id: C08, name: AttachRolePolicy, requires: ["iam:AttachRolePolicy"]}
+  - {id: C09, name: PutUserPolicy, requires: ["iam:PutUserPolicy"]}
+  - {id: C10, name: PutGroupPolicy, requires: ["iam:PutGroupPolicy"]}
+  - {id: C11, name: PutRolePolicy, requires: ["iam:PutRolePolicy"]}
+  - {id: C12, name: AddUserToGroup, requires: ["iam:AddUserToGroup"]}
+  - {id: C13, name: UpdateAssumeRolePolicy, requires: ["iam:UpdateAssumeRolePolicy"]}
+  - {id: C14, name: PassRole+EC2 RunInstances, requires: ["iam:PassRole", "ec2:RunInstances"], passrole_wide: true}
+  - {id: C15, name: PassRole+Lambda create and invoke, requires: ["iam:PassRole", "lambda:CreateFunction", "lambda:InvokeFunction"], passrole_wide: true}
+  - {id: C16, name: PassRole+Lambda create and event source, requires: ["iam:PassRole", "lambda:CreateFunction", "lambda:CreateEventSourceMapping"], passrole_wide: true}
+  - {id: C17, name: Lambda UpdateFunctionCode, requires: ["lambda:UpdateFunctionCode"]}
+  - {id: C18, name: PassRole+Glue CreateDevEndpoint, requires: ["iam:PassRole", "glue:CreateDevEndpoint"], passrole_wide: true}
+  - {id: C19, name: Glue UpdateDevEndpoint, requires: ["glue:UpdateDevEndpoint"]}
+  - {id: C20, name: PassRole+CloudFormation CreateStack, requires: ["iam:PassRole", "cloudformation:CreateStack"], passrole_wide: true}
+  - {id: C21, name: CloudFormation UpdateStack, requires: ["cloudformation:UpdateStack"]}
+  - {id: C22, name: PassRole+DataPipeline, requires: ["iam:PassRole", "datapipeline:CreatePipeline", "datapipeline:PutPipelineDefinition"], passrole_wide: true}
+  - {id: C23, name: PassRole+SageMaker notebook, requires: ["iam:PassRole", "sagemaker:CreateNotebookInstance"], passrole_wide: true}
+  - {id: C24, name: PassRole+SageMaker training job, requires: ["iam:PassRole", "sagemaker:CreateTrainingJob"], passrole_wide: true}
+  - {id: C25, name: PassRole+SageMaker processing job, requires: ["iam:PassRole", "sagemaker:CreateProcessingJob"], passrole_wide: true}
+  - {id: C26, name: SageMaker presigned notebook URL, requires: ["sagemaker:CreatePresignedNotebookInstanceUrl"]}
+  - {id: C27, name: PassRole+CodeBuild, requires: ["iam:PassRole", "codebuild:CreateProject", "codebuild:StartBuild"], passrole_wide: true}
+  - {id: C28, name: SSM SendCommand, requires: ["ssm:SendCommand"]}
+  - {id: C29, name: SSM StartSession, requires: ["ssm:StartSession"]}
+  - {id: C30, name: EC2 Instance Connect, requires: ["ec2-instance-connect:SendSSHPublicKey"]}
