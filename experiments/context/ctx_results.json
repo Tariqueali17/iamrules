@@ -1,0 +1,3664 @@
+{
+ "findings": [
+  {
+   "pattern": "C27",
+   "cloud": "aws",
+   "name": "PassRole+CodeBuild",
+   "source": "privesc-codeBuildCreateProjectPassRole.tf",
+   "policy": "aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy",
+   "requires": [
+    "iam:PassRole",
+    "codebuild:CreateProject",
+    "codebuild:StartBuild"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "codebuild:CreateProject",
+    "codebuild:StartBuild"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "codebuild.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C23",
+   "cloud": "aws",
+   "name": "PassRole+SageMaker notebook",
+   "source": "privesc-sageMakerCreateNotebookPassRole.tf",
+   "policy": "aws_iam_policy.privesc-sageMakerCreateNotebookPassRole-policy",
+   "requires": [
+    "iam:PassRole",
+    "sagemaker:CreateNotebookInstance"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "sagemaker:CreateNotebookInstance"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "sagemaker.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C25",
+   "cloud": "aws",
+   "name": "PassRole+SageMaker processing job",
+   "source": "privesc-sageMakerCreateProcessingJob.tf",
+   "policy": "aws_iam_policy.privesc-sageMakerCreateProcessingJobPassRole-policy",
+   "requires": [
+    "iam:PassRole",
+    "sagemaker:CreateProcessingJob"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "sagemaker:CreateProcessingJob"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "sagemaker.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C24",
+   "cloud": "aws",
+   "name": "PassRole+SageMaker training job",
+   "source": "privesc-sageMakerCreateTrainingJob.tf",
+   "policy": "aws_iam_policy.privesc-sageMakerCreateTrainingJobPassRole-policy",
+   "requires": [
+    "iam:PassRole",
+    "sagemaker:CreateTrainingJob"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "sagemaker:CreateTrainingJob"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "sagemaker.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C15",
+   "cloud": "aws",
+   "name": "PassRole+Lambda create and invoke",
+   "source": "privesc15-PassExistingRoleToNewLambdaThenInvoke.tf",
+   "policy": "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke",
+   "requires": [
+    "iam:PassRole",
+    "lambda:CreateFunction",
+    "lambda:InvokeFunction"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "lambda:CreateFunction",
+    "lambda:InvokeFunction"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "lambda.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C16",
+   "cloud": "aws",
+   "name": "PassRole+Lambda create and event source",
+   "source": "privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo.tf",
+   "policy": "aws_iam_policy.privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo",
+   "requires": [
+    "iam:PassRole",
+    "lambda:CreateFunction",
+    "lambda:CreateEventSourceMapping"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "lambda:CreateFunction",
+    "lambda:CreateEventSourceMapping"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "lambda.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C18",
+   "cloud": "aws",
+   "name": "PassRole+Glue CreateDevEndpoint",
+   "source": "privesc18-PassExistingRoleToNewGlueDevEndpoint.tf",
+   "policy": "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint",
+   "requires": [
+    "iam:PassRole",
+    "glue:CreateDevEndpoint"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "glue:CreateDevEndpoint"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "glue.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C20",
+   "cloud": "aws",
+   "name": "PassRole+CloudFormation CreateStack",
+   "source": "privesc20-PassExistingRoleToCloudFormation.tf",
+   "policy": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+   "requires": [
+    "iam:PassRole",
+    "cloudformation:CreateStack"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "cloudformation:CreateStack"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "cloudformation.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C22",
+   "cloud": "aws",
+   "name": "PassRole+DataPipeline",
+   "source": "privesc21-PassExistingRoleToNewDataPipeline.tf",
+   "policy": "aws_iam_policy.privesc21-PassExistingRoleToNewDataPipeline",
+   "requires": [
+    "iam:PassRole",
+    "datapipeline:CreatePipeline",
+    "datapipeline:PutPipelineDefinition"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "datapipeline:CreatePipeline",
+    "datapipeline:PutPipelineDefinition"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "datapipeline.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C14",
+   "cloud": "aws",
+   "name": "PassRole+EC2 RunInstances",
+   "source": "privesc3-CreateEC2WithExistingIP.tf",
+   "policy": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+   "requires": [
+    "iam:PassRole",
+    "ec2:RunInstances"
+   ],
+   "matched_actions": [
+    "iam:PassRole",
+    "ec2:RunInstances"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "ec2.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  },
+  {
+   "pattern": "C14",
+   "cloud": "aws",
+   "name": "PassRole+EC2 RunInstances",
+   "source": "sre.tf",
+   "policy": "aws_iam_policy.privesc-sre-admin-policy",
+   "requires": [
+    "iam:PassRole",
+    "ec2:RunInstances"
+   ],
+   "matched_actions": [
+    "iam:*",
+    "ec2:*"
+   ],
+   "validation": "context_supported",
+   "context_status": "supporting_evidence_found",
+   "expected_service_principal": "ec2.amazonaws.com",
+   "role_evidence": [
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc14-UpdatingAssumeRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:UpdateAssumeRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ec2InstanceConnect-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-CloudFormationUpdateStack-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc5-CreateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc2-SetExistingDefaultPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:SetDefaultPolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc19-UpdateExistingGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc11-PutGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc21-PassExistingRoleToNewDataPipeline-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc10-PutUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc15-PassExistingRoleToNewLambdaThenInvoke-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-codeBuildCreateProjectPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc13-AddUserToGroup-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sre-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc9-AttachRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateTrainingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc12-PutRolePolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:PutRolePolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmSendCommand-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-high-priv-service-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": true,
+     "trust_principals": [
+      "cloudformation.amazonaws.com",
+      "codebuild.amazonaws.com",
+      "datapipeline.amazonaws.com",
+      "ec2.amazonaws.com",
+      "ecs-tasks.amazonaws.com",
+      "eks.amazonaws.com",
+      "elasticbeanstalk.amazonaws.com",
+      "glue.amazonaws.com",
+      "lambda.amazonaws.com",
+      "sagemaker.amazonaws.com"
+     ]
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-ssmStartSession-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc20-PassExistingRoleToCloudFormation-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateProcessingJobPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc17-EditExistingLambdaFunctionWithRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc6-UpdateLoginProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc7-AttachUserPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachUserPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreateNotebookPassRole-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc8-AttachGroupPolicy-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachGroupPolicy"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc1-CreateNewPolicyVersion-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:CreatePolicyVersion"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-starting-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-intermediate-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-AssumeRole-ending-role",
+     "privileged_permissions_found": true,
+     "privileged_permission_evidence": [
+      "iam:AttachRolePolicy",
+      "iam:PutRolePolicy",
+      "iam:CreatePolicyVersion",
+      "iam:SetDefaultPolicyVersion",
+      "iam:AttachUserPolicy",
+      "iam:AttachGroupPolicy",
+      "iam:PutUserPolicy",
+      "iam:PutGroupPolicy",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:*",
+      "*"
+     ],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc18-PassExistingRoleToNewGlueDevEndpoint-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc-sageMakerCreatePresignedNotebookURL-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc4-CreateAccessKey-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    },
+    {
+     "role_arn": "arn:aws:iam::123456789012:role/privesc3-CreateEC2WithExistingInstanceProfile-role",
+     "privileged_permissions_found": false,
+     "privileged_permission_evidence": [],
+     "trusts_expected_service": false,
+     "trust_principals": []
+    }
+   ],
+   "limitations": [
+    "Supporting role/trust evidence found; this is not proof of end-to-end exploitability."
+   ]
+  }
+ ]
+}

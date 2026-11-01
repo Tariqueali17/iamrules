@@ -34,3 +34,15 @@ def test_gcp_actas_plus_instance_create_in_a_custom_role():
 def test_gcp_actas_alone_is_not_a_path():
     st = Statement(id="roles/x", source="r.json", effect="Allow", actions=["iam.serviceAccounts.actAs"], resources=["*"], kind="role_definition")
     assert find_combos([st]) == []
+
+
+def test_azure_run_command_in_a_custom_role():
+    st = Statement(id="roles/x", source="r.json", effect="Allow",
+                   actions=["Microsoft.Compute/virtualMachines/runCommand/action"], resources=["*"], kind="role_definition")
+    assert any(r["pattern"] == "A01" for r in find_combos([st]))
+
+
+def test_azure_read_only_role_has_no_path():
+    st = Statement(id="roles/x", source="r.json", effect="Allow",
+                   actions=["Microsoft.Compute/virtualMachines/read"], resources=["*"], kind="role_definition")
+    assert find_combos([st]) == []

@@ -1,0 +1,574 @@
+[
+ {
+  "id": "AZT601.1",
+  "name": "Steal Managed Identity JsonWebToken: Virtual Machine IMDS Request",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Compute/virtualMachines/write",
+   "Microsoft.Compute/virtualMachines/extensions/*"
+  ],
+  "R07": false,
+  "patterns": [
+   "A03"
+  ]
+ },
+ {
+  "id": "AZT601.2",
+  "name": "Steal Managed Identity JsonWebToken: Azure Kubernetes Service IMDS Request",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.ContainerService/managedClusters/runcommand/action",
+   "Microsoft.ContainerService/managedclusters/commandResults/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A04"
+  ]
+ },
+ {
+  "id": "AZT601.3",
+  "name": "Steal Managed Identity JsonWebToken: Logic Application JWT PUT Request",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Logic/workflows/write",
+   "Microsoft.Logic/workflows/run/action",
+   "Microsoft.Logic/operations/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A07"
+  ]
+ },
+ {
+  "id": "AZT601.4",
+  "name": "Steal Managed Identity JsonWebToken: Function Application JWT GET Request",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Web/sites/Write",
+   "Microsoft.web/sites/functions/action",
+   "Microsoft.web/sites/functions/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A06"
+  ]
+ },
+ {
+  "id": "AZT601.4",
+  "name": "Steal Managed Identity JsonWebToken: Automation Account Runbook",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT602.1",
+  "name": "Steal Service Principal Certificate: Automation Account RunAs Account",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT603.1",
+  "name": "Service Principal Secret Reveal: Function App Settings",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.web/sites/functions/read",
+   "Microsoft.Web/sites/read",
+   "Microsoft.Web/sites/config/list/action"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT604.1",
+  "name": "Azure Key Vault Dumping: Azure Key Vault Secret Dump",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.KeyVault/vaults/secrets/getSecret/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A10"
+  ]
+ },
+ {
+  "id": "AZT604.2",
+  "name": "Azure Key Vault Dumping: Azure Key Vault Certificate Dump",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.KeyVault/vaults/secrets/getSecret/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A10"
+  ]
+ },
+ {
+  "id": "AZT604.3",
+  "name": "Azure Key Vault Dumping: Azure Key Vault Key Dump",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.KeyVault/vaults/keys/read"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT605.1",
+  "name": "Resource Secret Reveal: Storage Account Access Key Dumping",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Storage/storageAccounts/listkeys/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A08"
+  ]
+ },
+ {
+  "id": "AZT605.2",
+  "name": "Resource Secret Reveal: Automation Account Credential Secret Dump",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT605.3",
+  "name": "Resource Secret Reveal: Resource Group Deployment History Secret Dump",
+  "tactic": "CredentialAccess",
+  "required": [
+   "Microsoft.Resources/deployments/read",
+   "Microsoft.Resources/subscriptions/resourceGroups/read"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT301.1",
+  "name": "Virtual Machine Scripting: RunCommand",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Compute/virtualMachines/runCommand/action",
+   "Microsoft.Compute/locations/runCommands/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A01"
+  ]
+ },
+ {
+  "id": "AZT301.2",
+  "name": "Virtual Machine Scripting: CustomScriptExtension",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Compute/virtualMachines/extensions/*",
+   "Microsoft.Compute/virtualMachines/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A03"
+  ]
+ },
+ {
+  "id": "AZT301.3",
+  "name": "Virtual Machine Scripting: Desired State Configuration",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Compute/virtualMachines/extensions/*",
+   "Microsoft.Compute/virtualMachines/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A03"
+  ]
+ },
+ {
+  "id": "AZT301.4",
+  "name": "Virtual Machine Scripting: Compute Gallery Application",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Compute/virtualMachines/write",
+   "Microsoft.Compute/galleries/write",
+   "Microsoft.Compute/galleries/applications/write",
+   "Microsoft.Compute/galleries/applications/versions/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT301.5",
+  "name": "Virtual Machine Scripting: AKS Command Invoke",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.ContainerService/managedClusters/runcommand/action",
+   "Microsoft.ContainerService/managedclusters/commandResults/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A04"
+  ]
+ },
+ {
+  "id": "AZT301.6",
+  "name": "Virtual Machine Scripting: Vmss Run Command",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommand/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A02"
+  ]
+ },
+ {
+  "id": "AZT301.7",
+  "name": "Virtual Machine Scripting: Serial Console",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.SerialConsole/serialPorts/connect/action"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT302.1",
+  "name": "Unmanaged Scripting: Automation Account Hybrid Worker Group",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/draft/write",
+   "Microsoft.Automation/automationAccounts/runbooks/write",
+   "Microsoft.Automation/automationAccounts/runbooks/publish/action",
+   "Microsoft.Automation/automationAccounts/jobs/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A05"
+  ]
+ },
+ {
+  "id": "AZT302.3",
+  "name": "Unmanaged Scripting: Automation Account RunAs Account",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT302.3",
+  "name": "Unmanaged Scripting: Automation Account Managed Identity Account",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT302.4",
+  "name": "Unmanaged Scripting: Function Application",
+  "tactic": "Execution",
+  "required": [
+   "Microsoft.Web/sites/hostruntime/vfs/run.csx/write",
+   "Microsoft.Web/sites/functions/write",
+   "Microsoft.Web/sites/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A06"
+  ]
+ },
+ {
+  "id": "AZT701.1",
+  "name": "SAS URI Generation: VM Disk SAS URI",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.Compute/disks/beginGetAccess/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A11"
+  ]
+ },
+ {
+  "id": "AZT701.2",
+  "name": "SAS URI Generation: Storage Account File Share SAS",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.Storage/storageAccounts/listAccountSas/action"
+  ],
+  "R07": false,
+  "patterns": [
+   "A09"
+  ]
+ },
+ {
+  "id": "AZT702.1",
+  "name": "File Share Mounting: Storage Account File Share NFS/SMB Mount",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.Storage/storageAccounts/fileServices/shares/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT703.1",
+  "name": "Replication: Storage Account Replication",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.Storage/storageAccounts/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT704.1",
+  "name": "Soft-Delete Recovery: Key Vault",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.KeyVault/vaults/\\*/restore",
+   "Microsoft.KeyVault/locations/deletedVaults/read"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT704.2",
+  "name": "Soft-Delete Recovery: Storage Account Object",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.Storage/storageAccounts/blobServices/*\\/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT704.3",
+  "name": "Soft-Delete Recovery: Recovery Services Vault",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.RecoveryServices/Vaults/backupconfig/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT705",
+  "name": "Azure Backup Delete",
+  "tactic": "Impact",
+  "required": [
+   "Microsoft.RecoveryServices/Vaults/delete",
+   "Microsoft.RecoveryServices/Vaults/read"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT503.1",
+  "name": "HTTP Trigger: Logic Application HTTP Trigger",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Logic/workflows/write",
+   "Microsoft.Logic/workflows/run/action",
+   "Microsoft.Logic/operations/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A07"
+  ]
+ },
+ {
+  "id": "AZT503.2",
+  "name": "HTTP Trigger: Function App HTTP Trigger",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Web/sites/Write",
+   "Microsoft.web/sites/functions/action",
+   "Microsoft.web/sites/functions/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A06"
+  ]
+ },
+ {
+  "id": "AZT503.3",
+  "name": "HTTP Trigger: Runbook Webhook",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*",
+   "Microsoft.Automation/automationAccounts/webhooks/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT503.4",
+  "name": "HTTP Trigger: WebJob",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Web/sites/Write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT504",
+  "name": "Watcher Tasks",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Automation/automationAccounts/runbooks/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT505.1",
+  "name": "Scheduled Jobs - Runbook Schedules",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Automation/automationAccounts/Schedules/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT506",
+  "name": "Network Security Group Modification",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Network/networkSecurityGroups/*"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT507.1",
+  "name": "External Entity Access: Azure Lighthouse",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.ManagedServices/registrationAssignments/Write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT508",
+  "name": "Azure Policy",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Authorization/policies/deployIfNotExists/action",
+   "Microsoft.Authorization/policyAssignments/write"
+  ],
+  "R07": true,
+  "patterns": []
+ },
+ {
+  "id": "AZT509",
+  "name": "Azure Bastion",
+  "tactic": "Persistence",
+  "required": [
+   "Microsoft.Network/bastionHosts/write",
+   "Microsoft.Network/bastionHosts/createShareableLinks/action",
+   "Microsoft.Network/bastionHosts/getShareableLinks/action"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT402",
+  "name": "Elevated Access Toggle",
+  "tactic": "PrivilegeEscalation",
+  "required": [
+   "Microsoft.Authorization/elevateAccess/action"
+  ],
+  "R07": true,
+  "patterns": [
+   "A13"
+  ]
+ },
+ {
+  "id": "AZT404.1",
+  "name": "Principal Impersonation: Function Application",
+  "tactic": "PrivilegeEscalation",
+  "required": [
+   "Microsoft.Web/sites/hostruntime/vfs/run.csx/write",
+   "Microsoft.Web/sites/functions/write",
+   "Microsoft.Web/sites/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A06"
+  ]
+ },
+ {
+  "id": "AZT404.2",
+  "name": "Principal Impersonation: Logic Application",
+  "tactic": "PrivilegeEscalation",
+  "required": [
+   "Microsoft.Logic/workflows/write",
+   "Microsoft.Logic/workflows/run/action",
+   "Microsoft.Logic/operations/read"
+  ],
+  "R07": false,
+  "patterns": [
+   "A07"
+  ]
+ },
+ {
+  "id": "AZT404.3",
+  "name": "Unmanaged Scripting: Function Application",
+  "tactic": "PrivilegeEscalation",
+  "required": [
+   "Microsoft.Web/sites/hostruntime/vfs/run.csx/write",
+   "Microsoft.Web/sites/functions/write",
+   "Microsoft.Web/sites/write"
+  ],
+  "R07": false,
+  "patterns": [
+   "A06"
+  ]
+ },
+ {
+  "id": "AZT404.4",
+  "name": "Principal Impersonation: App Service",
+  "tactic": "PrivilegeEscalation",
+  "required": [
+   "Microsoft.Web/sites/write"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT101",
+  "name": "Port Mapping",
+  "tactic": "Reconnaissance",
+  "required": [
+   "Microsoft.Network/networkSecurityGroups/read"
+  ],
+  "R07": false,
+  "patterns": []
+ },
+ {
+  "id": "AZT102",
+  "name": "IP Discovery",
+  "tactic": "Reconnaissance",
+  "required": [
+   "Microsoft.Network/publicIPAddresses/read",
+   "Microsoft.Compute/virtualMachines/read"
+  ],
+  "R07": false,
+  "patterns": []
+ }
+]

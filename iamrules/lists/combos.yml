@@ -60,3 +60,20 @@ paths:
   - {id: G21, cloud: gcp, name: storage.hmacKeys.create, requires: ["storage.hmacKeys.create"]}
   - {id: G22, cloud: gcp, name: compute.projects.setCommonInstanceMetadata, requires: ["compute.projects.setCommonInstanceMetadata", "iam.serviceAccounts.actAs"]}
   - {id: G23, cloud: gcp, name: compute.instances.setMetadata, requires: ["compute.instances.setMetadata", "iam.serviceAccounts.actAs"]}
+  # ---- Azure patterns (A01-A14). Written from public Azure RBAC escalation knowledge BEFORE the per-technique action lists
+  # of the Microsoft Azure Threat Research Matrix were parsed; an aggregate count of permission strings in that matrix had
+  # already been seen, so this is a pilot, not an independent test.
+  - {id: A01, cloud: azure, name: VM run command, requires: ["Microsoft.Compute/virtualMachines/runCommand/action"]}
+  - {id: A02, cloud: azure, name: VM scale set run command, requires: ["Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommand/action"]}
+  - {id: A03, cloud: azure, name: VM extension write, requires: ["Microsoft.Compute/virtualMachines/extensions/write"]}
+  - {id: A04, cloud: azure, name: AKS run command, requires: ["Microsoft.ContainerService/managedClusters/runCommand/action"]}
+  - {id: A05, cloud: azure, name: Automation runbook write and job, requires: ["Microsoft.Automation/automationAccounts/runbooks/write", "Microsoft.Automation/automationAccounts/jobs/write"]}
+  - {id: A06, cloud: azure, name: Function app code write, requires: ["Microsoft.Web/sites/functions/write"]}
+  - {id: A07, cloud: azure, name: Logic app write and run, requires: ["Microsoft.Logic/workflows/write", "Microsoft.Logic/workflows/run/action"]}
+  - {id: A08, cloud: azure, name: Storage account keys, requires: ["Microsoft.Storage/storageAccounts/listKeys/action"]}
+  - {id: A09, cloud: azure, name: Storage account SAS, requires: ["Microsoft.Storage/storageAccounts/listAccountSas/action"]}
+  - {id: A10, cloud: azure, name: Key Vault secret read (RBAC), requires: ["Microsoft.KeyVault/vaults/secrets/getSecret/action"]}
+  - {id: A11, cloud: azure, name: Disk export, requires: ["Microsoft.Compute/disks/beginGetAccess/action"]}
+  - {id: A12, cloud: azure, name: Assign managed identity to a VM, requires: ["Microsoft.ManagedIdentity/userAssignedIdentities/assign/action", "Microsoft.Compute/virtualMachines/write"]}
+  - {id: A13, cloud: azure, name: Elevate access, requires: ["Microsoft.Authorization/elevateAccess/action"]}
+  - {id: A14, cloud: azure, name: Role assignment write, requires: ["Microsoft.Authorization/roleAssignments/write"]}
