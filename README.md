@@ -11,8 +11,6 @@ finding 0-100 and reports text, JSON or SARIF. Extra commands: `compare` (requir
 Later commits only add: a Terraform parse cache (speed, same findings), a comparator fix, the requirement experiment,
 the `explain` command, and the `paths` module. `python -m pytest -q` runs the unit tests.
 
-**AI assistance.** An AI assistant (Claude, Anthropic) helped develop the tool and draft the first labels; both authors
-checked the labels. Results are therefore measured against these reference labels (see the paper for the independent checks).
 
 ## Prerequisites
 
