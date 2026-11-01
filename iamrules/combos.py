@@ -32,6 +32,8 @@ def _covers(granted: str, needed: str) -> bool:
 
 def _policy_key(st: Statement) -> tuple[str, str]:
     sid = str(st.id)
+    if st.kind == "role_definition":
+        return (st.source, sid)
     return (st.source, sid.split("#")[0] if "#" in sid else "*")
 
 
@@ -39,7 +41,7 @@ def find_combos(statements: list[Statement], patterns: list[dict] | None = None)
     patterns = patterns or load_patterns()
     groups: dict[tuple, list[Statement]] = defaultdict(list)
     for st in statements:
-        if st.is_allow and st.kind == "policy" and not st.not_actions:
+        if st.is_allow and st.kind in ("policy", "role_definition") and not st.not_actions:
             groups[_policy_key(st)].append(st)
     out = []
     for key, sts in groups.items():
@@ -64,6 +66,6 @@ def find_combos(statements: list[Statement], patterns: list[dict] | None = None)
                     break
                 matched.append(hit)
             if ok:
-                out.append({"pattern": pat["id"], "name": pat["name"], "source": key[0], "policy": key[1],
+                out.append({"pattern": pat["id"], "cloud": pat.get("cloud", "aws"), "name": pat["name"], "source": key[0], "policy": key[1],
                             "requires": pat["requires"], "matched_actions": matched})
     return out

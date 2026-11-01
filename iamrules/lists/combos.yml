@@ -34,3 +34,29 @@ paths:
   - {id: C28, name: SSM SendCommand, requires: ["ssm:SendCommand"]}
   - {id: C29, name: SSM StartSession, requires: ["ssm:StartSession"]}
   - {id: C30, name: EC2 Instance Connect, requires: ["ec2-instance-connect:SendSSHPublicKey"]}
+
+  # ---- GCP (added 2026-11-01; written from memory of public GCP privilege-escalation research,
+  # BEFORE the Rhino Security Labs GCP repository and the pathfinding.cloud GCP paths were opened) ----
+  - {id: G01, cloud: gcp, name: iam.roles.update, requires: ["iam.roles.update"]}
+  - {id: G02, cloud: gcp, name: getAccessToken, requires: ["iam.serviceAccounts.getAccessToken"]}
+  - {id: G03, cloud: gcp, name: serviceAccountKeys.create, requires: ["iam.serviceAccountKeys.create"]}
+  - {id: G04, cloud: gcp, name: implicitDelegation, requires: ["iam.serviceAccounts.implicitDelegation"]}
+  - {id: G05, cloud: gcp, name: signBlob, requires: ["iam.serviceAccounts.signBlob"]}
+  - {id: G06, cloud: gcp, name: signJwt, requires: ["iam.serviceAccounts.signJwt"]}
+  - {id: G07, cloud: gcp, name: serviceAccounts.setIamPolicy, requires: ["iam.serviceAccounts.setIamPolicy"]}
+  - {id: G08, cloud: gcp, name: projects.setIamPolicy, requires: ["resourcemanager.projects.setIamPolicy"]}
+  - {id: G09, cloud: gcp, name: folders.setIamPolicy, requires: ["resourcemanager.folders.setIamPolicy"]}
+  - {id: G10, cloud: gcp, name: organizations.setIamPolicy, requires: ["resourcemanager.organizations.setIamPolicy"]}
+  - {id: G11, cloud: gcp, name: actAs+compute.instances.create, requires: ["iam.serviceAccounts.actAs", "compute.instances.create"]}
+  - {id: G12, cloud: gcp, name: actAs+cloudfunctions.functions.create, requires: ["iam.serviceAccounts.actAs", "cloudfunctions.functions.create"]}
+  - {id: G13, cloud: gcp, name: actAs+cloudfunctions.functions.update, requires: ["iam.serviceAccounts.actAs", "cloudfunctions.functions.update"]}
+  - {id: G14, cloud: gcp, name: actAs+cloudbuild.builds.create, requires: ["iam.serviceAccounts.actAs", "cloudbuild.builds.create"]}
+  - {id: G15, cloud: gcp, name: actAs+run.services.create, requires: ["iam.serviceAccounts.actAs", "run.services.create"]}
+  - {id: G16, cloud: gcp, name: actAs+dataproc.clusters.create, requires: ["iam.serviceAccounts.actAs", "dataproc.clusters.create"]}
+  - {id: G17, cloud: gcp, name: actAs+deploymentmanager.deployments.create, requires: ["iam.serviceAccounts.actAs", "deploymentmanager.deployments.create"]}
+  - {id: G18, cloud: gcp, name: actAs+composer.environments.create, requires: ["iam.serviceAccounts.actAs", "composer.environments.create"]}
+  - {id: G19, cloud: gcp, name: actAs+cloudscheduler.jobs.create, requires: ["iam.serviceAccounts.actAs", "cloudscheduler.jobs.create"]}
+  - {id: G20, cloud: gcp, name: orgpolicy.policy.set, requires: ["orgpolicy.policy.set"]}
+  - {id: G21, cloud: gcp, name: storage.hmacKeys.create, requires: ["storage.hmacKeys.create"]}
+  - {id: G22, cloud: gcp, name: compute.projects.setCommonInstanceMetadata, requires: ["compute.projects.setCommonInstanceMetadata", "iam.serviceAccounts.actAs"]}
+  - {id: G23, cloud: gcp, name: compute.instances.setMetadata, requires: ["compute.instances.setMetadata", "iam.serviceAccounts.actAs"]}
