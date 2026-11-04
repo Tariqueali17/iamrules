@@ -1,0 +1,951 @@
+[
+ {
+  "id": "apprunner-001",
+  "name": "iam:PassRole + apprunner:CreateService",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "apprunner:CreateService"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/apprunner/apprunner-001.yaml"
+ },
+ {
+  "id": "apprunner-002",
+  "name": "apprunner:UpdateService",
+  "category": "existing-passrole",
+  "required": [
+   "apprunner:UpdateService"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/apprunner/apprunner-002.yaml"
+ },
+ {
+  "id": "batch-001",
+  "name": "iam:PassRole + batch:RegisterJobDefinition + batch:SubmitJob",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "batch:RegisterJobDefinition",
+   "batch:SubmitJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/batch/batch-001.yaml"
+ },
+ {
+  "id": "batch-002",
+  "name": "batch:SubmitJob",
+  "category": "existing-passrole",
+  "required": [
+   "batch:SubmitJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/batch/batch-002.yaml"
+ },
+ {
+  "id": "batch-003",
+  "name": "iam:PassRole + batch:CreateComputeEnvironment + batch:CreateJobQueue + batch:RegisterJobDefinition + batch:SubmitJob",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "batch:CreateComputeEnvironment",
+   "batch:CreateJobQueue",
+   "batch:RegisterJobDefinition",
+   "batch:SubmitJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/batch/batch-003.yaml"
+ },
+ {
+  "id": "bedrock-001",
+  "name": "iam:PassRole + bedrock-agentcore:CreateCodeInterpreter + bedrock-agentcore:StartCodeInterpreterSession + bedrock-agentcore:InvokeCodeInterpreter",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "bedrock-agentcore:CreateCodeInterpreter",
+   "bedrock-agentcore:StartCodeInterpreterSession",
+   "bedrock-agentcore:InvokeCodeInterpreter"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-001.yaml"
+ },
+ {
+  "id": "bedrock-002",
+  "name": "bedrock-agentcore:StartCodeInterpreterSession + bedrock-agentcore:InvokeCodeInterpreter",
+  "category": "existing-passrole",
+  "required": [
+   "bedrock-agentcore:StartCodeInterpreterSession",
+   "bedrock-agentcore:InvokeCodeInterpreter"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-002.yaml"
+ },
+ {
+  "id": "bedrock-003",
+  "name": "iam:PassRole + bedrock-agentcore:CreateAgentRuntime + bedrock-agentcore:CreateAgentRuntimeEndpoint + bedrock-agentcore:CreateWorkloadIdentity + bedrock-agentcore:InvokeAgentRuntimeCommand",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "bedrock-agentcore:CreateAgentRuntime",
+   "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+   "bedrock-agentcore:CreateWorkloadIdentity",
+   "bedrock-agentcore:InvokeAgentRuntimeCommand"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-003.yaml"
+ },
+ {
+  "id": "bedrock-004",
+  "name": "bedrock-agentcore:InvokeAgentRuntimeCommand",
+  "category": "existing-passrole",
+  "required": [
+   "bedrock-agentcore:InvokeAgentRuntimeCommand"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-004.yaml"
+ },
+ {
+  "id": "bedrock-005",
+  "name": "iam:PassRole + bedrock-agentcore:CreateHarness + bedrock-agentcore:CreateAgentRuntime + bedrock-agentcore:CreateAgentRuntimeEndpoint + bedrock-agentcore:CreateWorkloadIdentity + bedrock-agentcore:GetAgentRuntime + bedrock-agentcore:GetHarness + bedrock-agentcore:InvokeAgentRuntimeCommand",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "bedrock-agentcore:CreateHarness",
+   "bedrock-agentcore:CreateAgentRuntime",
+   "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+   "bedrock-agentcore:CreateWorkloadIdentity",
+   "bedrock-agentcore:GetAgentRuntime",
+   "bedrock-agentcore:GetHarness",
+   "bedrock-agentcore:InvokeAgentRuntimeCommand"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-005.yaml"
+ },
+ {
+  "id": "bedrock-006",
+  "name": "iam:PassRole + bedrock-agentcore:CreateBrowser + bedrock-agentcore:StartBrowserSession + bedrock-agentcore:ConnectBrowserAutomationStream",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "bedrock-agentcore:CreateBrowser",
+   "bedrock-agentcore:StartBrowserSession",
+   "bedrock-agentcore:ConnectBrowserAutomationStream"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-006.yaml"
+ },
+ {
+  "id": "bedrock-007",
+  "name": "bedrock-agentcore:StartBrowserSession + bedrock-agentcore:ConnectBrowserAutomationStream",
+  "category": "existing-passrole",
+  "required": [
+   "bedrock-agentcore:StartBrowserSession",
+   "bedrock-agentcore:ConnectBrowserAutomationStream"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/bedrock/bedrock-007.yaml"
+ },
+ {
+  "id": "braket-001",
+  "name": "iam:PassRole + braket:CreateJob",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "braket:CreateJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/braket/braket-001.yaml"
+ },
+ {
+  "id": "cloudformation-001",
+  "name": "iam:PassRole + cloudformation:CreateStack",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "cloudformation:CreateStack"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cloudformation/cloudformation-001.yaml"
+ },
+ {
+  "id": "cloudformation-002",
+  "name": "cloudformation:UpdateStack",
+  "category": "existing-passrole",
+  "required": [
+   "cloudformation:UpdateStack"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cloudformation/cloudformation-002.yaml"
+ },
+ {
+  "id": "cloudformation-003",
+  "name": "iam:PassRole + cloudformation:CreateStackSet + cloudformation:CreateStackInstances",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "cloudformation:CreateStackSet",
+   "cloudformation:CreateStackInstances"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cloudformation/cloudformation-003.yaml"
+ },
+ {
+  "id": "cloudformation-004",
+  "name": "iam:PassRole + cloudformation:UpdateStackSet",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "cloudformation:UpdateStackSet"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cloudformation/cloudformation-004.yaml"
+ },
+ {
+  "id": "cloudformation-005",
+  "name": "cloudformation:CreateChangeSet + cloudformation:ExecuteChangeSet",
+  "category": "new-passrole",
+  "required": [
+   "cloudformation:CreateChangeSet",
+   "cloudformation:ExecuteChangeSet"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cloudformation/cloudformation-005.yaml"
+ },
+ {
+  "id": "codebuild-001",
+  "name": "iam:PassRole + codebuild:CreateProject + codebuild:StartBuild",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "codebuild:CreateProject",
+   "codebuild:StartBuild"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/codebuild/codebuild-001.yaml"
+ },
+ {
+  "id": "codebuild-002",
+  "name": "codebuild:StartBuild",
+  "category": "existing-passrole",
+  "required": [
+   "codebuild:StartBuild"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/codebuild/codebuild-002.yaml"
+ },
+ {
+  "id": "codebuild-003",
+  "name": "codebuild:StartBuildBatch",
+  "category": "existing-passrole",
+  "required": [
+   "codebuild:StartBuildBatch"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/codebuild/codebuild-003.yaml"
+ },
+ {
+  "id": "codebuild-004",
+  "name": "iam:PassRole + codebuild:CreateProject + codebuild:StartBuildBatch",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "codebuild:CreateProject",
+   "codebuild:StartBuildBatch"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/codebuild/codebuild-004.yaml"
+ },
+ {
+  "id": "codedeploy-001",
+  "name": "codedeploy:CreateDeployment",
+  "category": "existing-passrole",
+  "required": [
+   "codedeploy:CreateDeployment",
+   "codedeploy:RegisterApplicationRevision",
+   "codedeploy:GetDeploymentConfig"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/codedeploy/codedeploy-001.yaml"
+ },
+ {
+  "id": "cognitoidentity-001",
+  "name": "iam:PassRole + cognito-identity:SetIdentityPoolRoles",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "cognito-identity:SetIdentityPoolRoles"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/cognitoidentity/cognitoidentity-001.yaml"
+ },
+ {
+  "id": "datapipeline-001",
+  "name": "iam:PassRole + datapipeline:CreatePipeline + datapipeline:PutPipelineDefinition + datapipeline:ActivatePipeline",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "datapipeline:CreatePipeline",
+   "datapipeline:PutPipelineDefinition",
+   "datapipeline:ActivatePipeline"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/datapipeline/datapipeline-001.yaml"
+ },
+ {
+  "id": "ec2instanceconnect-003",
+  "name": "ec2-instance-connect:SendSSHPublicKey",
+  "category": "existing-passrole",
+  "required": [
+   "ec2-instance-connect:SendSSHPublicKey",
+   "ec2:DescribeInstances"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2-instance-connect/ec2instanceconnect-003.yaml"
+ },
+ {
+  "id": "ec2-001",
+  "name": "iam:PassRole + ec2:RunInstances",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ec2:RunInstances"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2/ec2-001.yaml"
+ },
+ {
+  "id": "ec2-002",
+  "name": "ec2:ModifyInstanceAttribute + ec2:StopInstances + ec2:StartInstances",
+  "category": "existing-passrole",
+  "required": [
+   "ec2:ModifyInstanceAttribute",
+   "ec2:StopInstances",
+   "ec2:StartInstances"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2/ec2-002.yaml"
+ },
+ {
+  "id": "ec2-003",
+  "name": "iam:PassRole + ec2:RequestSpotInstances",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ec2:RequestSpotInstances"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2/ec2-003.yaml"
+ },
+ {
+  "id": "ec2-004",
+  "name": "ec2:CreateLaunchTemplateVersion + ec2:ModifyLaunchTemplate",
+  "category": "existing-passrole",
+  "required": [
+   "ec2:CreateLaunchTemplateVersion",
+   "ec2:ModifyLaunchTemplate"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2/ec2-004.yaml"
+ },
+ {
+  "id": "ec2-005",
+  "name": "ec2:CreateLaunchTemplateVersion + ec2:ModifyLaunchTemplate",
+  "category": "existing-passrole",
+  "required": [
+   "ec2:CreateLaunchTemplateVersion",
+   "ec2:ModifyLaunchTemplate"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ec2/ec2-005.yaml"
+ },
+ {
+  "id": "ecs-001",
+  "name": "iam:PassRole + ecs:CreateCluster + ecs:RegisterTaskDefinition + ecs:CreateService",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:CreateCluster",
+   "ecs:RegisterTaskDefinition",
+   "ecs:CreateService"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-001.yaml"
+ },
+ {
+  "id": "ecs-002",
+  "name": "iam:PassRole + ecs:CreateCluster + ecs:RegisterTaskDefinition + ecs:RunTask",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:CreateCluster",
+   "ecs:RegisterTaskDefinition",
+   "ecs:RunTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-002.yaml"
+ },
+ {
+  "id": "ecs-003",
+  "name": "iam:PassRole + ecs:RegisterTaskDefinition + ecs:CreateService",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:RegisterTaskDefinition",
+   "ecs:CreateService"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-003.yaml"
+ },
+ {
+  "id": "ecs-004",
+  "name": "iam:PassRole + ecs:RegisterTaskDefinition + ecs:RunTask",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:RegisterTaskDefinition",
+   "ecs:RunTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-004.yaml"
+ },
+ {
+  "id": "ecs-005",
+  "name": "iam:PassRole + ecs:RegisterTaskDefinition + ecs:StartTask",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:RegisterTaskDefinition",
+   "ecs:StartTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-005.yaml"
+ },
+ {
+  "id": "ecs-006",
+  "name": "ecs:ExecuteCommand + ecs:DescribeTasks",
+  "category": "existing-passrole",
+  "required": [
+   "ecs:ExecuteCommand",
+   "ecs:DescribeTasks"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-006.yaml"
+ },
+ {
+  "id": "ecs-007",
+  "name": "iam:PassRole + ecs:StartTask + ecs:RegisterContainerInstance",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:RegisterContainerInstance",
+   "ecs:StartTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-007.yaml"
+ },
+ {
+  "id": "ecs-008",
+  "name": "iam:PassRole + ecs:RunTask",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:RunTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-008.yaml"
+ },
+ {
+  "id": "ecs-009",
+  "name": "iam:PassRole + ecs:StartTask",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ecs:StartTask"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ecs/ecs-009.yaml"
+ },
+ {
+  "id": "emr-001",
+  "name": "iam:PassRole + elasticmapreduce:RunJobFlow",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "elasticmapreduce:RunJobFlow"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/emr/emr-001.yaml"
+ },
+ {
+  "id": "emrserverless-001",
+  "name": "iam:PassRole + emr-serverless:CreateApplication + emr-serverless:StartJobRun",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "emr-serverless:CreateApplication",
+   "emr-serverless:StartJobRun"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/emrserverless/emrserverless-001.yaml"
+ },
+ {
+  "id": "gamelift-001",
+  "name": "iam:PassRole + gamelift:CreateBuild + gamelift:CreateFleet",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "gamelift:CreateBuild",
+   "gamelift:CreateFleet",
+   "gamelift:RequestUploadCredentials"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/gamelift/gamelift-001.yaml"
+ },
+ {
+  "id": "glue-001",
+  "name": "iam:PassRole + glue:CreateDevEndpoint",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:CreateDevEndpoint"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-001.yaml"
+ },
+ {
+  "id": "glue-002",
+  "name": "glue:UpdateDevEndpoint",
+  "category": "existing-passrole",
+  "required": [
+   "glue:UpdateDevEndpoint"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-002.yaml"
+ },
+ {
+  "id": "glue-003",
+  "name": "iam:PassRole + glue:CreateJob + glue:StartJobRun",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:CreateJob",
+   "glue:StartJobRun"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-003.yaml"
+ },
+ {
+  "id": "glue-004",
+  "name": "iam:PassRole + glue:CreateJob + glue:CreateTrigger",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:CreateJob",
+   "glue:CreateTrigger"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-004.yaml"
+ },
+ {
+  "id": "glue-005",
+  "name": "iam:PassRole + glue:UpdateJob + glue:StartJobRun",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:UpdateJob",
+   "glue:StartJobRun"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-005.yaml"
+ },
+ {
+  "id": "glue-006",
+  "name": "iam:PassRole + glue:UpdateJob + glue:CreateTrigger",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:UpdateJob",
+   "glue:CreateTrigger"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-006.yaml"
+ },
+ {
+  "id": "glue-007",
+  "name": "iam:PassRole + glue:CreateSession + glue:RunStatement",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "glue:CreateSession",
+   "glue:RunStatement"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/glue/glue-007.yaml"
+ },
+ {
+  "id": "iam-001",
+  "name": "iam:CreatePolicyVersion",
+  "category": "self-escalation",
+  "required": [
+   "iam:CreatePolicyVersion"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-001.yaml"
+ },
+ {
+  "id": "iam-002",
+  "name": "iam:CreateAccessKey",
+  "category": "principal-access",
+  "required": [
+   "iam:CreateAccessKey"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-002.yaml"
+ },
+ {
+  "id": "iam-003",
+  "name": "iam:CreateAccessKey + iam:DeleteAccessKey",
+  "category": "principal-access",
+  "required": [
+   "iam:CreateAccessKey",
+   "iam:DeleteAccessKey"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-003.yaml"
+ },
+ {
+  "id": "iam-004",
+  "name": "iam:CreateLoginProfile",
+  "category": "principal-access",
+  "required": [
+   "iam:CreateLoginProfile"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-004.yaml"
+ },
+ {
+  "id": "iam-005",
+  "name": "iam:PutRolePolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:PutRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-005.yaml"
+ },
+ {
+  "id": "iam-006",
+  "name": "iam:UpdateLoginProfile",
+  "category": "principal-access",
+  "required": [
+   "iam:UpdateLoginProfile"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-006.yaml"
+ },
+ {
+  "id": "iam-007",
+  "name": "iam:PutUserPolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:PutUserPolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-007.yaml"
+ },
+ {
+  "id": "iam-008",
+  "name": "iam:AttachUserPolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:AttachUserPolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-008.yaml"
+ },
+ {
+  "id": "iam-009",
+  "name": "iam:AttachRolePolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:AttachRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-009.yaml"
+ },
+ {
+  "id": "iam-010",
+  "name": "iam:AttachGroupPolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:AttachGroupPolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-010.yaml"
+ },
+ {
+  "id": "iam-011",
+  "name": "iam:PutGroupPolicy",
+  "category": "self-escalation",
+  "required": [
+   "iam:PutGroupPolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-011.yaml"
+ },
+ {
+  "id": "iam-012",
+  "name": "iam:UpdateAssumeRolePolicy",
+  "category": "principal-access",
+  "required": [
+   "iam:UpdateAssumeRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-012.yaml"
+ },
+ {
+  "id": "iam-013",
+  "name": "iam:AddUserToGroup",
+  "category": "self-escalation",
+  "required": [
+   "iam:AddUserToGroup"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-013.yaml"
+ },
+ {
+  "id": "iam-014",
+  "name": "iam:AttachRolePolicy + sts:AssumeRole",
+  "category": "principal-access",
+  "required": [
+   "iam:AttachRolePolicy",
+   "sts:AssumeRole"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-014.yaml"
+ },
+ {
+  "id": "iam-015",
+  "name": "iam:AttachUserPolicy + iam:CreateAccessKey",
+  "category": "principal-access",
+  "required": [
+   "iam:AttachUserPolicy",
+   "iam:CreateAccessKey"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-015.yaml"
+ },
+ {
+  "id": "iam-016",
+  "name": "iam:CreatePolicyVersion + sts:AssumeRole",
+  "category": "principal-access",
+  "required": [
+   "iam:CreatePolicyVersion",
+   "sts:AssumeRole"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-016.yaml"
+ },
+ {
+  "id": "iam-017",
+  "name": "iam:PutRolePolicy + sts:AssumeRole",
+  "category": "principal-access",
+  "required": [
+   "iam:PutRolePolicy",
+   "sts:AssumeRole"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-017.yaml"
+ },
+ {
+  "id": "iam-018",
+  "name": "iam:PutUserPolicy + iam:CreateAccessKey",
+  "category": "principal-access",
+  "required": [
+   "iam:PutUserPolicy",
+   "iam:CreateAccessKey"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-018.yaml"
+ },
+ {
+  "id": "iam-019",
+  "name": "iam:AttachRolePolicy + iam:UpdateAssumeRolePolicy",
+  "category": "principal-access",
+  "required": [
+   "iam:AttachRolePolicy",
+   "iam:UpdateAssumeRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-019.yaml"
+ },
+ {
+  "id": "iam-020",
+  "name": "iam:CreatePolicyVersion + iam:UpdateAssumeRolePolicy",
+  "category": "principal-access",
+  "required": [
+   "iam:CreatePolicyVersion",
+   "iam:UpdateAssumeRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-020.yaml"
+ },
+ {
+  "id": "iam-021",
+  "name": "iam:PutRolePolicy + iam:UpdateAssumeRolePolicy",
+  "category": "principal-access",
+  "required": [
+   "iam:PutRolePolicy",
+   "iam:UpdateAssumeRolePolicy"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/iam/iam-021.yaml"
+ },
+ {
+  "id": "imagebuilder-001",
+  "name": "iam:PassRole + imagebuilder:CreateComponent + imagebuilder:CreateImageRecipe + imagebuilder:CreateInfrastructureConfiguration + imagebuilder:CreateImage",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "imagebuilder:CreateComponent",
+   "imagebuilder:CreateImageRecipe",
+   "imagebuilder:CreateInfrastructureConfiguration",
+   "imagebuilder:CreateImage"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/imagebuilder/imagebuilder-001.yaml"
+ },
+ {
+  "id": "kinesisanalytics-001",
+  "name": "iam:PassRole + kinesisanalytics:CreateApplication + kinesisanalytics:StartApplication",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "kinesisanalytics:CreateApplication",
+   "kinesisanalytics:StartApplication"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/kinesisanalytics/kinesisanalytics-001.yaml"
+ },
+ {
+  "id": "lambda-001",
+  "name": "iam:PassRole + lambda:CreateFunction + lambda:InvokeFunction",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "lambda:CreateFunction",
+   "lambda:InvokeFunction"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-001.yaml"
+ },
+ {
+  "id": "lambda-002",
+  "name": "iam:PassRole + lambda:CreateFunction + lambda:CreateEventSourceMapping",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "lambda:CreateFunction",
+   "lambda:CreateEventSourceMapping"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-002.yaml"
+ },
+ {
+  "id": "lambda-003",
+  "name": "lambda:UpdateFunctionCode",
+  "category": "existing-passrole",
+  "required": [
+   "lambda:UpdateFunctionCode"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-003.yaml"
+ },
+ {
+  "id": "lambda-004",
+  "name": "lambda:UpdateFunctionCode + lambda:InvokeFunction",
+  "category": "existing-passrole",
+  "required": [
+   "lambda:UpdateFunctionCode",
+   "lambda:InvokeFunction"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-004.yaml"
+ },
+ {
+  "id": "lambda-005",
+  "name": "lambda:UpdateFunctionCode + lambda:AddPermission",
+  "category": "existing-passrole",
+  "required": [
+   "lambda:UpdateFunctionCode",
+   "lambda:AddPermission"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-005.yaml"
+ },
+ {
+  "id": "lambda-006",
+  "name": "iam:PassRole + lambda:CreateFunction + lambda:AddPermission",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "lambda:CreateFunction",
+   "lambda:AddPermission"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/lambda/lambda-006.yaml"
+ },
+ {
+  "id": "omics-001",
+  "name": "iam:PassRole + omics:CreateWorkflow + omics:StartRun",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "omics:CreateWorkflow",
+   "omics:StartRun",
+   "s3:GetObject"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/omics/omics-001.yaml"
+ },
+ {
+  "id": "sagemaker-001",
+  "name": "iam:PassRole + sagemaker:CreateNotebookInstance",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "sagemaker:CreateNotebookInstance"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sagemaker/sagemaker-001.yaml"
+ },
+ {
+  "id": "sagemaker-002",
+  "name": "iam:PassRole + sagemaker:CreateTrainingJob",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "sagemaker:CreateTrainingJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sagemaker/sagemaker-002.yaml"
+ },
+ {
+  "id": "sagemaker-003",
+  "name": "iam:PassRole + sagemaker:CreateProcessingJob",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "sagemaker:CreateProcessingJob"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sagemaker/sagemaker-003.yaml"
+ },
+ {
+  "id": "sagemaker-004",
+  "name": "sagemaker:CreatePresignedNotebookInstanceUrl",
+  "category": "existing-passrole",
+  "required": [
+   "sagemaker:CreatePresignedNotebookInstanceUrl"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sagemaker/sagemaker-004.yaml"
+ },
+ {
+  "id": "sagemaker-005",
+  "name": "sagemaker:CreateNotebookInstanceLifecycleConfig + sagemaker:StopNotebookInstance + sagemaker:UpdateNotebookInstance + sagemaker:StartNotebookInstance",
+  "category": "existing-passrole",
+  "required": [
+   "sagemaker:CreateNotebookInstanceLifecycleConfig",
+   "sagemaker:StopNotebookInstance",
+   "sagemaker:UpdateNotebookInstance",
+   "sagemaker:StartNotebookInstance"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sagemaker/sagemaker-005.yaml"
+ },
+ {
+  "id": "scheduler-001",
+  "name": "iam:PassRole + scheduler:CreateSchedule",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "scheduler:CreateSchedule"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/scheduler/scheduler-001.yaml"
+ },
+ {
+  "id": "ssm-001",
+  "name": "ssm:StartSession",
+  "category": "existing-passrole",
+  "required": [
+   "ssm:StartSession"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ssm/ssm-001.yaml"
+ },
+ {
+  "id": "ssm-002",
+  "name": "ssm:SendCommand",
+  "category": "existing-passrole",
+  "required": [
+   "ssm:SendCommand"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ssm/ssm-002.yaml"
+ },
+ {
+  "id": "ssm-003",
+  "name": "iam:PassRole + ssm:CreateDocument + ssm:StartAutomationExecution",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "ssm:CreateDocument",
+   "ssm:StartAutomationExecution"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/ssm/ssm-003.yaml"
+ },
+ {
+  "id": "stepfunctions-001",
+  "name": "iam:PassRole + states:CreateStateMachine + states:StartExecution",
+  "category": "new-passrole",
+  "required": [
+   "iam:PassRole",
+   "states:CreateStateMachine",
+   "states:StartExecution"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/stepfunctions/stepfunctions-001.yaml"
+ },
+ {
+  "id": "stepfunctions-002",
+  "name": "states:UpdateStateMachine + states:StartExecution",
+  "category": "existing-passrole",
+  "required": [
+   "states:UpdateStateMachine",
+   "states:StartExecution"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/stepfunctions/stepfunctions-002.yaml"
+ },
+ {
+  "id": "sts-001",
+  "name": "sts:AssumeRole",
+  "category": "principal-access",
+  "required": [
+   "sts:AssumeRole"
+  ],
+  "file": "ext/pathfinding/data/paths/aws/sts/sts-001.yaml"
+ }
+]

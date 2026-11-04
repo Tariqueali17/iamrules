@@ -1,0 +1,8820 @@
+[
+ {
+  "id": "apprunner-001:NEG_deny",
+  "path": "apprunner-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "apprunner:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "apprunner:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-001:NEG_deny",
+  "path": "batch-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:RegisterJobDefinition",
+     "batch:SubmitJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "batch:RegisterJobDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-003:NEG_deny",
+  "path": "batch-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:CreateComputeEnvironment",
+     "batch:CreateJobQueue",
+     "batch:RegisterJobDefinition",
+     "batch:SubmitJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "batch:CreateComputeEnvironment"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-001:NEG_deny",
+  "path": "bedrock-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateCodeInterpreter",
+     "bedrock-agentcore:StartCodeInterpreterSession",
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:CreateCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-002:NEG_deny",
+  "path": "bedrock-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartCodeInterpreterSession",
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:StartCodeInterpreterSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-003:NEG_deny",
+  "path": "bedrock-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity",
+     "bedrock-agentcore:InvokeAgentRuntimeCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:CreateAgentRuntime"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-005:NEG_deny",
+  "path": "bedrock-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateHarness",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity",
+     "bedrock-agentcore:GetAgentRuntime",
+     "bedrock-agentcore:GetHarness",
+     "bedrock-agentcore:InvokeAgentRuntimeCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:CreateHarness"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-006:NEG_deny",
+  "path": "bedrock-006",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateBrowser",
+     "bedrock-agentcore:StartBrowserSession",
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:CreateBrowser"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-007:NEG_deny",
+  "path": "bedrock-007",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartBrowserSession",
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "bedrock-agentcore:StartBrowserSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "braket-001:NEG_deny",
+  "path": "braket-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "braket:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "braket:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-001:POS_wide_ctx",
+  "path": "cloudformation-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "cloudformation.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:POS_named_ctx",
+  "path": "cloudformation-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "cloudformation.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:POS_cond_ok",
+  "path": "cloudformation-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "cloudformation.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "cloudformation.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:NEG_lowpriv",
+  "path": "cloudformation-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "cloudformation.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:NEG_wrongtrust",
+  "path": "cloudformation-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:NEG_cond_other",
+  "path": "cloudformation-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "cloudformation.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "cloudformation-001:NEG_deny",
+  "path": "cloudformation-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-003:NEG_deny",
+  "path": "cloudformation-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStackSet",
+     "cloudformation:CreateStackInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "cloudformation:CreateStackSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-004:NEG_deny",
+  "path": "cloudformation-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:UpdateStackSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "cloudformation:UpdateStackSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-005:NEG_deny",
+  "path": "cloudformation-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateChangeSet",
+     "cloudformation:ExecuteChangeSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "cloudformation:CreateChangeSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-001:POS_wide_ctx",
+  "path": "codebuild-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "codebuild.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:POS_named_ctx",
+  "path": "codebuild-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "codebuild.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:POS_cond_ok",
+  "path": "codebuild-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "codebuild.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "codebuild.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:NEG_lowpriv",
+  "path": "codebuild-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "codebuild.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:NEG_wrongtrust",
+  "path": "codebuild-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:NEG_cond_other",
+  "path": "codebuild-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "codebuild.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "codebuild-001:NEG_deny",
+  "path": "codebuild-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "codebuild:CreateProject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-004:NEG_deny",
+  "path": "codebuild-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "codebuild:CreateProject",
+     "codebuild:StartBuildBatch"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "codebuild:CreateProject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codedeploy-001:NEG_deny",
+  "path": "codedeploy-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codedeploy:CreateDeployment",
+     "codedeploy:RegisterApplicationRevision",
+     "codedeploy:GetDeploymentConfig"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "codedeploy:CreateDeployment"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cognitoidentity-001:NEG_deny",
+  "path": "cognitoidentity-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cognito-identity:SetIdentityPoolRoles"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "cognito-identity:SetIdentityPoolRoles"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "datapipeline-001:POS_wide_ctx",
+  "path": "datapipeline-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "datapipeline.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:POS_named_ctx",
+  "path": "datapipeline-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "datapipeline.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:POS_cond_ok",
+  "path": "datapipeline-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "datapipeline.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "datapipeline.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:NEG_lowpriv",
+  "path": "datapipeline-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "datapipeline.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:NEG_wrongtrust",
+  "path": "datapipeline-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:NEG_cond_other",
+  "path": "datapipeline-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "datapipeline.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "datapipeline-001:NEG_deny",
+  "path": "datapipeline-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "datapipeline:CreatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2instanceconnect-003:NEG_deny",
+  "path": "ec2instanceconnect-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2-instance-connect:SendSSHPublicKey",
+     "ec2:DescribeInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2-instance-connect:SendSSHPublicKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-001:POS_wide_ctx",
+  "path": "ec2-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "ec2.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:POS_named_ctx",
+  "path": "ec2-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "ec2.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:POS_cond_ok",
+  "path": "ec2-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "ec2.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "ec2.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:NEG_lowpriv",
+  "path": "ec2-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "ec2.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:NEG_wrongtrust",
+  "path": "ec2-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:NEG_cond_other",
+  "path": "ec2-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "ec2.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ec2-001:NEG_deny",
+  "path": "ec2-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-002:NEG_deny",
+  "path": "ec2-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:ModifyInstanceAttribute",
+     "ec2:StopInstances",
+     "ec2:StartInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2:ModifyInstanceAttribute"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-003:NEG_deny",
+  "path": "ec2-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ec2:RequestSpotInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2:RequestSpotInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-004:NEG_deny",
+  "path": "ec2-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion",
+     "ec2:ModifyLaunchTemplate"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-005:NEG_deny",
+  "path": "ec2-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion",
+     "ec2:ModifyLaunchTemplate"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-001:NEG_deny",
+  "path": "ecs-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:RegisterTaskDefinition",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:CreateCluster"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-002:NEG_deny",
+  "path": "ecs-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:RegisterTaskDefinition",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:CreateCluster"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-003:NEG_deny",
+  "path": "ecs-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:RegisterTaskDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-004:NEG_deny",
+  "path": "ecs-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:RegisterTaskDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-005:NEG_deny",
+  "path": "ecs-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:RegisterTaskDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-006:NEG_deny",
+  "path": "ecs-006",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ecs:ExecuteCommand",
+     "ecs:DescribeTasks"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:ExecuteCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-007:NEG_deny",
+  "path": "ecs-007",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterContainerInstance",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:RegisterContainerInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-008:NEG_deny",
+  "path": "ecs-008",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-009:NEG_deny",
+  "path": "ecs-009",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emr-001:NEG_deny",
+  "path": "emr-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "elasticmapreduce:RunJobFlow"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "elasticmapreduce:RunJobFlow"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emrserverless-001:NEG_deny",
+  "path": "emrserverless-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "emr-serverless:CreateApplication",
+     "emr-serverless:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "emr-serverless:CreateApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "gamelift-001:NEG_deny",
+  "path": "gamelift-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "gamelift:CreateBuild",
+     "gamelift:CreateFleet",
+     "gamelift:RequestUploadCredentials"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "gamelift:CreateBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-001:POS_wide_ctx",
+  "path": "glue-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "glue.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:POS_named_ctx",
+  "path": "glue-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "glue.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:POS_cond_ok",
+  "path": "glue-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "glue.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "glue.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:NEG_lowpriv",
+  "path": "glue-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "glue.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:NEG_wrongtrust",
+  "path": "glue-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:NEG_cond_other",
+  "path": "glue-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "glue.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "glue-001:NEG_deny",
+  "path": "glue-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-003:NEG_deny",
+  "path": "glue-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateJob",
+     "glue:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-004:NEG_deny",
+  "path": "glue-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateJob",
+     "glue:CreateTrigger"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-005:NEG_deny",
+  "path": "glue-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:UpdateJob",
+     "glue:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:UpdateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-006:NEG_deny",
+  "path": "glue-006",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:UpdateJob",
+     "glue:CreateTrigger"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:UpdateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-007:NEG_deny",
+  "path": "glue-007",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateSession",
+     "glue:RunStatement"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "glue:CreateSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-003:NEG_deny",
+  "path": "iam-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreateAccessKey",
+     "iam:DeleteAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-014:NEG_deny",
+  "path": "iam-014",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachRolePolicy",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:AttachRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-015:NEG_deny",
+  "path": "iam-015",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachUserPolicy",
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:AttachUserPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-016:NEG_deny",
+  "path": "iam-016",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreatePolicyVersion",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:CreatePolicyVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-017:NEG_deny",
+  "path": "iam-017",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutRolePolicy",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:PutRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-018:NEG_deny",
+  "path": "iam-018",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutUserPolicy",
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:PutUserPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-019:NEG_deny",
+  "path": "iam-019",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachRolePolicy",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:AttachRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-020:NEG_deny",
+  "path": "iam-020",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreatePolicyVersion",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:CreatePolicyVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-021:NEG_deny",
+  "path": "iam-021",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutRolePolicy",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "iam:PutRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:NEG_deny",
+  "path": "imagebuilder-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateComponent",
+     "imagebuilder:CreateImageRecipe",
+     "imagebuilder:CreateInfrastructureConfiguration",
+     "imagebuilder:CreateImage"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "imagebuilder:CreateComponent"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "kinesisanalytics-001:NEG_deny",
+  "path": "kinesisanalytics-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "kinesisanalytics:CreateApplication",
+     "kinesisanalytics:StartApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "kinesisanalytics:CreateApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-001:POS_wide_ctx",
+  "path": "lambda-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:POS_named_ctx",
+  "path": "lambda-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:POS_cond_ok",
+  "path": "lambda-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "lambda.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:NEG_lowpriv",
+  "path": "lambda-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:NEG_wrongtrust",
+  "path": "lambda-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:NEG_cond_other",
+  "path": "lambda-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-001:NEG_deny",
+  "path": "lambda-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "lambda:CreateFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-002:POS_wide_ctx",
+  "path": "lambda-002",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:POS_named_ctx",
+  "path": "lambda-002",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:POS_cond_ok",
+  "path": "lambda-002",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "lambda.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:NEG_lowpriv",
+  "path": "lambda-002",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:NEG_wrongtrust",
+  "path": "lambda-002",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:NEG_cond_other",
+  "path": "lambda-002",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "lambda.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "lambda-002:NEG_deny",
+  "path": "lambda-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "lambda:CreateFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-004:NEG_deny",
+  "path": "lambda-004",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:UpdateFunctionCode",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "lambda:UpdateFunctionCode"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-005:NEG_deny",
+  "path": "lambda-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:UpdateFunctionCode",
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "lambda:UpdateFunctionCode"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-006:NEG_deny",
+  "path": "lambda-006",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "lambda:CreateFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "omics-001:NEG_deny",
+  "path": "omics-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "omics:CreateWorkflow",
+     "omics:StartRun",
+     "s3:GetObject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "omics:CreateWorkflow"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-001:POS_wide_ctx",
+  "path": "sagemaker-001",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:POS_named_ctx",
+  "path": "sagemaker-001",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:POS_cond_ok",
+  "path": "sagemaker-001",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "sagemaker.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:NEG_lowpriv",
+  "path": "sagemaker-001",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:NEG_wrongtrust",
+  "path": "sagemaker-001",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:NEG_cond_other",
+  "path": "sagemaker-001",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-001:NEG_deny",
+  "path": "sagemaker-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-002:POS_wide_ctx",
+  "path": "sagemaker-002",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:POS_named_ctx",
+  "path": "sagemaker-002",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:POS_cond_ok",
+  "path": "sagemaker-002",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "sagemaker.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:NEG_lowpriv",
+  "path": "sagemaker-002",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:NEG_wrongtrust",
+  "path": "sagemaker-002",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:NEG_cond_other",
+  "path": "sagemaker-002",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-002:NEG_deny",
+  "path": "sagemaker-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-003:POS_wide_ctx",
+  "path": "sagemaker-003",
+  "kind": "POS_wide_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:POS_named_ctx",
+  "path": "sagemaker-003",
+  "kind": "POS_named_ctx",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:POS_cond_ok",
+  "path": "sagemaker-003",
+  "kind": "POS_cond_ok",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "sagemaker.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:NEG_lowpriv",
+  "path": "sagemaker-003",
+  "kind": "NEG_lowpriv",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "s3:GetObject"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:NEG_wrongtrust",
+  "path": "sagemaker-003",
+  "kind": "NEG_wrongtrust",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "arn:aws:iam::111122223333:role/DeployRole"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "s3.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:NEG_cond_other",
+  "path": "sagemaker-003",
+  "kind": "NEG_cond_other",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {
+     "StringEquals": {
+      "iam:PassedToService": "s3.amazonaws.com"
+     }
+    }
+   },
+   {
+    "id": "pol#1",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {
+   "roles": [
+    {
+     "arn": "arn:aws:iam::111122223333:role/DeployRole",
+     "permissions": [
+      "iam:AttachRolePolicy",
+      "iam:CreatePolicyVersion"
+     ],
+     "trust_principals": [
+      "sagemaker.amazonaws.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "sagemaker-003:NEG_deny",
+  "path": "sagemaker-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:NEG_deny",
+  "path": "sagemaker-005",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig",
+     "sagemaker:StopNotebookInstance",
+     "sagemaker:UpdateNotebookInstance",
+     "sagemaker:StartNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "scheduler-001:NEG_deny",
+  "path": "scheduler-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "scheduler:CreateSchedule"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "scheduler:CreateSchedule"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-003:NEG_deny",
+  "path": "ssm-003",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ssm:CreateDocument",
+     "ssm:StartAutomationExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "ssm:CreateDocument"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-001:NEG_deny",
+  "path": "stepfunctions-001",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "states:CreateStateMachine",
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "states:CreateStateMachine"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-002:NEG_deny",
+  "path": "stepfunctions-002",
+  "kind": "NEG_deny",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "states:UpdateStateMachine",
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   },
+   {
+    "id": "pol#1",
+    "effect": "Deny",
+    "actions": [
+     "states:UpdateStateMachine"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "apprunner-001:NEG_loo:apprunner:CreateService",
+  "path": "apprunner-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-001:NEG_loo:batch:SubmitJob",
+  "path": "batch-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:RegisterJobDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-003:NEG_loo:batch:SubmitJob",
+  "path": "batch-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:CreateComputeEnvironment",
+     "batch:CreateJobQueue",
+     "batch:RegisterJobDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-001:NEG_loo:bedrock-agentcore:StartCodeInterpreterSession",
+  "path": "bedrock-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateCodeInterpreter",
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-001:NEG_loo:bedrock-agentcore:InvokeCodeInterpreter",
+  "path": "bedrock-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateCodeInterpreter",
+     "bedrock-agentcore:StartCodeInterpreterSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-002:NEG_loo:bedrock-agentcore:StartCodeInterpreterSession",
+  "path": "bedrock-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-002:NEG_loo:bedrock-agentcore:InvokeCodeInterpreter",
+  "path": "bedrock-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartCodeInterpreterSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-003:NEG_loo:bedrock-agentcore:InvokeAgentRuntimeCommand",
+  "path": "bedrock-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-005:NEG_loo:bedrock-agentcore:InvokeAgentRuntimeCommand",
+  "path": "bedrock-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateHarness",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity",
+     "bedrock-agentcore:GetAgentRuntime",
+     "bedrock-agentcore:GetHarness"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-006:NEG_loo:bedrock-agentcore:StartBrowserSession",
+  "path": "bedrock-006",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateBrowser",
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-006:NEG_loo:bedrock-agentcore:ConnectBrowserAutomationStream",
+  "path": "bedrock-006",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateBrowser",
+     "bedrock-agentcore:StartBrowserSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-007:NEG_loo:bedrock-agentcore:StartBrowserSession",
+  "path": "bedrock-007",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-007:NEG_loo:bedrock-agentcore:ConnectBrowserAutomationStream",
+  "path": "bedrock-007",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartBrowserSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-003:NEG_loo:cloudformation:CreateStackSet",
+  "path": "cloudformation-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStackInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-003:NEG_loo:cloudformation:CreateStackInstances",
+  "path": "cloudformation-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStackSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-005:NEG_loo:cloudformation:CreateChangeSet",
+  "path": "cloudformation-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:ExecuteChangeSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-005:NEG_loo:cloudformation:ExecuteChangeSet",
+  "path": "cloudformation-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateChangeSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-001:NEG_loo:codebuild:StartBuild",
+  "path": "codebuild-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "codebuild:CreateProject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codedeploy-001:NEG_loo:codedeploy:CreateDeployment",
+  "path": "codedeploy-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codedeploy:RegisterApplicationRevision",
+     "codedeploy:GetDeploymentConfig"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codedeploy-001:NEG_loo:codedeploy:RegisterApplicationRevision",
+  "path": "codedeploy-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codedeploy:CreateDeployment",
+     "codedeploy:GetDeploymentConfig"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codedeploy-001:NEG_loo:codedeploy:GetDeploymentConfig",
+  "path": "codedeploy-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codedeploy:CreateDeployment",
+     "codedeploy:RegisterApplicationRevision"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "datapipeline-001:NEG_loo:datapipeline:CreatePipeline",
+  "path": "datapipeline-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "datapipeline-001:NEG_loo:datapipeline:PutPipelineDefinition",
+  "path": "datapipeline-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "datapipeline:CreatePipeline",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "datapipeline-001:NEG_loo:datapipeline:ActivatePipeline",
+  "path": "datapipeline-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2instanceconnect-003:NEG_loo:ec2-instance-connect:SendSSHPublicKey",
+  "path": "ec2instanceconnect-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:DescribeInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2instanceconnect-003:NEG_loo:ec2:DescribeInstances",
+  "path": "ec2instanceconnect-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2-instance-connect:SendSSHPublicKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-002:NEG_loo:ec2:ModifyInstanceAttribute",
+  "path": "ec2-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:StopInstances",
+     "ec2:StartInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-002:NEG_loo:ec2:StopInstances",
+  "path": "ec2-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:ModifyInstanceAttribute",
+     "ec2:StartInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-002:NEG_loo:ec2:StartInstances",
+  "path": "ec2-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:ModifyInstanceAttribute",
+     "ec2:StopInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-004:NEG_loo:ec2:CreateLaunchTemplateVersion",
+  "path": "ec2-004",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:ModifyLaunchTemplate"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-004:NEG_loo:ec2:ModifyLaunchTemplate",
+  "path": "ec2-004",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-001:NEG_loo:ecs:RegisterTaskDefinition",
+  "path": "ecs-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-001:NEG_loo:ecs:CreateService",
+  "path": "ecs-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:RegisterTaskDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-003:NEG_loo:ecs:RegisterTaskDefinition",
+  "path": "ecs-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-003:NEG_loo:ecs:CreateService",
+  "path": "ecs-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-006:NEG_loo:ecs:ExecuteCommand",
+  "path": "ecs-006",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ecs:DescribeTasks"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-006:NEG_loo:ecs:DescribeTasks",
+  "path": "ecs-006",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ecs:ExecuteCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-007:NEG_loo:ecs:StartTask",
+  "path": "ecs-007",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterContainerInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emrserverless-001:NEG_loo:emr-serverless:CreateApplication",
+  "path": "emrserverless-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "emr-serverless:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emrserverless-001:NEG_loo:emr-serverless:StartJobRun",
+  "path": "emrserverless-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "emr-serverless:CreateApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "gamelift-001:NEG_loo:gamelift:CreateBuild",
+  "path": "gamelift-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "gamelift:CreateFleet",
+     "gamelift:RequestUploadCredentials"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "gamelift-001:NEG_loo:gamelift:CreateFleet",
+  "path": "gamelift-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "gamelift:CreateBuild",
+     "gamelift:RequestUploadCredentials"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "gamelift-001:NEG_loo:gamelift:RequestUploadCredentials",
+  "path": "gamelift-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "gamelift:CreateBuild",
+     "gamelift:CreateFleet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-003:NEG_loo:glue:CreateJob",
+  "path": "glue-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-003:NEG_loo:glue:StartJobRun",
+  "path": "glue-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-004:NEG_loo:glue:CreateJob",
+  "path": "glue-004",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateTrigger"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-005:NEG_loo:glue:StartJobRun",
+  "path": "glue-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:UpdateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-007:NEG_loo:glue:CreateSession",
+  "path": "glue-007",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:RunStatement"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-007:NEG_loo:glue:RunStatement",
+  "path": "glue-007",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-003:NEG_loo:iam:CreateAccessKey",
+  "path": "iam-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:DeleteAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:NEG_loo:imagebuilder:CreateComponent",
+  "path": "imagebuilder-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateImageRecipe",
+     "imagebuilder:CreateInfrastructureConfiguration",
+     "imagebuilder:CreateImage"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:NEG_loo:imagebuilder:CreateImageRecipe",
+  "path": "imagebuilder-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateComponent",
+     "imagebuilder:CreateInfrastructureConfiguration",
+     "imagebuilder:CreateImage"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:NEG_loo:imagebuilder:CreateInfrastructureConfiguration",
+  "path": "imagebuilder-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateComponent",
+     "imagebuilder:CreateImageRecipe",
+     "imagebuilder:CreateImage"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:NEG_loo:imagebuilder:CreateImage",
+  "path": "imagebuilder-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateComponent",
+     "imagebuilder:CreateImageRecipe",
+     "imagebuilder:CreateInfrastructureConfiguration"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "kinesisanalytics-001:NEG_loo:kinesisanalytics:CreateApplication",
+  "path": "kinesisanalytics-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "kinesisanalytics:StartApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "kinesisanalytics-001:NEG_loo:kinesisanalytics:StartApplication",
+  "path": "kinesisanalytics-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "kinesisanalytics:CreateApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-001:NEG_loo:lambda:CreateFunction",
+  "path": "lambda-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-001:NEG_loo:lambda:InvokeFunction",
+  "path": "lambda-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-002:NEG_loo:lambda:CreateFunction",
+  "path": "lambda-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-004:NEG_loo:lambda:UpdateFunctionCode",
+  "path": "lambda-004",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-005:NEG_loo:lambda:UpdateFunctionCode",
+  "path": "lambda-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-006:NEG_loo:lambda:CreateFunction",
+  "path": "lambda-006",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "omics-001:NEG_loo:omics:CreateWorkflow",
+  "path": "omics-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "omics:StartRun",
+     "s3:GetObject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "omics-001:NEG_loo:omics:StartRun",
+  "path": "omics-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "omics:CreateWorkflow",
+     "s3:GetObject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "omics-001:NEG_loo:s3:GetObject",
+  "path": "omics-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "omics:CreateWorkflow",
+     "omics:StartRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:NEG_loo:sagemaker:CreateNotebookInstanceLifecycleConfig",
+  "path": "sagemaker-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:StopNotebookInstance",
+     "sagemaker:UpdateNotebookInstance",
+     "sagemaker:StartNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:NEG_loo:sagemaker:StopNotebookInstance",
+  "path": "sagemaker-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig",
+     "sagemaker:UpdateNotebookInstance",
+     "sagemaker:StartNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:NEG_loo:sagemaker:UpdateNotebookInstance",
+  "path": "sagemaker-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig",
+     "sagemaker:StopNotebookInstance",
+     "sagemaker:StartNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:NEG_loo:sagemaker:StartNotebookInstance",
+  "path": "sagemaker-005",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig",
+     "sagemaker:StopNotebookInstance",
+     "sagemaker:UpdateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-003:NEG_loo:ssm:CreateDocument",
+  "path": "ssm-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ssm:StartAutomationExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-003:NEG_loo:ssm:StartAutomationExecution",
+  "path": "ssm-003",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ssm:CreateDocument"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-001:NEG_loo:states:CreateStateMachine",
+  "path": "stepfunctions-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-001:NEG_loo:states:StartExecution",
+  "path": "stepfunctions-001",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "states:CreateStateMachine"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-002:NEG_loo:states:UpdateStateMachine",
+  "path": "stepfunctions-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-002:NEG_loo:states:StartExecution",
+  "path": "stepfunctions-002",
+  "kind": "NEG_loo",
+  "label": "negative",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "states:UpdateStateMachine"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "apprunner-001:POS_plain",
+  "path": "apprunner-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "apprunner:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "apprunner-002:POS_plain",
+  "path": "apprunner-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "apprunner:UpdateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-001:POS_plain",
+  "path": "batch-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:RegisterJobDefinition",
+     "batch:SubmitJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-002:POS_plain",
+  "path": "batch-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "batch:SubmitJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "batch-003:POS_plain",
+  "path": "batch-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "batch:CreateComputeEnvironment",
+     "batch:CreateJobQueue",
+     "batch:RegisterJobDefinition",
+     "batch:SubmitJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-001:POS_plain",
+  "path": "bedrock-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateCodeInterpreter",
+     "bedrock-agentcore:StartCodeInterpreterSession",
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-002:POS_plain",
+  "path": "bedrock-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartCodeInterpreterSession",
+     "bedrock-agentcore:InvokeCodeInterpreter"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-003:POS_plain",
+  "path": "bedrock-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity",
+     "bedrock-agentcore:InvokeAgentRuntimeCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-004:POS_plain",
+  "path": "bedrock-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:InvokeAgentRuntimeCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-005:POS_plain",
+  "path": "bedrock-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateHarness",
+     "bedrock-agentcore:CreateAgentRuntime",
+     "bedrock-agentcore:CreateAgentRuntimeEndpoint",
+     "bedrock-agentcore:CreateWorkloadIdentity",
+     "bedrock-agentcore:GetAgentRuntime",
+     "bedrock-agentcore:GetHarness",
+     "bedrock-agentcore:InvokeAgentRuntimeCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-006:POS_plain",
+  "path": "bedrock-006",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "bedrock-agentcore:CreateBrowser",
+     "bedrock-agentcore:StartBrowserSession",
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "bedrock-007:POS_plain",
+  "path": "bedrock-007",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "bedrock-agentcore:StartBrowserSession",
+     "bedrock-agentcore:ConnectBrowserAutomationStream"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "braket-001:POS_plain",
+  "path": "braket-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "braket:CreateJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-001:POS_plain",
+  "path": "cloudformation-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "cloudformation.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-002:POS_plain",
+  "path": "cloudformation-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:UpdateStack"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-003:POS_plain",
+  "path": "cloudformation-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:CreateStackSet",
+     "cloudformation:CreateStackInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-004:POS_plain",
+  "path": "cloudformation-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cloudformation:UpdateStackSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cloudformation-005:POS_plain",
+  "path": "cloudformation-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "cloudformation:CreateChangeSet",
+     "cloudformation:ExecuteChangeSet"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-001:POS_plain",
+  "path": "codebuild-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "codebuild.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "codebuild:CreateProject",
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-002:POS_plain",
+  "path": "codebuild-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:StartBuild"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-003:POS_plain",
+  "path": "codebuild-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codebuild:StartBuildBatch"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codebuild-004:POS_plain",
+  "path": "codebuild-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "codebuild:CreateProject",
+     "codebuild:StartBuildBatch"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "codedeploy-001:POS_plain",
+  "path": "codedeploy-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "codedeploy:CreateDeployment",
+     "codedeploy:RegisterApplicationRevision",
+     "codedeploy:GetDeploymentConfig"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "cognitoidentity-001:POS_plain",
+  "path": "cognitoidentity-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "cognito-identity:SetIdentityPoolRoles"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "datapipeline-001:POS_plain",
+  "path": "datapipeline-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "datapipeline.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "datapipeline:CreatePipeline",
+     "datapipeline:PutPipelineDefinition",
+     "datapipeline:ActivatePipeline"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2instanceconnect-003:POS_plain",
+  "path": "ec2instanceconnect-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2-instance-connect:SendSSHPublicKey",
+     "ec2:DescribeInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-001:POS_plain",
+  "path": "ec2-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "ec2.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ec2:RunInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-002:POS_plain",
+  "path": "ec2-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:ModifyInstanceAttribute",
+     "ec2:StopInstances",
+     "ec2:StartInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-003:POS_plain",
+  "path": "ec2-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ec2:RequestSpotInstances"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-004:POS_plain",
+  "path": "ec2-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion",
+     "ec2:ModifyLaunchTemplate"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ec2-005:POS_plain",
+  "path": "ec2-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ec2:CreateLaunchTemplateVersion",
+     "ec2:ModifyLaunchTemplate"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-001:POS_plain",
+  "path": "ecs-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:RegisterTaskDefinition",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-002:POS_plain",
+  "path": "ecs-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:CreateCluster",
+     "ecs:RegisterTaskDefinition",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-003:POS_plain",
+  "path": "ecs-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:CreateService"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-004:POS_plain",
+  "path": "ecs-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-005:POS_plain",
+  "path": "ecs-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterTaskDefinition",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-006:POS_plain",
+  "path": "ecs-006",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ecs:ExecuteCommand",
+     "ecs:DescribeTasks"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-007:POS_plain",
+  "path": "ecs-007",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RegisterContainerInstance",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-008:POS_plain",
+  "path": "ecs-008",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:RunTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ecs-009:POS_plain",
+  "path": "ecs-009",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ecs:StartTask"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emr-001:POS_plain",
+  "path": "emr-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "elasticmapreduce:RunJobFlow"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "emrserverless-001:POS_plain",
+  "path": "emrserverless-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "emr-serverless:CreateApplication",
+     "emr-serverless:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "gamelift-001:POS_plain",
+  "path": "gamelift-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "gamelift:CreateBuild",
+     "gamelift:CreateFleet",
+     "gamelift:RequestUploadCredentials"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-001:POS_plain",
+  "path": "glue-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "glue.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-002:POS_plain",
+  "path": "glue-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "glue:UpdateDevEndpoint"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-003:POS_plain",
+  "path": "glue-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateJob",
+     "glue:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-004:POS_plain",
+  "path": "glue-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateJob",
+     "glue:CreateTrigger"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-005:POS_plain",
+  "path": "glue-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:UpdateJob",
+     "glue:StartJobRun"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-006:POS_plain",
+  "path": "glue-006",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:UpdateJob",
+     "glue:CreateTrigger"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "glue-007:POS_plain",
+  "path": "glue-007",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "glue:CreateSession",
+     "glue:RunStatement"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-001:POS_plain",
+  "path": "iam-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreatePolicyVersion"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-002:POS_plain",
+  "path": "iam-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-003:POS_plain",
+  "path": "iam-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreateAccessKey",
+     "iam:DeleteAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-004:POS_plain",
+  "path": "iam-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreateLoginProfile"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-005:POS_plain",
+  "path": "iam-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-006:POS_plain",
+  "path": "iam-006",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:UpdateLoginProfile"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-007:POS_plain",
+  "path": "iam-007",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutUserPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-008:POS_plain",
+  "path": "iam-008",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachUserPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-009:POS_plain",
+  "path": "iam-009",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-010:POS_plain",
+  "path": "iam-010",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachGroupPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-011:POS_plain",
+  "path": "iam-011",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutGroupPolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-012:POS_plain",
+  "path": "iam-012",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-013:POS_plain",
+  "path": "iam-013",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AddUserToGroup"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-014:POS_plain",
+  "path": "iam-014",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachRolePolicy",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-015:POS_plain",
+  "path": "iam-015",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachUserPolicy",
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-016:POS_plain",
+  "path": "iam-016",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreatePolicyVersion",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-017:POS_plain",
+  "path": "iam-017",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutRolePolicy",
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-018:POS_plain",
+  "path": "iam-018",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutUserPolicy",
+     "iam:CreateAccessKey"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-019:POS_plain",
+  "path": "iam-019",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:AttachRolePolicy",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-020:POS_plain",
+  "path": "iam-020",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:CreatePolicyVersion",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "iam-021:POS_plain",
+  "path": "iam-021",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PutRolePolicy",
+     "iam:UpdateAssumeRolePolicy"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "imagebuilder-001:POS_plain",
+  "path": "imagebuilder-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "imagebuilder:CreateComponent",
+     "imagebuilder:CreateImageRecipe",
+     "imagebuilder:CreateInfrastructureConfiguration",
+     "imagebuilder:CreateImage"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "kinesisanalytics-001:POS_plain",
+  "path": "kinesisanalytics-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "kinesisanalytics:CreateApplication",
+     "kinesisanalytics:StartApplication"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-001:POS_plain",
+  "path": "lambda-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-002:POS_plain",
+  "path": "lambda-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "lambda.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:CreateEventSourceMapping"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-003:POS_plain",
+  "path": "lambda-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:UpdateFunctionCode"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-004:POS_plain",
+  "path": "lambda-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:UpdateFunctionCode",
+     "lambda:InvokeFunction"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-005:POS_plain",
+  "path": "lambda-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "lambda:UpdateFunctionCode",
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "lambda-006:POS_plain",
+  "path": "lambda-006",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "lambda:CreateFunction",
+     "lambda:AddPermission"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "omics-001:POS_plain",
+  "path": "omics-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "omics:CreateWorkflow",
+     "omics:StartRun",
+     "s3:GetObject"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-001:POS_plain",
+  "path": "sagemaker-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-002:POS_plain",
+  "path": "sagemaker-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateTrainingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-003:POS_plain",
+  "path": "sagemaker-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": "sagemaker.amazonaws.com",
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "sagemaker:CreateProcessingJob"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-004:POS_plain",
+  "path": "sagemaker-004",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreatePresignedNotebookInstanceUrl"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sagemaker-005:POS_plain",
+  "path": "sagemaker-005",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sagemaker:CreateNotebookInstanceLifecycleConfig",
+     "sagemaker:StopNotebookInstance",
+     "sagemaker:UpdateNotebookInstance",
+     "sagemaker:StartNotebookInstance"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "scheduler-001:POS_plain",
+  "path": "scheduler-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "scheduler:CreateSchedule"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-001:POS_plain",
+  "path": "ssm-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ssm:StartSession"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-002:POS_plain",
+  "path": "ssm-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "ssm:SendCommand"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "ssm-003:POS_plain",
+  "path": "ssm-003",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "ssm:CreateDocument",
+     "ssm:StartAutomationExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-001:POS_plain",
+  "path": "stepfunctions-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "iam:PassRole",
+     "states:CreateStateMachine",
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "stepfunctions-002:POS_plain",
+  "path": "stepfunctions-002",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "states:UpdateStateMachine",
+     "states:StartExecution"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ },
+ {
+  "id": "sts-001:POS_plain",
+  "path": "sts-001",
+  "kind": "POS_plain",
+  "label": "positive",
+  "service": null,
+  "statements": [
+   {
+    "id": "pol#0",
+    "effect": "Allow",
+    "actions": [
+     "sts:AssumeRole"
+    ],
+    "resources": [
+     "*"
+    ],
+    "conditions": {}
+   }
+  ],
+  "context": {}
+ }
+]
