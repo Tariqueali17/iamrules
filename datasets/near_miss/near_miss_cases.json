@@ -1,0 +1,93 @@
+{
+  "dataset_name": "IAM privilege-escalation near-miss fixtures",
+  "version": "1.0",
+  "purpose": "Negative controls synthetic, not independent ground truth.",
+  "cases": [
+    {
+      "id": "NM01",
+      "description": "PassRole+EC2, role has no high impact IAM permission",
+      "expected": "potential_only",
+      "context": {
+        "roles": [
+          {
+            "arn": "arn:aws:iam::111122223333:role/DeployRole",
+            "permissions": [
+              "s3:GetObject"
+            ],
+            "trust_principals": [
+              "ec2.amazonaws.com"
+            ]
+          }
+        ]
+      },
+      "precondition_missing": "privileged target role"
+    },
+    {
+      "id": "NM02",
+      "description": "Role trust principal does not match EC2",
+      "expected": "potential_only",
+      "context": {
+        "roles": [
+          {
+            "arn": "arn:aws:iam::111122223333:role/DeployRole",
+            "permissions": [
+              "iam:CreatePolicyVersion"
+            ],
+            "trust_principals": [
+              "lambda.amazonaws.com"
+            ]
+          }
+        ]
+      },
+      "precondition_missing": "EC2 trust"
+    },
+    {
+      "id": "NM03",
+      "description": "No matching role context supplied",
+      "expected": "potential_only",
+      "context": {
+        "roles": []
+      },
+      "precondition_missing": "role context"
+    },
+    {
+      "id": "NM04",
+      "description": "Conditions unresolved by semantic evaluator",
+      "expected": "manual_review_required",
+      "context": {
+        "roles": [
+          {
+            "arn": "arn:aws:iam::111122223333:role/DeployRole",
+            "permissions": [
+              "iam:CreatePolicyVersion"
+            ],
+            "trust_principals": [
+              "ec2.amazonaws.com"
+            ]
+          }
+        ]
+      },
+      "precondition_missing": "condition evaluation",
+      "policy_file": "passrole_ec2_policy_with_condition.json"
+    },
+    {
+      "id": "NM05",
+      "description": "Role is privileged but trust principal differs",
+      "expected": "potential_only",
+      "context": {
+        "roles": [
+          {
+            "arn": "arn:aws:iam::111122223333:role/DeployRole",
+            "permissions": [
+              "iam:AttachRolePolicy"
+            ],
+            "trust_principals": [
+              "ecs-tasks.amazonaws.com"
+            ]
+          }
+        ]
+      },
+      "precondition_missing": "expected service trust"
+    }
+  ]
+}

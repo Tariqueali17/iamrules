@@ -1,0 +1,3 @@
+{"roles": [
+  {"arn": "arn:aws:iam::111122223333:role/DeployRole", "permissions": ["iam:CreatePolicyVersion"], "trust_principals": ["ec2.amazonaws.com"]},
+  {"arn": "arn:aws:iam::111122223333:role/AppRole", "permissions": ["s3:GetObject"], "trust_principals": ["ec2.amazonaws.com"]}]}

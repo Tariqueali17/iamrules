@@ -44,6 +44,31 @@ def _role_match(resource: str, role_arn: str) -> bool:
     return pattern == "*" or fnmatch.fnmatchcase(role_arn, pattern)
 
 
+_SERVICE_OPS = {"stringequals", "stringlike", "forallvalues:stringequals", "forallvalues:stringlike",
+                "foranyvalue:stringequals", "foranyvalue:stringlike"}
+
+
+def _passrole_condition_verdict(statement: Statement, service: str) -> str:
+    """'free' (no condition that matters), 'excluded' (iam:PassedToService names only other services) or 'unresolved'.
+
+    Only iam:PassedToService with StringEquals/StringLike is evaluated; any other condition stays unresolved.
+    """
+    conditions = statement.conditions or {}
+    if not conditions:
+        return "free"
+    excludes = False
+    for operator, body in conditions.items():
+        if not isinstance(body, dict):
+            return "unresolved"
+        for key, value in body.items():
+            if str(key).lower() != "iam:passedtoservice" or str(operator).lower() not in _SERVICE_OPS:
+                return "unresolved"
+            allowed = [str(v).lower() for v in (value if isinstance(value, list) else [value])]
+            if not any(fnmatch.fnmatchcase(service.lower(), a) for a in allowed):
+                excludes = True
+    return "excluded" if excludes else "free"
+
+
 def _passrole_statements(statements: list[Statement]) -> list[Statement]:
     return [s for s in statements if s.is_allow and s.kind == "policy" and not s.not_actions
             and _covers([str(a) for a in s.actions], "iam:PassRole")]
@@ -73,8 +98,8 @@ def validate_context(
                    "permissions": ["iam:CreatePolicyVersion"],
                    "trust_principals": ["ec2.amazonaws.com"]}]}
 
-    Missing data is UNKNOWN, not SAFE. Any PassRole conditions are flagged for
-    manual semantic review; this module does not evaluate IAM condition logic,
+    Missing data is UNKNOWN, not SAFE. Only iam:PassedToService (StringEquals/StringLike) is evaluated; any other PassRole condition is flagged for
+    manual semantic review; this module does not evaluate other IAM condition logic,
     explicit denies, SCPs, session policies, boundaries, or resource policies.
     """
     context = context or {}
@@ -140,10 +165,14 @@ def validate_context(
             and (s.id.split("#")[0] if "#" in str(s.id) else "*") == combo["policy"]
         ]
         candidate_resources = []
-        conditions_present = False
+        verdicts = []
         for statement in relevant_passroles:
             candidate_resources.extend(str(r) for r in statement.resources)
-            conditions_present = conditions_present or bool(statement.conditions)
+            verdicts.append(_passrole_condition_verdict(statement, expected_service))
+        # PassRole is allowed if any statement allows it: free beats unresolved beats excluded.
+        overall = ("free" if not verdicts or "free" in verdicts else
+                   "unresolved" if "unresolved" in verdicts else "excluded")
+        conditions_present = overall == "unresolved"
 
         candidate_roles = [role for role in roles if isinstance(role, dict)
                            and role.get("arn") and any(
@@ -156,6 +185,15 @@ def validate_context(
                 "PassRole has conditions; condition semantics were not evaluated and require review."
             )
 
+        if overall == "excluded":
+            result["validation"] = "potential_only"
+            result["context_status"] = "condition_excludes_service"
+            result["limitations"].append(
+                f"iam:PassedToService allows only other services than {expected_service}; this path is blocked by the condition."
+            )
+            enriched.append(result)
+            continue
+
         if not candidate_roles:
             result["context_status"] = "unknown"
             result["limitations"].append(
@@ -166,12 +204,22 @@ def validate_context(
                 privileged, permission_hits = _role_privilege_evidence(role)
                 principals = [str(p).lower() for p in role.get("trust_principals", [])]
                 trust_match = expected_service.lower() in principals or "*" in principals
+                matched_resources = sorted({
+                    str(resource) for statement in relevant_passroles
+                    for resource in statement.resources
+                    if _role_match(str(resource), str(role["arn"]))
+                })
                 result["role_evidence"].append({
                     "role_arn": role["arn"],
+                    "matched_passrole_resources": matched_resources,
                     "privileged_permissions_found": privileged,
                     "privileged_permission_evidence": permission_hits,
                     "trusts_expected_service": trust_match,
                     "trust_principals": principals,
+                    "context_completeness": {
+                        "permissions_supplied": isinstance(role.get("permissions"), list),
+                        "trust_principals_supplied": isinstance(role.get("trust_principals"), list),
+                    },
                 })
 
             supported = [e for e in result["role_evidence"]
@@ -185,6 +233,9 @@ def validate_context(
             elif conditions_present:
                 result["validation"] = "manual_review_required"
                 result["context_status"] = "conditions_unresolved"
+                result["limitations"].append(
+                    "Condition presence is treated as unresolved, not automatically as a blocking or safe condition."
+                )
             else:
                 result["validation"] = "potential_only"
                 result["context_status"] = "required_precondition_not_confirmed"

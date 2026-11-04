@@ -60,3 +60,18 @@ def test_assumerole_alone_is_not_privileged():
     statements = [_policy(["iam:PassRole", "ec2:RunInstances"])]
     finding = next(x for x in validate_context(statements, _context(["s3:GetObject", "sts:AssumeRole"])) if x["pattern"] == "C14")
     assert finding["validation"] == "potential_only"
+
+
+def test_passedtoservice_for_other_service_blocks_path():
+    cond = {"StringEquals": {"iam:PassedToService": "s3.amazonaws.com"}}
+    statements = [_policy(["iam:PassRole", "ec2:RunInstances"], conditions=cond)]
+    finding = next(x for x in validate_context(statements, _context()) if x["pattern"] == "C14")
+    assert finding["validation"] == "potential_only"
+    assert finding["context_status"] == "condition_excludes_service"
+
+
+def test_passedtoservice_for_expected_service_is_not_a_blocker():
+    cond = {"StringEquals": {"iam:PassedToService": "ec2.amazonaws.com"}}
+    statements = [_policy(["iam:PassRole", "ec2:RunInstances"], conditions=cond)]
+    finding = next(x for x in validate_context(statements, _context()) if x["pattern"] == "C14")
+    assert finding["validation"] == "context_supported"

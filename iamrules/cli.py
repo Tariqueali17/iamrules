@@ -54,6 +54,15 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument("--context", help="JSON file with role ARNs, permissions and trust principals (optional)")
     pa.add_argument("--format", choices=["json", "text"], default="text")
 
+    hr = sub.add_parser("html-report", help="build a standalone HTML security report from JSON scan/path outputs")
+    hr.add_argument("--scan-json", required=True, help="JSON output from `iamrules scan --format json`")
+    hr.add_argument("--paths-json", help="JSON output from `iamrules paths --format json`")
+    hr.add_argument("--before-json", help="before policy JSON for diff")
+    hr.add_argument("--after-json", help="after policy JSON for diff")
+    hr.add_argument("--context", help="role context JSON (as for `paths --context`) to compare path states before and after")
+    hr.add_argument("--title", default="IAM Rules Security Report")
+    hr.add_argument("--output", "-o", required=True, help="HTML output path")
+
     sub.add_parser("rules", help="list the rule catalogue")
     return p
 
@@ -64,6 +73,16 @@ def _csv(v: str) -> list[str]:
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
+
+    if args.command == "html-report":
+        try:
+            from .html_report import write_report
+            write_report(args.scan_json, args.output, args.paths_json, args.before_json, args.after_json, args.title, args.context)
+            print(f"HTML report written to {args.output}")
+            return 0
+        except (FileNotFoundError, json.JSONDecodeError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
 
     if args.command == "compare":
         try:
