@@ -7,3 +7,8 @@ terragoat/
 cloudgoat/
 iam-vulnerable/
 pathfinding.cloud/
+
+scan.json
+paths.json
+report.html
+scan-report.txt
