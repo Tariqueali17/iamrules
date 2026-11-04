@@ -14,8 +14,18 @@ from pathlib import Path
 SEVERITIES = ("Critical", "High", "Medium", "Low")
 
 
+def read_json_file(path):
+    """Read JSON saved by any shell: UTF-8, UTF-8 with BOM, or UTF-16 (PowerShell '>')."""
+    raw = Path(path).read_bytes()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        text = raw.decode("utf-16")
+    else:
+        text = raw.decode("utf-8-sig")
+    return json.loads(text)
+
+
 def _read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
+    return read_json_file(path) if path else {}
 
 
 def _esc(v) -> str:

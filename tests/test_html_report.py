@@ -37,3 +37,13 @@ def test_before_after_counts_are_computed(tmp_path):
     write_report(str(scan), str(out), None, str(before), str(after))
     text = out.read_text(encoding="utf-8")
     assert "Result of the same rules on each policy" in text and "Combination paths" in text
+
+
+def test_reads_powershell_utf16_json(tmp_path):
+    from iamrules.html_report import read_json_file
+    p = tmp_path / "x.json"
+    p.write_bytes('{"a": 1}'.encode("utf-16"))
+    assert read_json_file(p) == {"a": 1}
+    q = tmp_path / "y.json"
+    q.write_bytes(b"\xef\xbb\xbf" + b'{"b": 2}')
+    assert read_json_file(q) == {"b": 2}

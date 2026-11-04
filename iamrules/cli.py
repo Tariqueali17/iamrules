@@ -152,8 +152,8 @@ def main(argv=None) -> int:
             statements, _notes = parse_files(args.path, args.adapter)
             if args.context:
                 from .context_validator import validate_context
-                with open(args.context, encoding="utf-8") as fh:
-                    res = validate_context(statements, json.load(fh))
+                from .html_report import read_json_file
+                res = validate_context(statements, read_json_file(args.context))
             else:
                 res = find_combos(statements)
             if args.format == "json":
