@@ -1,0 +1,17 @@
+{
+ "statements": 350,
+ "positives": 120,
+ "auc": 0.82,
+ "precision_at": {
+  "10": 1.0,
+  "25": 1.0,
+  "50": 0.9,
+  "100": 0.81
+ },
+ "weight_variants": {
+  "n": 24,
+  "auc_min": 0.818,
+  "auc_max": 0.821,
+  "spearman_min": 0.991
+ }
+}
