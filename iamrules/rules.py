@@ -119,12 +119,23 @@ def r01(stmt, ctx):
         return "Allows every action (action \"*\")."
 
 
+def _azure_sub_namespace(action: str) -> bool:
+    """Azure actions look like Provider.Namespace/type/.../* and never contain ':'.
+
+    A wildcard under a resource type (Microsoft.Compute/galleries/*) is narrower than a whole
+    provider namespace (Microsoft.Compute/*), so R02 (whole-namespace wildcard) does not apply to it.
+    AWS (service:*) and GCP (service.*) actions are not affected.
+    """
+    return "/" in action and ":" not in action and action.count("/") > 1
+
+
 @rule("R02", "Namespace wildcard", "Medium",
       "List the individual actions instead of granting a whole service namespace.")
 def r02(stmt, ctx):
     if not _actions_apply(stmt):
         return None
-    hits = [a for a in stmt.actions if a.strip() != "*" and re.search(r"[:./]\*$", a.strip())]
+    hits = [a for a in stmt.actions if a.strip() != "*" and re.search(r"[:./]\*$", a.strip())
+            and not _azure_sub_namespace(a.strip())]
     if hits:
         return f"Allows a whole namespace: {', '.join(hits)}."
 

@@ -138,3 +138,25 @@ def test_bad_file_reported_not_fatal(tmp_path):
     findings, errors, _ = scan(tmp_path)
     assert len(errors) == 1 and errors[0]["file"] == "bad.json"
     assert "R04" in {f.rule_id for f in findings}
+
+
+def test_r02_azure_namespace_level_only():
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def hit(actions):
+        st = Statement(id="s", source="azure-role.json", actions=actions, resources=["/"], kind="role_definition")
+        return any(f.rule_id == "R02" for f in analyze([st], default_context()))
+    assert hit(["Microsoft.Compute/*"])
+    assert not hit(["Microsoft.Compute/galleries/*"])
+    assert not hit(["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/*"])
+
+
+def test_r02_aws_and_gcp_unchanged():
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def hit(actions):
+        st = Statement(id="s", source="x.json", actions=actions, resources=["*"])
+        return any(f.rule_id == "R02" for f in analyze([st], default_context()))
+    assert hit(["s3:*"])
+    assert hit(["compute.instances.*"])
+    assert not hit(["s3:GetObject"])
