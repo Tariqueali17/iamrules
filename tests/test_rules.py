@@ -160,3 +160,14 @@ def test_r02_aws_and_gcp_unchanged():
     assert hit(["s3:*"])
     assert hit(["compute.instances.*"])
     assert not hit(["s3:GetObject"])
+def test_r08_gcp_azure_delete_and_setiampolicy():
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def hit(actions, cond=None):
+        st = Statement(id="s", source="x.json", actions=actions, resources=["*"], conditions=cond or {})
+        return any(f.rule_id == "R08" for f in analyze([st], default_context()))
+    assert hit(["compute.instances.delete"])
+    assert hit(["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete"])
+    assert hit(["pubsub.topics.setIamPolicy"])
+    assert not hit(["compute.instances.get"])
+
