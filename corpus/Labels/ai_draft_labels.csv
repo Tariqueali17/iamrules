@@ -1,0 +1,351 @@
+﻿key,ai_draft_label
+cloudgoat/cloudgoat/scenarios/aws/agentcore_identity_confusion/terraform/bedrock.tf::aws_iam_role_policy.kb_role_policy#2,NONE
+cloudgoat/cloudgoat/scenarios/aws/agentcore_identity_confusion/terraform/bedrock.tf::aws_iam_role_policy.kb_role_policy#S3ListBucketStatement,NONE
+cloudgoat/cloudgoat/scenarios/aws/agentcore_identity_confusion/terraform/iam.tf::aws_iam_role.code_interpreter_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/agentcore_identity_confusion/terraform/iam.tf::aws_iam_role_policy.agent_runtime_role_policy#KnowledgeBaseAccess,NONE
+cloudgoat/cloudgoat/scenarios/aws/agentcore_identity_confusion/terraform/iam.tf::aws_iam_role_policy.code_interpreter_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/beanstalk_secrets/terraform/iam.tf::aws_iam_policy.admin_user_policy#0,"R01,R04"
+cloudgoat/cloudgoat/scenarios/aws/beanstalk_secrets/terraform/iam.tf::aws_iam_policy.low_priv_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/beanstalk_secrets/terraform/iam.tf::aws_iam_policy.low_priv_policy#1,R02
+cloudgoat/cloudgoat/scenarios/aws/beanstalk_secrets/terraform/iam.tf::aws_iam_policy.secondary_policy#0,"R03,R07,R08"
+cloudgoat/cloudgoat/scenarios/aws/beanstalk_secrets/terraform/iam.tf::aws_iam_role.eb_instance_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/bedrock_agent_hijacking/terraform/bedrock.tf::aws_iam_role.bedrock_agent_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/bedrock_agent_hijacking/terraform/iam.tf::aws_iam_policy.starting_user_bedrock_policy#BedrockReadOnly,NONE
+cloudgoat/cloudgoat/scenarios/aws/bedrock_agent_hijacking/terraform/iam.tf::aws_iam_policy.starting_user_bedrock_policy#InvokeOperationsAgent,NONE
+cloudgoat/cloudgoat/scenarios/aws/bedrock_agent_hijacking/terraform/lambda.tf::aws_iam_role.lambda_execution_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/codebuild_secrets/terraform/codebuild.tf::aws_iam_role.cg-codebuild-role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/codebuild_secrets/terraform/codebuild.tf::aws_iam_role_policy.cg-codebuild-role-policy#0,R03
+cloudgoat/cloudgoat/scenarios/aws/codebuild_secrets/terraform/lambda.tf::aws_iam_role.cg-lambda-role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/data_secrets/terraform/iam.tf::aws_iam_role.ec2_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/data_secrets/terraform/iam.tf::aws_iam_user_policy.start_user_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/data_secrets/terraform/lambda.tf::aws_iam_role.lambda_exec_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/solution/exploit.tf::aws_iam_role.ec2_instance_profile_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/cloudtrail.tf::aws_s3_bucket_policy.allow_access_from_another_account#AWSCloudTrailAclCheck,NONE
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/cloudtrail.tf::aws_s3_bucket_policy.allow_access_from_another_account#AWSCloudTrailWrite,NONE
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/iam.tf::aws_iam_role.ec2_instance_profile_role_hard_path.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/iam.tf::aws_iam_role_policy.instance_profile_easy_path#1,R08
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/iam.tf::aws_iam_role_policy.instance_profile_hard_path#1,R08
+cloudgoat/cloudgoat/scenarios/aws/detection_evasion/terraform/iam.tf::aws_iam_role_policy.instance_profile_hard_path#2,NONE
+cloudgoat/cloudgoat/scenarios/aws/ec2_ssrf/terraform/ec2.tf::aws_iam_policy.ec2_policy#0,R02
+cloudgoat/cloudgoat/scenarios/aws/ec2_ssrf/terraform/iam.tf::aws_iam_policy.shepard#shepard,R03
+cloudgoat/cloudgoat/scenarios/aws/ec2_ssrf/terraform/iam.tf::aws_iam_policy.solus#solus,NONE
+cloudgoat/cloudgoat/scenarios/aws/ec2_ssrf/terraform/iam.tf::aws_iam_policy.wrex#wrex,R02
+cloudgoat/cloudgoat/scenarios/aws/ec2_ssrf/terraform/lambda.tf::aws_iam_role.lambda.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_efs_attack/terraform/iam.tf::aws_iam_policy.cg-ecs-role-policy#VisualEditor1,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_efs_attack/terraform/iam.tf::aws_iam_policy.cg-efs-admin-role-policy#VisualEditor0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_efs_attack/terraform/iam.tf::aws_iam_role.cg-ec2-ruse-role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_efs_attack/terraform/iam.tf::aws_iam_role.cg-lambda-role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/iam.tf::aws_iam_policy.cg_web_developer_policy#0,R07
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/iam.tf::aws_iam_policy.cg_web_developer_policy#1,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/iam.tf::aws_iam_policy.cg_web_developer_policy#3,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/iam.tf::aws_iam_role.ec2_role_sub.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/iam.tf::aws_iam_role.lambda_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_privesc_evade_protection/terraform/s3.tf::aws_s3_bucket_policy.trail_bucket_policy#2,NONE
+cloudgoat/cloudgoat/scenarios/aws/ecs_takeover/terraform/iam.tf::aws_iam_policy.privd#0,R07
+cloudgoat/cloudgoat/scenarios/aws/ecs_takeover/terraform/iam.tf::aws_iam_role.ecs_agent.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/federated_console_takeover/terraform/iam.tf::aws_iam_role.ec2_admin_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/glue_privesc/terraform/iam.tf::aws_iam_policy.s3_put_policy#AllowS3Put,R08
+cloudgoat/cloudgoat/scenarios/aws/glue_privesc/terraform/iam.tf::aws_iam_role.s3_to_gluecatalog_lambda_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/glue_privesc/terraform/iam.tf::aws_iam_user_policy.glue_management_policy#IAMGlueManagement,"R03,R07,R08"
+cloudgoat/cloudgoat/scenarios/aws/glue_privesc/terraform/iam.tf::aws_iam_user_policy.glue_management_policy#ListBucket,NONE
+cloudgoat/cloudgoat/scenarios/aws/glue_privesc/terraform/s3.tf::aws_s3_bucket_policy.put_object#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/iam_enum_basics/terraform/iam.tf::aws_iam_role_policy.flag4_role_policy#0,R07
+cloudgoat/cloudgoat/scenarios/aws/iam_enum_basics/terraform/iam.tf::aws_iam_user_policy.flag2_inline_policy#HSM1nl1n3p0l1cyd1sc0v3r3d,NONE
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_attachment/terraform/iam_meek.tf::aws_iam_role.ec2_meek_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_attachment/terraform/iam_mighty.tf::aws_iam_policy.ec2_mighty_policy#0,"R01,R04"
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_ec2/terraform/iam.tf::aws_iam_user_policy.dev_ec2_permissions#0,"R03,R08"
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_admin.tf::aws_iam_policy.role_read_secrets#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_admin.tf::aws_iam_policy.role_read_secrets#1,R08
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_admin.tf::aws_iam_role.secretsmanager_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_admin.tf::aws_iam_user_policy.admin_assume_role#AssumeRole,R08
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_manager.tf::aws_iam_user_policy.manager_manage_access_keys#CreateMFA,"R07,R08"
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_key_rotation/terraform/iam_manager.tf::aws_iam_user_policy.manager_tag_resources#TagResources,R07
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_rollback/terraform/iam.tf::aws_iam_policy.versioned_policy#IAMPrivilegeEscalationByRollback,"R03,R07"
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_rollback/terraform/policies/v1.json::IAMPrivilegeEscalationByRollback,"R03,R07"
+cloudgoat/cloudgoat/scenarios/aws/iam_privesc_by_rollback/terraform/policies/v3.json::0,"R01,R04"
+cloudgoat/cloudgoat/scenarios/aws/lambda_privesc/terraform/iam.tf::aws_iam_role.lambdaManager_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/rce_web_app/terraform/ec2.tf::aws_iam_policy.ec2_rds#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/rce_web_app/terraform/ec2.tf::aws_iam_role.ec2.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/rce_web_app/terraform/iam.tf::aws_iam_policy.lara#2,NONE
+cloudgoat/cloudgoat/scenarios/aws/rce_web_app/terraform/iam.tf::aws_iam_policy.mcduck#3,NONE
+cloudgoat/cloudgoat/scenarios/aws/rce_web_app/terraform/s3.tf::aws_s3_bucket_policy.logs_policy#load-balancer-policy,NONE
+cloudgoat/cloudgoat/scenarios/aws/rds_snapshot/terraform/iam.tf::aws_iam_role.cg-ec2-admin-role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_role.cloudformation_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_role.lambda_putobject_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_role_policy.cloudformation_role_policy#0,"R03,R07,R08"
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_role_policy.cloudformation_role_policy#1,R08
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_user_policy.web_manager_role_policy#AllowPassLambdaExecutionRole,R08
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_user_policy.web_manager_s3_policy#IAMReadAccess,R07
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/iam.tf::aws_iam_user_policy.web_manager_s3_policy#S3ReadOnly,NONE
+cloudgoat/cloudgoat/scenarios/aws/s3_version_rollback_via_cfn/terraform/s3.tf::aws_s3_bucket_policy.index_bucket_policy#PublicReadForIndex,NONE
+cloudgoat/cloudgoat/scenarios/aws/scenario_template/terraform/iam.tf::aws_iam_user_policy.user1#0,R10
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_policy.low_priv_user_lambda_policy#1,NONE
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_policy.low_priv_user_s3_policy#1,NONE
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_policy.low_priv_user_s3_policy#2,NONE
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_policy.low_priv_user_s3_policy#3,NONE
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_role.dynamodb_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/iam.tf::aws_iam_user_policy.secrets_manager_user_policy#0,"R10,R08"
+cloudgoat/cloudgoat/scenarios/aws/secrets_in_the_cloud/terraform/lambda_function.tf::aws_iam_role_policy.lambda_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/sns_secrets/terraform/iam.tf::aws_iam_role.lambda.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/sns_secrets/terraform/iam.tf::aws_iam_user_policy.sns_user_policy#0,R07
+cloudgoat/cloudgoat/scenarios/aws/sqs_flag_shop/terraform/iam.tf::aws_iam_role.sqs_lambda.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/sqs_flag_shop/terraform/iam.tf::aws_iam_role.sqs_send_message.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/sqs_flag_shop/terraform/iam.tf::aws_iam_role_policy.sqs_scenario#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/static/terraform/iam.tf::aws_iam_role.ec2_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vpc_peering_overexposed/terraform/iam.tf::aws_iam_policy.ssm_policy#0,R03
+cloudgoat/cloudgoat/scenarios/aws/vpc_peering_overexposed/terraform/iam.tf::aws_iam_role.prod_ec2_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vpc_peering_overexposed/terraform/iam.tf::aws_iam_role_policy.dev_ec2_policy#0,R03
+cloudgoat/cloudgoat/scenarios/aws/vpc_peering_overexposed/terraform/iam.tf::aws_iam_role_policy.prod_ec2_policy#0,R03
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_cognito/terraform/apig.tf::aws_iam_policy.s3_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_cognito/terraform/apig.tf::aws_iam_role.s3_api_gateyway_role.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_cognito/terraform/lambda.tf::aws_iam_policy.cognito-policy#0,R02
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_cognito/terraform/lambda.tf::aws_iam_role.iam_for_lambda.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_lambda/terraform/iam.tf::aws_iam_role.cg-lambda-invoker.assume_role_policy#0,NONE
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_lambda/terraform/iam.tf::aws_iam_user_policy.standard_user#0,"R07,R08"
+cloudgoat/cloudgoat/scenarios/aws/vulnerable_lambda/terraform/iam.tf::aws_iam_user_policy.standard_user#1,R07
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-AssumeRole.tf::aws_iam_role.privesc-AssumeRole-ending-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-AssumeRole.tf::aws_iam_role.privesc-AssumeRole-intermediate-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-AssumeRole.tf::aws_iam_role.privesc-AssumeRole-starting-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-cloudFormationUpdateStack.tf::aws_iam_policy.privesc-CloudFormationUpdateStack#VisualEditor0,R03
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-cloudFormationUpdateStack.tf::aws_iam_role.privesc-CloudFormationUpdateStack-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-codeBuildCreateProjectPassRole.tf::aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-sageMakerCreatePresignedNotebookURL.tf::aws_iam_policy.privesc-sageMakerCreatePresignedNotebookURL-policy#0,R03
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-sageMakerCreatePresignedNotebookURL.tf::aws_iam_role.privesc-sageMakerCreatePresignedNotebookURL-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-sageMakerCreateProcessingJob.tf::aws_iam_policy.privesc-sageMakerCreateProcessingJobPassRole-policy#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-sageMakerCreateProcessingJob.tf::aws_iam_role.privesc-sageMakerCreateProcessingJobPassRole-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-sageMakerCreateTrainingJob.tf::aws_iam_role.privesc-sageMakerCreateTrainingJobPassRole-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-ssmSendCommand.tf::aws_iam_role.privesc-ssmSendCommand-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc-ssmStartSession.tf::aws_iam_policy.privesc-ssmStartSession-policy#0,R03
+iam-vulnerable/modules/free-resources/privesc-paths/privesc12-PutRolePolicy.tf::aws_iam_policy.privesc12-PutRolePolicy#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc13-AddUserToGroup.tf::aws_iam_policy.privesc13-AddUserToGroup#0,"R03,R07"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc14-UpdatingAssumeRolePolicy.tf::aws_iam_policy.privesc14-UpdatingAssumeRolePolicy#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc14-UpdatingAssumeRolePolicy.tf::aws_iam_role.privesc14-UpdatingAssumeRolePolicy-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc15-PassExistingRoleToNewLambdaThenInvoke.tf::aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo.tf::aws_iam_role.privesc16-PassRoleToNewLambdaThenTriggerWithNewDynamo-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc18-PassExistingRoleToNewGlueDevEndpoint.tf::aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc19-UpdateExistingGlueDevEndpoint.tf::aws_iam_role.privesc19-UpdateExistingGlueDevEndpoint-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc3-CreateEC2WithExistingIP.tf::aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc3-CreateEC2WithExistingIP.tf::aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc4-CreateAccessKey.tf::aws_iam_role.privesc4-CreateAccessKey-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc5-CreateLoginProfile.tf::aws_iam_policy.privesc5-CreateLoginProfile#0,"R03,R07"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc5-CreateLoginProfile.tf::aws_iam_role.privesc5-CreateLoginProfile-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc6-UpdateLoginProfile.tf::aws_iam_policy.privesc6-UpdateLoginProfile#0,"R03,R07"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc6-UpdateLoginProfile.tf::aws_iam_role.privesc6-UpdateLoginProfile-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc7-AttachUserPolicy.tf::aws_iam_role.privesc7-AttachUserPolicy-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/privesc9-AttachRolePolicy.tf::aws_iam_policy.privesc9-AttachRolePolicy#0,"R03,R07,R08"
+iam-vulnerable/modules/free-resources/privesc-paths/privesc9-AttachRolePolicy.tf::aws_iam_role.privesc9-AttachRolePolicy-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/privesc-paths/service-linked-role-common.tf::aws_iam_policy.privesc-high-priv-service-policy#0,"R01,R04"
+iam-vulnerable/modules/free-resources/tool-testing/fn2-ExploitableResourceConstraint.tf::aws_iam_role.fn2-exploitableResourceConstraint-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/tool-testing/fn3-ExploitableConditionConstraint.tf::aws_iam_policy.fn3-exploitableConditionConstraint#0,"R03,R07"
+iam-vulnerable/modules/free-resources/tool-testing/fp1-allow-and-deny-same-policy.tf::aws_iam_policy.fp1-allow-and-deny#0,"R02,R07"
+iam-vulnerable/modules/free-resources/tool-testing/fp3-deny.tf::aws_iam_role.fp3-deny-iam-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/tool-testing/fp4-NonExploitableResourceConstraint.tf::aws_iam_policy.fp4-nonExploitableResourceConstraint#0,R07
+iam-vulnerable/modules/free-resources/tool-testing/fp5-NonExploitableConditionConstraint.tf::aws_iam_role.fp5-nonExploitableConditionConstraint-role.assume_role_policy#0,NONE
+iam-vulnerable/modules/free-resources/tool-testing/privesc-permissive-role-trust.tf::aws_iam_role.privesc-permissive-role-trust.assume_role_policy#0,R09
+iam-vulnerable/modules/non-free-resources/glue/glue.tf::aws_iam_policy.privesc-high-priv-glue-policy#0,"R01,R04"
+iam-vulnerable/modules/non-free-resources/lambda/lambda.tf::aws_iam_policy.privesc-high-priv-lambda-policy2#0,"R01,R04"
+iam-vulnerable/modules/non-free-resources/lambda/lambda.tf::aws_iam_role.privesc-high-priv-lambda-role2.assume_role_policy#0,NONE
+iam-vulnerable/modules/non-free-resources/sagemaker/sagemaker.tf::aws_iam_role.privesc-sagemaker-role.assume_role_policy#0,NONE
+terragoat/terraform/aws/db-app.tf::aws_iam_role.ec2role.assume_role_policy#0,NONE
+terragoat/terraform/aws/db-app.tf::aws_iam_role_policy.ec2policy#0,R02
+terragoat/terraform/azure/roles.tf::azurerm_role_definition.example,R01
+azure-builtin/A365 Gateway Policy Operator.json::A365 Gateway Policy Operator,NONE
+azure-builtin/AI Gateway User.json::AI Gateway User,NONE
+azure-builtin/API Management Service Operator Role.json::API Management Service Operator Role,"R02,R08"
+azure-builtin/AVS on Fleet VIS Role.json::AVS on Fleet VIS Role#1,R08
+azure-builtin/AcrDelete.json::AcrDelete,R08
+azure-builtin/Advisor Reviews Reader.json::Advisor Reviews Reader,NONE
+azure-builtin/Astronomer Astro Contributor.json::Astronomer Astro Contributor,R08
+azure-builtin/Attestation Contributor.json::Attestation Contributor,R08
+azure-builtin/Automation Operator.json::Automation Operator,R02
+azure-builtin/Autonomous Development Platform Data Reader (Preview).json::Autonomous Development Platform Data Reader (Preview),NONE
+azure-builtin/Avere Contributor.json::Avere Contributor,"R02,R08"
+azure-builtin/Aws Connector contributor role.json::Aws Connector contributor role,R08
+azure-builtin/Azure AIManager Inference User.json::Azure AIManager Inference User,NONE
+azure-builtin/Azure API Center Data Reader.json::Azure API Center Data Reader,NONE
+azure-builtin/Azure Batch Account Reader.json::Azure Batch Account Reader,NONE
+azure-builtin/Azure Business Continuity UPI Reader.json::Azure Business Continuity UPI Reader,NONE
+azure-builtin/Azure Container Storage Contributor.json::Azure Container Storage Contributor,"R02,R08"
+azure-builtin/Azure Data Transfer Owner.json::Azure Data Transfer Owner,R02
+azure-builtin/Azure Device Onboarding Contributor.json::Azure Device Onboarding Contributor,R08
+azure-builtin/Azure IoT Operations Administrator.json::Azure IoT Operations Administrator,R02
+azure-builtin/Azure Kubernetes Fleet Manager Hub Cluster User Role.json::Azure Kubernetes Fleet Manager Hub Cluster User Role,NONE
+azure-builtin/Azure Kubernetes Fleet Manager RBAC Cluster Admin.json::Azure Kubernetes Fleet Manager RBAC Cluster Admin,NONE
+azure-builtin/Azure Kubernetes Service Cluster User Role.json::Azure Kubernetes Service Cluster User Role,NONE
+azure-builtin/Azure Local Migrate Owner.json::Azure Local Migrate Owner#0,"R02,R08"
+azure-builtin/Azure Machine Learning Workspace Connection Secrets Reader.json::Azure Machine Learning Workspace Connection Secrets Reader,NONE
+azure-builtin/Azure Migrate Decide and Plan Expert.json::Azure Migrate Decide and Plan Expert,"R02,R08"
+azure-builtin/Azure Native Dynatrace Agent Management Role.json::Azure Native Dynatrace Agent Management Role,NONE
+azure-builtin/Azure NetApp Files Policy And Compliance Manager.json::Azure NetApp Files Policy And Compliance Manager,R08
+azure-builtin/Azure NetApp Files Security And Identity Manager.json::Azure NetApp Files Security And Identity Manager,R08
+azure-builtin/Azure NetApp Files Storage Manager.json::Azure NetApp Files Storage Manager,R08
+azure-builtin/Azure Red Hat OpenShift First Party Network.json::Azure Red Hat OpenShift First Party Network,NONE
+azure-builtin/Azure Red Hat OpenShift Hosted Control Planes Cluster API Provider.json::Azure Red Hat OpenShift Hosted Control Planes Cluster API Provider,R08
+azure-builtin/Azure Relay Listener.json::Azure Relay Listener,NONE
+azure-builtin/Azure Resilience Management Goals Contributor.json::Azure Resilience Management Goals Contributor,R08
+azure-builtin/Azure Resilience Management Recovery Administrator.json::Azure Resilience Management Recovery Administrator#0,R07
+azure-builtin/Azure Stack Edge Operations Role.json::Azure Stack Edge Operations Role,R08
+azure-builtin/Azure Stack Registration Owner.json::Azure Stack Registration Owner,NONE
+azure-builtin/AzureML Compute Operator.json::AzureML Compute Operator,NONE
+azure-builtin/Bayer Ag Powered Services GDU Solution.json::Bayer Ag Powered Services GDU Solution,NONE
+azure-builtin/Carbon Optimization Reader.json::Carbon Optimization Reader,NONE
+azure-builtin/Cognitive Services Custom Vision Contributor.json::Cognitive Services Custom Vision Contributor,NONE
+azure-builtin/Cognitive Services LUIS Reader.json::Cognitive Services LUIS Reader,NONE
+azure-builtin/Compute Gallery Artifacts Publisher.json::Compute Gallery Artifacts Publisher,NONE
+azure-builtin/Container Apps SandboxGroup Contributor.json::Container Apps SandboxGroup Contributor,R08
+azure-builtin/Container Registry Repository Catalog Lister.json::Container Registry Repository Catalog Lister,NONE
+azure-builtin/Cosmos DB Operator.json::Cosmos DB Operator,R02
+azure-builtin/CosmosDB Fleet Analytics Storage Data Writer.json::CosmosDB Fleet Analytics Storage Data Writer,R08
+azure-builtin/DeID Realtime Data User.json::DeID Realtime Data User,NONE
+azure-builtin/Defender Cloud Secrets Posture.json::Defender Cloud Secrets Posture,NONE
+azure-builtin/Defender For Container Registries Operator.json::Defender For Container Registries Operator,NONE
+azure-builtin/Defender Storage Automated Malware Remediation.json::Defender Storage Automated Malware Remediation,R08
+azure-builtin/Defender Unified RBAC Scoped Reader.json::Defender Unified RBAC Scoped Reader,NONE
+azure-builtin/Desktop Virtualization Host Pool Contributor.json::Desktop Virtualization Host Pool Contributor,R02
+azure-builtin/DevCenter Dev Box User.json::DevCenter Dev Box User,R08
+azure-builtin/DevOps Infrastructure Contributor.json::DevOps Infrastructure Contributor,R08
+azure-builtin/Device Provisioning Service Data Contributor.json::Device Provisioning Service Data Contributor,NONE
+azure-builtin/Device Update Deployments Reader.json::Device Update Deployments Reader,R02
+azure-builtin/Domain Services Contributor.json::Domain Services Contributor,R08
+azure-builtin/Durable Task Worker.json::Durable Task Worker,NONE
+azure-builtin/Enclave Approver Role.json::Enclave Approver Role,NONE
+azure-builtin/FHIR Data Importer.json::FHIR Data Importer,NONE
+azure-builtin/Foundry Agent Consumer.json::Foundry Agent Consumer,NONE
+azure-builtin/Garnet PubSub Data Contributor.json::Garnet PubSub Data Contributor,NONE
+azure-builtin/Garnet Script Data Contributor.json::Garnet Script Data Contributor,NONE
+azure-builtin/HDInsight Cluster Admin.json::HDInsight Cluster Admin,R08
+azure-builtin/Health Safeguards Data User.json::Health Safeguards Data User,NONE
+azure-builtin/Hybrid Connectivity contributor role.json::Hybrid Connectivity contributor role,R08
+azure-builtin/Integration Service Environment Developer.json::Integration Service Environment Developer,R02
+azure-builtin/Key Vault Contributor.json::Key Vault Contributor,R02
+azure-builtin/Kubernetes Cluster - Azure Arc Onboarding.json::Kubernetes Cluster - Azure Arc Onboarding,"R02,R08"
+azure-builtin/Liftr Elastic Contributor.json::Liftr Elastic Contributor,R08
+azure-builtin/Logic Apps Standard Operator.json::Logic Apps Standard Operator,R02
+azure-builtin/Managed HSM contributor.json::Managed HSM contributor,R08
+azure-builtin/Management Group Reader.json::Management Group Reader,NONE
+azure-builtin/Microsoft Approvals Workflow Contributor.json::Microsoft Approvals Workflow Contributor,R08
+azure-builtin/Microsoft Discovery Platform Administrator.json::Microsoft Discovery Platform Administrator,"R02,R07,R08"
+azure-builtin/Microsoft Discovery Platform Reader.json::Microsoft Discovery Platform Reader,NONE
+azure-builtin/Monitoring Reader.json::Monitoring Reader,R02
+azure-builtin/Nexus Network Fabric Owner.json::Nexus Network Fabric Owner,R08
+azure-builtin/Nexus Network Fabric Service Writer.json::Nexus Network Fabric Service Writer,NONE
+azure-builtin/Object Understanding Account Owner.json::Object Understanding Account Owner,NONE
+azure-builtin/Oracle Database Exascale VmCluster Administrator.json::Oracle.Database Exascale VmCluster Administrator,R08
+azure-builtin/Provisioned Machine Contributor.json::Provisioned Machine Contributor,NONE
+azure-builtin/Quota Request Operator.json::Quota Request Operator,R02
+azure-builtin/SRE Agent Administrator.json::SRE Agent Administrator,R08
+azure-builtin/Scheduled Patching Contributor.json::Scheduled Patching Contributor,R08
+azure-builtin/SignalR REST API Reader.json::SignalR REST API Reader,NONE
+azure-builtin/SignalR Web PubSub Contributor.json::SignalR/Web PubSub Contributor,R02
+azure-builtin/Site Recovery Contributor.json::Site Recovery Contributor,R02
+azure-builtin/Site Recovery Reader.json::Site Recovery Reader,R02
+azure-builtin/Spatial Anchors Account Contributor.json::Spatial Anchors Account Contributor,NONE
+azure-builtin/Storage Queue Data Message Sender.json::Storage Queue Data Message Sender,NONE
+azure-builtin/Stream Analytics Contributor.json::Stream Analytics Contributor,R02
+azure-builtin/Support Request Contributor.json::Support Request Contributor,R02
+azure-builtin/Transparency Logs Owner.json::Transparency Logs Owner,NONE
+azure-builtin/User Access Administrator.json::User Access Administrator,R02
+azure-builtin/Video Indexer Restricted Viewer.json::Video Indexer Restricted Viewer,NONE
+azure-builtin/Windows 365 Network User.json::Windows 365 Network User,NONE
+azure-builtin/Windows 365 Service Connector User.json::Windows 365 Service Connector User,NONE
+azure-builtin/Workbook Contributor.json::Workbook Contributor,R08
+gcp-predefined/accesscontextmanager.gcpAccessAdmin.json::roles/accesscontextmanager.gcpAccessAdmin,R08
+gcp-predefined/aiplatform.notebookRuntimeAdmin.json::roles/aiplatform.notebookRuntimeAdmin,R08
+gcp-predefined/appengineflex.serviceAgent.json::roles/appengineflex.serviceAgent,R08
+gcp-predefined/apphub.admin.json::roles/apphub.admin,R08
+gcp-predefined/artifactregistry.createOnPushRepoAdmin.json::roles/artifactregistry.createOnPushRepoAdmin,R08
+gcp-predefined/assuredoss.admin.json::roles/assuredoss.admin,R08
+gcp-predefined/assuredoss.projectAdmin.json::roles/assuredoss.projectAdmin,R08
+gcp-predefined/assuredoss.user.json::roles/assuredoss.user,NONE
+gcp-predefined/assuredworkloads.admin.json::roles/assuredworkloads.admin,R08
+gcp-predefined/assuredworkloads.serviceAgent.json::roles/assuredworkloads.serviceAgent,NONE
+gcp-predefined/autoscaling.recommendationsReader.json::roles/autoscaling.recommendationsReader,NONE
+gcp-predefined/autoscaling.sitesAdmin.json::roles/autoscaling.sitesAdmin,NONE
+gcp-predefined/backupdr.cloudStorageOperator.json::roles/backupdr.cloudStorageOperator,R08
+gcp-predefined/baremetalsolution.editor.json::roles/baremetalsolution.editor,R08
+gcp-predefined/baremetalsolution.nfsshareseditor.json::roles/baremetalsolution.nfsshareseditor,R08
+gcp-predefined/beyondcorp.viewer.json::roles/beyondcorp.viewer,NONE
+gcp-predefined/biglake.viewer.json::roles/biglake.viewer,NONE
+gcp-predefined/bigquery.dataOwner.json::roles/bigquery.dataOwner,R08
+gcp-predefined/bigquery.filteredDataViewer.json::roles/bigquery.filteredDataViewer,NONE
+gcp-predefined/bigquery.jobUser.json::roles/bigquery.jobUser,NONE
+gcp-predefined/bigtable.user.json::roles/bigtable.user,NONE
+gcp-predefined/cloudasset.viewer.json::roles/cloudasset.viewer,NONE
+gcp-predefined/cloudbuild.workerPoolViewer.json::roles/cloudbuild.workerPoolViewer,NONE
+gcp-predefined/cloudiot.deviceController.json::roles/cloudiot.deviceController,NONE
+gcp-predefined/cloudjobdiscovery.admin.json::roles/cloudjobdiscovery.admin,NONE
+gcp-predefined/cloudkms.expertRawAesCtr.json::roles/cloudkms.expertRawAesCtr,NONE
+gcp-predefined/cloudkms.orgServiceAgent.json::roles/cloudkms.orgServiceAgent,NONE
+gcp-predefined/cloudsql.schemaViewer.json::roles/cloudsql.schemaViewer,NONE
+gcp-predefined/cloudsupport.techSupportViewer.json::roles/cloudsupport.techSupportViewer,NONE
+gcp-predefined/cloudtasks.viewer.json::roles/cloudtasks.viewer,NONE
+gcp-predefined/cloudtestservice.directAccessAdmin.json::roles/cloudtestservice.directAccessAdmin,NONE
+gcp-predefined/cloudtestservice.testViewer.json::roles/cloudtestservice.testViewer,NONE
+gcp-predefined/compute.instanceGroupManagerServiceAgent.json::roles/compute.instanceGroupManagerServiceAgent,R08
+gcp-predefined/compute.loadBalancerAdmin.json::roles/compute.loadBalancerAdmin,R08
+gcp-predefined/compute.orgSecurityPolicyAdmin.json::roles/compute.orgSecurityPolicyAdmin,R08
+gcp-predefined/contactcenteraiplatform.admin.json::roles/contactcenteraiplatform.admin,R08
+gcp-predefined/contactcenterinsights.serviceAgent.json::roles/contactcenterinsights.serviceAgent,R08
+gcp-predefined/container.viewer.json::roles/container.viewer,NONE
+gcp-predefined/containerthreatdetection.serviceAgent.json::roles/containerthreatdetection.serviceAgent,R08
+gcp-predefined/contentwarehouse.documentAdmin.json::roles/contentwarehouse.documentAdmin,R08
+gcp-predefined/dataflow.developer.json::roles/dataflow.developer,R08
+gcp-predefined/datamigration.admin.json::roles/datamigration.admin,R08
+gcp-predefined/dataplex.dataReader.json::roles/dataplex.dataReader,NONE
+gcp-predefined/dataprep.projects.user.json::roles/dataprep.projects.user,NONE
+gcp-predefined/deploymentmanager.typeEditor.json::roles/deploymentmanager.typeEditor,R08
+gcp-predefined/dlp.dataProfilesAdmin.json::roles/dlp.dataProfilesAdmin,R08
+gcp-predefined/dlp.storedInfoTypesReader.json::roles/dlp.storedInfoTypesReader,NONE
+gcp-predefined/enterpriseknowledgegraph.admin.json::roles/enterpriseknowledgegraph.admin,R08
+gcp-predefined/firebasecrashlytics.admin.json::roles/firebasecrashlytics.admin,NONE
+gcp-predefined/firebaseperformance.admin.json::roles/firebaseperformance.admin,NONE
+gcp-predefined/gameservices.serviceAgent.json::roles/gameservices.serviceAgent,R08
+gcp-predefined/gdchardwaremanagement.reader.json::roles/gdchardwaremanagement.reader,NONE
+gcp-predefined/gkebackup.delegatedBackupAdmin.json::roles/gkebackup.delegatedBackupAdmin,R08
+gcp-predefined/gkebackup.delegatedRestoreAdmin.json::roles/gkebackup.delegatedRestoreAdmin,R08
+gcp-predefined/gkehub.editor.json::roles/gkehub.editor,R08
+gcp-predefined/healthcare.annotationStoreViewer.json::roles/healthcare.annotationStoreViewer,NONE
+gcp-predefined/healthcare.attributeDefinitionReader.json::roles/healthcare.attributeDefinitionReader,NONE
+gcp-predefined/healthcare.consentArtifactAdmin.json::roles/healthcare.consentArtifactAdmin,R08
+gcp-predefined/healthcare.fhirStoreAdmin.json::roles/healthcare.fhirStoreAdmin,R08
+gcp-predefined/iam.serviceAccountOpenIdTokenCreator.json::roles/iam.serviceAccountOpenIdTokenCreator,NONE
+gcp-predefined/iap.httpsResourceAccessor.json::roles/iap.httpsResourceAccessor,NONE
+gcp-predefined/integrations.apigeeIntegrationAdminRole.json::roles/integrations.apigeeIntegrationAdminRole,R08
+gcp-predefined/integrations.sfdcInstanceViewer.json::roles/integrations.sfdcInstanceViewer,NONE
+gcp-predefined/issuerswitch.rulesViewer.json::roles/issuerswitch.rulesViewer,NONE
+gcp-predefined/lifesciences.viewer.json::roles/lifesciences.viewer,NONE
+gcp-predefined/logging.fieldAccessor.json::roles/logging.fieldAccessor,NONE
+gcp-predefined/looker.serviceAgent.json::roles/looker.serviceAgent,NONE
+gcp-predefined/managedidentities.peeringViewer.json::roles/managedidentities.peeringViewer,NONE
+gcp-predefined/managedidentities.viewer.json::roles/managedidentities.viewer,NONE
+gcp-predefined/metastore.metadataOperator.json::roles/metastore.metadataOperator,R08
+gcp-predefined/migrationcenter.serviceAgent.json::roles/migrationcenter.serviceAgent,NONE
+gcp-predefined/monitoring.alertPolicyViewer.json::roles/monitoring.alertPolicyViewer,NONE
+gcp-predefined/networkconnectivity.serviceClassUser.json::roles/networkconnectivity.serviceClassUser,NONE
+gcp-predefined/notebooks.viewer.json::roles/notebooks.viewer,NONE
+gcp-predefined/opsconfigmonitoring.resourceMetadata.writer.json::roles/opsconfigmonitoring.resourceMetadata.writer,NONE
+gcp-predefined/osconfig.guestPolicyAdmin.json::roles/osconfig.guestPolicyAdmin,R08
+gcp-predefined/osconfig.instanceOSPoliciesComplianceViewer.json::roles/osconfig.instanceOSPoliciesComplianceViewer,NONE
+gcp-predefined/paymentsresellersubscription.partnerAdmin.json::roles/paymentsresellersubscription.partnerAdmin,NONE
+gcp-predefined/privateca.admin.json::roles/privateca.admin,R08
+gcp-predefined/rapidmigrationassessment.serviceAgent.json::roles/rapidmigrationassessment.serviceAgent,R08
+gcp-predefined/recommender.bigQueryCapacityCommitmentsProjectViewer.json::roles/recommender.bigQueryCapacityCommitmentsProjectViewer,NONE
+gcp-predefined/recommender.billingAccountCudAdmin.json::roles/recommender.billingAccountCudAdmin,NONE
+gcp-predefined/recommender.cloudPerformanceRecommendationAdmin.json::roles/recommender.cloudPerformanceRecommendationAdmin,NONE
+gcp-predefined/recommender.iamViewer.json::roles/recommender.iamViewer,NONE
+gcp-predefined/securedlandingzone.overwatchActivator.json::roles/securedlandingzone.overwatchActivator,NONE
+gcp-predefined/securesourcemanager.repoWriter.json::roles/securesourcemanager.repoWriter,NONE
+gcp-predefined/securitycenter.adminEditor.json::roles/securitycenter.adminEditor,R08
+gcp-predefined/securitycenter.controlServiceAgent.json::roles/securitycenter.controlServiceAgent,R08
+gcp-predefined/securitycenter.findingsStateSetter.json::roles/securitycenter.findingsStateSetter,NONE
+gcp-predefined/securitycenter.settingsAdmin.json::roles/securitycenter.settingsAdmin,R08
+gcp-predefined/securitycentermanagement.customModulesViewer.json::roles/securitycentermanagement.customModulesViewer,NONE
+gcp-predefined/spanner.databaseReader.json::roles/spanner.databaseReader,R08
+gcp-predefined/stream.viewer.json::roles/stream.viewer,NONE
+gcp-predefined/timeseriesinsights.datasetsViewer.json::roles/timeseriesinsights.datasetsViewer,NONE
+gcp-predefined/transferappliance.viewer.json::roles/transferappliance.viewer,NONE
+gcp-predefined/translationhub.portalUser.json::roles/translationhub.portalUser,NONE
+gcp-predefined/videostitcher.viewer.json::roles/videostitcher.viewer,NONE
+gcp-predefined/visionai.assetEditor.json::roles/visionai.assetEditor,R08
+gcp-predefined/visionai.streamViewer.json::roles/visionai.streamViewer,NONE
+gcp-predefined/vmwareengine.vmwareengineAdmin.json::roles/vmwareengine.vmwareengineAdmin,R08
