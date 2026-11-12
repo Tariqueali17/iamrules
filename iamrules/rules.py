@@ -140,6 +140,19 @@ def r02(stmt, ctx):
         return f"Allows a whole namespace: {', '.join(hits)}."
 
 
+@rule("R02b", "Resource-type wildcard", "Low",
+      "List the individual actions instead of granting every action of a resource type.")
+def r02b(stmt, ctx):
+    # v1.1 candidate, informational: an Azure-style wildcard below the provider namespace
+    # (Microsoft.Compute/virtualMachines/*). It is narrower than R02 and is not part of the 12 evaluated rules.
+    if not _actions_apply(stmt):
+        return None
+    hits = [a.strip() for a in stmt.actions if a.strip() != "*" and re.search(r"[:./]\*$", a.strip())
+            and _azure_sub_namespace(a.strip())]
+    if hits:
+        return f"Allows every action of a resource type: {', '.join(hits)}."
+
+
 @rule("R03", "Wildcard resource", "Medium",
       "Restrict the statement to the specific resources it must act on.")
 def r03(stmt, ctx):

@@ -44,7 +44,8 @@ def analyze(statements: list[Statement], ctx: Context | None = None) -> list[Fin
             continue
         s, feats = statement_score(st, ctx)
         for r, msg in hits:
-            score = round(max(float(BASE[r.base]), s), 1)
+            # A rule whose base severity is Low is informational: its score is not raised by the statement score.
+            score = float(BASE[r.base]) if r.base == "Low" else round(max(float(BASE[r.base]), s), 1)
             findings.append(Finding(r.id, r.name, label(score), score, st.source, st.id, msg, r.remediation, feats))
     findings.sort(key=lambda f: (-f.score, f.source, f.statement_id, f.rule_id))
     return findings

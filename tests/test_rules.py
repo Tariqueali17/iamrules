@@ -171,3 +171,29 @@ def test_r08_gcp_azure_delete_and_setiampolicy():
     assert hit(["pubsub.topics.setIamPolicy"])
     assert not hit(["compute.instances.get"])
 
+
+
+def test_r02_four_azure_cases():
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def ids(action):
+        st = Statement(id="s", source="x.json", actions=[action], resources=["*"], conditions={})
+        return {f.rule_id for f in analyze([st], default_context())}
+    # 1 and 4: provider-namespace wildcard -> R02 (other rules may add their own findings)
+    assert "R02" in ids("Microsoft.Compute/*") and "R02b" not in ids("Microsoft.Compute/*")
+    assert "R02" in ids("Microsoft.KeyVault/*") and "R02b" not in ids("Microsoft.KeyVault/*")
+    # 2: resource-type wildcard -> R02b only, not R02
+    r = ids("Microsoft.Compute/virtualMachines/*")
+    assert "R02b" in r and "R02" not in r
+    # 3: specific permission -> neither
+    r = ids("Microsoft.Compute/virtualMachines/read")
+    assert "R02" not in r and "R02b" not in r
+
+
+def test_r02b_is_informational_low():
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    st = Statement(id="s", source="x.json", actions=["Microsoft.Compute/virtualMachines/*"], resources=["*"], conditions={})
+    f = [x for x in analyze([st], default_context()) if x.rule_id == "R02b"]
+    assert f and f[0].severity == "Low"
+
