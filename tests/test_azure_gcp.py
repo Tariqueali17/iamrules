@@ -214,3 +214,24 @@ def test_r03_not_applied_to_role_definitions(tmp_path):
     write(tmp_path, "gcp.json", {"name": "projects/p/roles/w", "includedPermissions": ["compute.instances.create"]})
     found, _, _ = by_stmt(tmp_path)
     assert "R03" not in found.get("writer", set()) and "R03" not in found.get("projects/p/roles/w", set())
+
+
+def test_aws_account_authorization_details_export(tmp_path):
+    import json
+    from iamrules.scanner import scan
+    admin = {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}
+    trust = {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": "arn:aws:iam::123456789012:root"},
+                                                     "Action": "sts:AssumeRole"}]}
+    export = {"UserDetailList": [], "GroupDetailList": [],
+              "RoleDetailList": [{"RoleName": "r1", "AssumeRolePolicyDocument": trust,
+                                  "RolePolicyList": [{"PolicyName": "inline", "PolicyDocument": admin}]}],
+              "Policies": [{"PolicyName": "p1", "PolicyVersionList": [{"Document": admin, "IsDefaultVersion": True},
+                                                                       {"Document": trust, "IsDefaultVersion": False}]}]}
+    f = tmp_path / "details.json"
+    f.write_text(json.dumps(export))
+    findings, _notes, n = scan(f)
+    assert n == 3                                           # trust + inline + default version of the managed policy
+    ids = {x.statement_id for x in findings}
+    assert "role/r1/trust#0" in ids and "role/r1/inline:inline#0" in ids and "policy/p1#0" in ids
+    assert any(x.rule_id == "R09" and x.statement_id == "role/r1/trust#0" for x in findings)
+    assert any(x.rule_id == "R04" and x.statement_id == "policy/p1#0" for x in findings)

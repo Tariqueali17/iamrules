@@ -36,7 +36,7 @@ def detect(doc) -> str:
     elif isinstance(doc, dict):
         if "__terraform__" in doc:
             return "terraform"
-        if "Statement" in doc or "PolicyDocument" in doc:
+        if "Statement" in doc or "PolicyDocument" in doc or any(k in doc for k in ("UserDetailList", "GroupDetailList", "RoleDetailList")):
             return "aws"
         if "statements" in doc and _looks_native(doc["statements"]):
             return "native"

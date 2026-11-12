@@ -24,7 +24,39 @@ def _principals(p) -> list[str]:
     return out
 
 
+_AUTH_KEYS = ("UserDetailList", "GroupDetailList", "RoleDetailList", "Policies")
+
+
+def _parse_authorization_details(doc: dict, source: str) -> list[Statement]:
+    """`aws iam get-account-authorization-details`: users, groups, roles (trust and inline policies) and
+    managed policies. Each statement id names where it came from, e.g. role/NAME/trust#0."""
+    out: list[Statement] = []
+
+    def add(policy_doc, label: str) -> None:
+        if isinstance(policy_doc, dict) and policy_doc.get("Statement") is not None:
+            for st in parse(policy_doc, source):
+                st.id = f"{label}#{st.id}"
+                out.append(st)
+
+    for kind, key, inline_key in (("user", "UserDetailList", "UserPolicyList"),
+                                  ("group", "GroupDetailList", "GroupPolicyList"),
+                                  ("role", "RoleDetailList", "RolePolicyList")):
+        for item in doc.get(key) or []:
+            name = item.get(kind.capitalize() + "Name", "?")
+            if kind == "role":
+                add(item.get("AssumeRolePolicyDocument"), f"role/{name}/trust")
+            for pol in item.get(inline_key) or []:
+                add(pol.get("PolicyDocument"), f"{kind}/{name}/inline:{pol.get('PolicyName', '?')}")
+    for pol in doc.get("Policies") or []:
+        for ver in pol.get("PolicyVersionList") or []:
+            if ver.get("IsDefaultVersion"):
+                add(ver.get("Document"), f"policy/{pol.get('PolicyName', '?')}")
+    return out
+
+
 def parse(doc, source: str) -> list[Statement]:
+    if isinstance(doc, dict) and "Statement" not in doc and any(k in doc for k in _AUTH_KEYS):
+        return _parse_authorization_details(doc, source)
     if isinstance(doc, dict) and "PolicyDocument" in doc:
         doc = doc["PolicyDocument"]
     stmts = doc.get("Statement")
