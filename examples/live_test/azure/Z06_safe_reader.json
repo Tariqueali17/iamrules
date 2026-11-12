@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-vm-reader",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "Microsoft.Compute/virtualMachines/read"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}

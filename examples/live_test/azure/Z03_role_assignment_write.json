@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-rbac-write",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "Microsoft.Authorization/roleAssignments/write"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}

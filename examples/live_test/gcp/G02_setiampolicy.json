@@ -1,0 +1,8 @@
+{
+  "name": "projects/iamrules-test/roles/iamSetter",
+  "title": "iamSetter",
+  "includedPermissions": [
+    "resourcemanager.projects.setIamPolicy"
+  ],
+  "stage": "GA"
+}

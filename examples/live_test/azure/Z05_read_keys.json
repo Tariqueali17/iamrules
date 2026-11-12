@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-listkeys",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listKeys/action"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "projects/iamrules-test/roles/instanceDeleter",
+  "title": "instanceDeleter",
+  "includedPermissions": [
+    "compute.instances.delete"
+  ],
+  "stage": "GA"
+}

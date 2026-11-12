@@ -1,0 +1,9 @@
+{
+  "name": "projects/iamrules-test/roles/instanceViewer",
+  "title": "instanceViewer",
+  "includedPermissions": [
+    "compute.instances.get",
+    "compute.instances.list"
+  ],
+  "stage": "GA"
+}

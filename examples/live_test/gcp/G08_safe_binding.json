@@ -1,0 +1,10 @@
+{
+  "bindings": [
+    {
+      "role": "roles/compute.viewer",
+      "members": [
+        "user:test-user@example.com"
+      ]
+    }
+  ]
+}

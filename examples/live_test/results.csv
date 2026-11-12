@@ -1,0 +1,19 @@
+cloud,document,kind,expected_rules,actual_rules,status,source
+aws,A01_admin_star,identity policy,R01 R03 R04,R01 R03 R04,MATCH,live export
+aws,A02_service_wildcard,identity policy,R02 R08,R02 R08,MATCH,live export
+aws,A03_write_on_all_resources,identity policy,R03,R03,MATCH,live export
+aws,A04_permission_management,identity policy,R03 R07,R03 R07,MATCH,live export
+aws,A05_sensitive_no_condition,identity policy,R08,R08,MATCH,live export
+aws,A06_data_read_everywhere,identity policy,R10,R10,MATCH,live export
+aws,A07_not_action,identity policy,R03 R06,R03 R06,MATCH,live export
+aws,A08_trust_external_account,role trust policy (own account),R09,R09,MATCH,live export
+aws,S01_safe_readonly_scoped,identity policy (safe),none,none,MATCH,live export
+aws,S02_safe_kms_with_mfa,identity policy (safe),none,none,MATCH,live export
+aws,S03_safe_trust_with_externalid,role trust policy (safe),none,none,MATCH,live export
+aws,A09_trust_public,role trust policy,R05,R05,MATCH,local file only
+azure,iamrules-test-all (Z01),custom role definition,R01 R04,R01 R04,MATCH,live export
+azure,iamrules-test-compute-all (Z02),custom role definition,R02,R02,MATCH,live export
+azure,iamrules-test-rbac-write (Z03),custom role definition,R07,R07,MATCH,live export
+azure,iamrules-test-delete (Z04),custom role definition,R08,R08,MATCH,live export
+azure,iamrules-test-listkeys (Z05),custom role definition,R10,R10,MATCH,live export
+azure,iamrules-test-vm-reader (Z06),custom role definition (safe),none,none,MATCH,live export

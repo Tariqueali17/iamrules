@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-delete",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "Microsoft.Authorization/roleAssignments/delete"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}

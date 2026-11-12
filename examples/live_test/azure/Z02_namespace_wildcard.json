@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-compute-all",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "Microsoft.Compute/*"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}

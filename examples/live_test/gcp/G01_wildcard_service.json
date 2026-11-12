@@ -1,0 +1,8 @@
+{
+  "name": "projects/iamrules-test/roles/computeAll",
+  "title": "computeAll",
+  "includedPermissions": [
+    "compute.instances.*"
+  ],
+  "stage": "GA"
+}

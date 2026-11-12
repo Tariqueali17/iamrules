@@ -1,0 +1,14 @@
+{
+  "Name": "iamrules-test-all",
+  "IsCustom": true,
+  "Description": "iamrules test role",
+  "Actions": [
+    "*"
+  ],
+  "NotActions": [],
+  "DataActions": [],
+  "NotDataActions": [],
+  "AssignableScopes": [
+    "/subscriptions/SUBSCRIPTION_ID"
+  ]
+}
