@@ -206,10 +206,6 @@ def r08(stmt, ctx):
     if not _actions_apply(stmt):
         return None
     hits = matching(stmt.actions, ctx.data.sensitive)
-    # v1.1 candidate: Azure/GCP-style delete and set-IAM-policy actions count as destructive even when
-    # they are not in the short list (AWS-style actions never end this way, so AWS is unchanged).
-    hits += [a.strip() for a in stmt.actions
-             if a.strip().lower() not in hits and re.search(r"(\.delete|/delete|\.setiampolicy)$", a.strip(), re.I)]
     if hits and not is_restricting(stmt.conditions, ctx):
         return f"Allows sensitive actions ({', '.join(hits[:4])}) with no restricting condition."
 
