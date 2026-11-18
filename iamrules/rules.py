@@ -220,12 +220,20 @@ def r09(stmt, ctx):
         return f"Trusts external account(s) {', '.join(sorted(set(accounts)))} with no condition proving intent."
 
 
+_AZURE_SECRET_READ = re.compile(
+    r"/(list[a-z]*(key|credential|secret|connectionstring|sas)[a-z]*|getsecret|[a-z]*apikey)/action$", re.I)
+
+
 @rule("R10", "Data-read reach", "High",
       "Scope data-read actions to the specific buckets, tables, secrets or keys needed.")
 def r10(stmt, ctx):
     if not _actions_apply(stmt):
         return None
     hits = matching(stmt.actions, ctx.data.dataread)
+    # v1.1 candidate: Azure names credential and secret reads by a fixed convention (".../listKeys/action",
+    # ".../listCredentials/action", ".../getSecret/action", ".../<x>ApiKey/action"), so they are matched by shape.
+    hits += [a.strip() for a in stmt.actions
+             if a.strip().lower() not in hits and _AZURE_SECRET_READ.search(a.strip())]
     if hits and has_bare_star(stmt.resources):
         return f"Allows reading stored data or secrets ({', '.join(hits[:4])}) on every resource."
 

@@ -198,3 +198,17 @@ def test_r02b_is_informational_low():
     st = Statement(id="s", source="x.json", actions=["Microsoft.Compute/virtualMachines/*"], resources=["*"], conditions={})
     f = [x for x in analyze([st], default_context()) if x.rule_id == "R02b"]
     assert f and f[0].severity == "Low"
+
+
+def test_r10_azure_credential_and_secret_reads_by_shape():
+    # v1.1 candidate: Azure credential/secret reads are named by convention, so they are matched by their shape.
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def hit(action):
+        st = Statement(id="s", source="x.json", actions=[action], resources=["*"], conditions={})
+        return any(f.rule_id == "R10" for f in analyze([st], default_context()))
+    assert hit("Microsoft.ContainerService/fleets/listCredentials/action")
+    assert hit("Microsoft.MachineLearningServices/workspaces/connections/listsecrets/action")
+    assert hit("Microsoft.Elastic/getOrganizationApiKey/action")
+    assert not hit("Microsoft.ContainerService/fleets/read")
+    assert not hit("Microsoft.Compute/virtualMachines/start/action")
