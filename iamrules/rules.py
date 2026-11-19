@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import os
 import re
 from dataclasses import dataclass
 from typing import Callable
@@ -200,6 +201,23 @@ def r07(stmt, ctx):
         return f"Allows actions that can change permissions or act as another identity ({', '.join(hits[:4])}) on a wide resource scope."
 
 
+GCP_BREADTH_MIN = int(os.environ.get("IAMRULES_GCP_BREADTH", "20"))
+
+
+def _gcp_service_wide(actions):
+    """(service, count) when one GCP service has at least GCP_BREADTH_MIN permissions and both .create and .delete."""
+    gcp = [a.strip().lower() for a in actions if a.count(".") >= 2 and ":" not in a and "/" not in a]
+    if len(gcp) < GCP_BREADTH_MIN:
+        return None
+    by = {}
+    for a in gcp:
+        by.setdefault(a.split(".")[0], []).append(a)
+    name, acts = max(by.items(), key=lambda kv: len(kv[1]))
+    if len(acts) >= GCP_BREADTH_MIN and any(a.endswith(".create") for a in acts) and any(a.endswith(".delete") for a in acts):
+        return name, len(acts)
+    return None
+
+
 @rule("R08", "Unconditioned sensitive action", "Medium",
       "Add a condition (MFA, source network or similar) to sensitive actions.")
 def r08(stmt, ctx):
@@ -208,6 +226,12 @@ def r08(stmt, ctx):
     hits = matching(stmt.actions, ctx.data.sensitive)
     if hits and not is_restricting(stmt.conditions, ctx):
         return f"Allows sensitive actions ({', '.join(hits[:4])}) with no restricting condition."
+    # Experimental (branch gcp-breadth-exp): GCP roles list every permission, so a service-wide administrative
+    # grant has no wildcard to see. Shape: many permissions in one service, including both create and delete.
+    svc = _gcp_service_wide(stmt.actions)
+    if svc and has_bare_star(stmt.resources) and not is_restricting(stmt.conditions, ctx):
+        name, n = svc
+        return f"Service-wide administrative grant: {n} permissions in '{name}', including create and delete."
 
 
 @rule("R09", "Unsafe external trust", "High",

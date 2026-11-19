@@ -212,3 +212,19 @@ def test_r10_azure_credential_and_secret_reads_by_shape():
     assert hit("Microsoft.Elastic/getOrganizationApiKey/action")
     assert not hit("Microsoft.ContainerService/fleets/read")
     assert not hit("Microsoft.Compute/virtualMachines/start/action")
+
+
+def test_r08_gcp_service_wide_administrative_grant():
+    # Experimental (branch gcp-breadth-exp): a GCP role with many permissions of one service, including create and
+    # delete, is reported as R08; narrow roles and read-only roles are not.
+    from iamrules.model import Statement
+    from iamrules.engine import analyze, default_context
+    def hit(actions):
+        st = Statement(id="s", source="x.json", actions=actions, resources=["*"], conditions={})
+        return any(f.rule_id == "R08" for f in analyze([st], default_context()))
+    admin = [f"compute.things{i}.{v}" for i in range(8) for v in ("get", "list", "update")] + [
+        "compute.things0.create", "compute.things0.delete"]
+    assert hit(admin)
+    assert not hit([f"compute.things{i}.get" for i in range(30)])                       # read-only, large
+    assert not hit(["compute.things0.create", "compute.things0.delete", "compute.things0.get"])  # small
+    assert not hit([f"ec2:Describe{i}" for i in range(30)] + ["ec2:CreateTags", "ec2:DeleteTags"])   # AWS syntax
