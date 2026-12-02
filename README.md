@@ -1,19 +1,53 @@
 # iamrules
 
-A lightweight, vendor-neutral, rule-based detector for over-permissive access in IAM policies
-(prototype for the paper *A Lightweight Rule-Based Approach for Detecting Over-Permissive Access in Cloud IAM Policies*).
+A lightweight, vendor-neutral, rule-based detector for over-permissive access in AWS, Azure and GCP IAM policies
+(research prototype for the paper *Design and Evaluation of a Lightweight, Explainable Rule-Based Approach for Detecting
+Over-Permissive Access in Multi-Cloud IAM Policies*). Licence: MIT (see `LICENSE`).
 
 It reads policy files offline (no cloud account, no credentials), applies 12 rules (R01-R12), scores each
 finding 0-100 and reports text, JSON or SARIF. Extra commands: `compare` (required vs granted access),
 `explain` (one explainable report per finding) and `paths` (combination escalation paths, optional role-context check).
 
 **Status.** The 12 rules and their lists are frozen at the git tag `rules-v1` (used for all reported results).
-Later commits only add: a Terraform parse cache (speed, same findings), a comparator fix, the requirement experiment,
-the `explain` command, the `paths` module (AWS and GCP patterns) and an optional context validator for PassRole paths.
-`python -m pytest -q` runs the unit tests (79 at the time of writing).
+Later commits on `main` only add: a Terraform parse cache (speed, same findings), a comparator fix, the requirement experiment,
+the `explain` command, the `paths` module and an optional context validator for PassRole paths, the live-demonstration files,
+the audit files and this README. Candidate rule changes made after the evaluation (for example R02, R10 and a GCP breadth rule)
+live on separate branches and are **not** part of the reported results.
+`python -m pytest -q` runs the unit tests; all of them should pass.
 
-**AI assistance.** An AI assistant (Claude, Anthropic) helped develop the tool and draft the first labels; both authors
-checked the labels. Results are therefore measured against these reference labels (see the paper for the independent checks).
+**AI assistance.** An AI assistant (Claude, Anthropic) helped develop the tool, draft the first labels and draft the paper text;
+both authors checked and corrected every label. Results are measured against these reference labels, so they are not
+a fully independent evaluation. A 50-statement audit done by the two authors without AI help agreed with each other on
+36 of 50 statements (72%, Cohen's kappa 0.654) and matched the reference labels only in part (see `corpus/Audit/README.md`).
+
+## Reported results (frozen `rules-v1`)
+
+Evaluated on 350 public statements labelled by the authors (CloudGoat 104, Azure built-in roles 100, GCP predefined roles 100,
+iam-vulnerable 43, TerraGoat 3; final labels in `corpus/Labels/merged_final.csv`). F1 is counted over (statement, rule) pairs.
+
+| Cloud | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| AWS | 82 | 17 | 12 | 0.828 | 0.872 | 0.850 |
+| Azure | 34 | 26 | 22 | 0.567 | 0.607 | 0.586 |
+| GCP | 5 | 7 | 23 | 0.417 | 0.179 | 0.250 |
+| All | 121 | 50 | 57 | 0.708 | 0.680 | 0.693 |
+
+* Performance is uneven. With the four cloud-specific lists emptied, F1 is 0.683 on AWS, 0.505 on Azure and 0.000 on GCP, so
+  GCP detection depends on the lists.
+* On 92 AWS identity statements the tool scores F1 0.923 and Cloudsplaining (broad) 0.911; on 150 AWS Terraform statements
+  the tool scores 0.914 and Checkov's IAM checks 0.729. The tools differ in scope and unit, so these are descriptive and
+  not like-for-like.
+* Rules R06, R09, R11 and R12 have no or almost no labelled positives and cannot be assessed.
+* The live demonstration on real AWS, Azure and GCP test accounts (`examples/live_test`) shows that the scan path works; it is
+  not an accuracy test.
+
+See the paper for the full evaluation and its limitations.
+
+## Data, labels and audit
+
+* `corpus/Labels/merged_final.csv`: the 350 statements with both authors' labels and the final label.
+* `corpus/Audit/`: the 50-statement audit (first-pass labels of each author, labels after discussion, and a README that explains
+  the difference).
 
 ## Prerequisites
 
@@ -153,7 +187,7 @@ python experiments/evaluate.py --dir corpus/samples --labels corpus/labels.json
 python experiments/timing.py corpus/mutants --runs 5                      # speed and memory (RQ2)
 ```
 
-## Real experiments: labelling workflow (paper Section 6)
+## Real experiments: labelling workflow (paper Section VII)
 
 Read `LABELING_GUIDE.md` first; both reviewers follow it. Work from the project root.
 
@@ -200,14 +234,11 @@ and some weakness types (missing encryption, MFA, general missing conditions) ar
 change rules or lists after looking at this dataset without saying so in the paper (post-hoc tuning), and re-test on
 data the change was not based on.
 
-### Important: these are smoke tests, not paper results
+### Important: smoke tests and mutants are not accuracy results
 
-The sample corpus was labelled by the author of the rules and the mutants are built to trigger the rules, so
-perfect scores here only show the code works. For the paper you need:
-
-- independent labels from two reviewers on real policies (D3), with Cohen's kappa;
-- external benchmarks (D2, e.g. vulnerable-by-design repositories) that were not written for this tool;
-- the baselines (Cloudsplaining, PMapper, Prowler) run on the same files, with their output mapped to the same labels.
+The sample corpus was written by the authors of the rules and the mutants are built to trigger the rules, so perfect
+scores there only show that the code works. The accuracy evaluation is the 350-statement labelled set described above,
+plus the checks against escalation paths published by others (`experiments/independent/`).
 
 ## Experimental workload-requirement comparison (new prototype)
 
@@ -252,7 +283,7 @@ A policy can be harmless action by action and still allow escalation when permis
 (for example `iam:PassRole` with `ec2:RunInstances`). `paths` checks whether one policy grants every permission of a
 known pattern. Patterns are in `iamrules/lists/combos.yml` (editable): 30 AWS patterns (C01-C30) and 23 GCP patterns
 (G01-G23, for example `iam.serviceAccounts.actAs` with `compute.instances.create`; GCP custom roles are checked as well).
-There are no Azure patterns. It is separate from the 12 rules and does not evaluate conditions.
+The 14 Azure patterns (A01-A14) are a small pilot set written from public Azure RBAC escalation knowledge. The module is separate from the 12 rules and does not evaluate conditions.
 
 ```
 python -m iamrules paths policies
@@ -302,7 +333,11 @@ records the rule that should fire.
 
 **What these mutants are and are not.** They are designed from the rule list, so every rule fires on its own case
 (recall 1.000). This is a regression check, not a result. It cannot show accuracy on real policies and says nothing about
-false positives. Real policies with independently assigned labels are still needed for the paper's numbers.
+false positives. The paper's numbers come from the labelled real policies, not from these mutants.
 Not covered for Azure/GCP: R06 (negated grant) and R09 (trust), which have no direct equivalent in the seeds.
 Note: Azure and GCP role definitions have no resource list of their own, so they are read as kind `role_definition`
 and rule R03 is not applied to them (the `*` resource is only a placeholder).
+
+## Licence and citation
+
+MIT licence (see `LICENSE`). If you use the tool, please cite the paper above (details to be added once it is published).
